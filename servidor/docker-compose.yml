@@ -1,0 +1,113 @@
+# Moodle de Biaani: PostgreSQL 17 + Redis + Moodle (Apache/PHP 8.3) + cron.
+# Uso:   cp .env.example .env   (y edítalo)   →   docker compose up -d --build
+# Moodle queda en 127.0.0.1:${MOODLE_PUERTO}; para publicarlo usa Caddy (perfil "caddy") o Tailscale Funnel.
+name: biaani-moodle
+
+x-moodle: &moodle
+  build:
+    context: ./moodle
+    args:
+      MOODLE_REF: ${MOODLE_REF:-v5.3.2}
+  image: biaani/moodle:${MOODLE_REF:-v5.3.2}
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    MOODLE_DB_HOST: db
+    MOODLE_DB_NAME: moodle
+    MOODLE_DB_USER: moodle
+    MOODLE_REDIS_HOST: redis
+  volumes:
+    - moodledata:/var/www/moodledata
+    # Logos del kit de marca (submódulo marca/ → biaani-oax/biaani). Si no existe, se omite.
+    - ../marca/kit-marca/logo:/opt/biaani/marca/logo:ro
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: ${MOODLE_DB_PASSWORD:?Falta MOODLE_DB_PASSWORD en .env}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+
+  moodle:
+    <<: *moodle
+    environment:
+      MOODLE_ROL: web
+      MOODLE_DB_HOST: db
+      MOODLE_DB_NAME: moodle
+      MOODLE_DB_USER: moodle
+      MOODLE_REDIS_HOST: redis
+    ports:
+      - "${MOODLE_BIND:-127.0.0.1}:${MOODLE_PUERTO:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://localhost/login/index.php || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 10m
+
+  cron:
+    <<: *moodle
+    environment:
+      MOODLE_ROL: cron
+      MOODLE_DB_HOST: db
+      MOODLE_DB_NAME: moodle
+      MOODLE_DB_USER: moodle
+      MOODLE_REDIS_HOST: redis
+    command: ["true"]
+
+  # ---------- Opcionales (se activan con --profile) ----------
+
+  # HTTPS automático con Let's Encrypt cuando tengas dominio propio apuntando al servidor.
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      MOODLE_DOMINIO: ${MOODLE_DOMINIO:-}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [moodle]
+
+  # Sandbox para ejecutar el código de los alumnos (preguntas CodeRunner).
+  jobe:
+    profiles: ["coderunner"]
+    image: trampgeek/jobeinabox:latest
+    restart: unless-stopped
+
+  # Maxima para preguntas STACK (matemáticas y física con álgebra computacional).
+  maxima:
+    profiles: ["stack"]
+    image: mathinstitut/goemaxima:${GOEMAXIMA_TAG:-latest}
+    restart: unless-stopped
+    tmpfs:
+      - /tmp
+    read_only: true
+
+volumes:
+  pgdata:
+  moodledata:
+  caddy_data:
+  caddy_config:

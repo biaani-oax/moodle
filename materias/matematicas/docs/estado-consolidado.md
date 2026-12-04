@@ -74,3 +74,21 @@
 - Contenido por escribir (Fase 3): `materias/matematicas/{guias,ejercicios,examenes}/matematicas-1/`.
 - Compilar: `python tools/compilar.py <archivo.tex> [--sol]` desde la raíz del repo.
 - Las rutas `claude/matematicas/...` de arriba son las de la copia en el proyecto de Claude; el repo es ahora la copia de trabajo.
+
+## Sesión 2026-12-04: dos pistas, investigación y mapa completo (borrador de Claude, por aprobar)
+- **Dos pistas por tema:** `base` (regularización, estándar SEP y Ceneval; ingreso base) y `avanzado` (concursos y olimpiadas; lo que Edgardo quiere desarrollar). Carpetas `base/` y `avanzado/` dentro de `guias`, `ejercicios` y `examenes` de `matematicas-1`.
+- **Documentos nuevos:**
+  - `docs/investigacion-metodologias.md`: evidencia, formato OMMEB, referencias SEP y Ceneval, decisiones D1–D7 y lo que no se pudo verificar.
+  - `docs/fase-1-mapa-completo.md`: 10 áreas con prerrequisitos, estado, sesiones y pista avanzada (Base ≈ 79 sesiones ENTRA, ruta puente incluida; Avanzado ≈ 36 módulos).
+  - `CLAUDE.md` de la materia y `prompts/prompt-fisica.md` y `prompts/prompt-programacion.md` (en la raíz del repo).
+- **Decisiones propuestas (revisables):**
+  - Compensar la frecuencia semanal baja con 3 cuestionarios cortos en Moodle entre sábados (⚠️ hipótesis, no probada).
+  - Grupo objetivo de 5.
+  - Puerta de entrada a Avanzado: F1–F4, S1–S3 y D1–D2 dominados más un problema de selección.
+  - Meta realista de Avanzado: piloto de 4 a 6 alumnos hacia una etapa estatal de OMMEB u OMM.
+- **Corrección:** en la ruta puente se escribió que Pensamiento Matemático I era aritmético. El documento de progresiones de la SEP revisado hoy pone **PM I = estadístico y probabilístico** ⚠️ (verificar la versión que usa el plantel).
+- **⚠️ Sin verificar:** grados SEP de geometría, estadística, probabilidad y física (el PDF de la Fase 6 no se pudo consultar); examen UABJO; comité de OMM/OMMEB en Oaxaca; licencias de problemas oficiales; lenguaje de la OMI (C++).
+- **Siguiente paso (máx. 3):**
+  1. Compilar el demo y la plantilla de examen (semana del 2026-12-07).
+  2. Aprobar o recortar el mapa completo (lo único que importa ahora es la ruta puente de 14 sesiones).
+  3. Escribir y probar el módulo F3 con alumnos reales.

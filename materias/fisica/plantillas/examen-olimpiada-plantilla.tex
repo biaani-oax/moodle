@@ -1,0 +1,66 @@
+% Plantilla de examen estilo Olimpiada de Física (pista avanzada). CARTA, clase exam.
+% Formato de referencia: etapa estatal = examen teórico de hasta 3 h (convocatoria Veracruz 2022, SMF);
+% la etapa nacional agrega un examen experimental. Aquí: Parte I teórica (problemas con incisos) + Parte II de datos.
+%   Examen:        python tools/compilar.py materias/fisica/plantillas/examen-olimpiada-plantilla.tex
+%   Solucionario:  python tools/compilar.py materias/fisica/plantillas/examen-olimpiada-plantilla.tex --sol
+%   Verificar:     python3 materias/fisica/scripts/verificar.py materias/fisica/plantillas/examen-olimpiada-plantilla.tex
+\documentclass[11pt,letterpaper,addpoints]{exam}
+\usepackage[margin=2cm,headsep=8mm]{geometry}
+\usepackage{biaani-marca}
+\usepackage{biaani-fisica}
+\directlua{biaani.solcmd("printanswers")}% solo en modo -sol
+
+\color{carbon}
+\setlength{\parindent}{0pt}
+\pointname{ pts}
+\hqword{Pregunta:}\hpword{Puntos:}\hsword{Obtenidos:}\htword{Total}
+\renewcommand{\solutiontitle}{\noindent\textbf{\color{azul}Solución:}\enspace}
+\unframedsolutions
+\SolutionEmphasis{\color{azul}}
+\newcommand\tiempo[1]{\marginpar{\footnotesize\ttfamily\color{carbon!60}$\approx$#1 min}}
+
+\pagestyle{headandfoot}
+\firstpageheader{\titulos\color{azul}Biaani}{\small Simulacro de Olimpiada de Física: cinemática}{\small\ttfamily FIS-OLI-01}
+\runningheader{\titulos\color{azul}Biaani}{\small Simulacro olimpiada \ifprintanswers\textcolor{naranjatinta}{SOLUCIONARIO}\fi}{}
+\footer{}{\small Página \thepage\ de \numpages}{}
+
+\begin{document}
+\noindent Nombre: \rule{8cm}{0.4pt}\hfill Fecha: \rule{3cm}{0.4pt}\par\medskip
+{\small Tiempo: 3 h. Puedes usar calculadora científica. Cada inciso se califica por separado: si no sale uno, usa un valor supuesto y sigue.}\par\medskip
+\begin{center}\gradetable[h][questions]\end{center}
+
+\section*{Parte I: teórica}
+\begin{questions}
+\question \tiempo{40} \textbf{Los colectivos.} Entre dos pueblos hay \qty{10}{km}. Sale A a \qty{36}{km/h} y, a la vez y en sentido contrario, B a \qty{24}{km/h} (situación ficticia).
+\begin{parts}
+\part[3] ¿Cuántos minutos tardan en cruzarse? \hfill \respuesta[\qty{10}{min}]{10 min}\verifica{10 km / (36 km/h + 24 km/h)}
+\begin{solution}Se acercan a \(36+24=\qty{60}{km/h}\): \(t=\qty{10}{km}/\qty{60}{km/h}=\tfrac16\,\unit{h}=\qty{10}{min}\).\end{solution}
+\part[3] ¿A qué distancia del pueblo de A? \hfill \respuesta[\qty{6}{km}]{6 km}\verifica{36 km/h * 10 min}
+\begin{solution}\(x=\qty{36}{km/h}\times\tfrac16\,\unit{h}=\qty{6}{km}\).\end{solution}
+\part[4] Haz la gráfica \(x\)–\(t\) de ambos y explica qué significa el punto de corte.
+\begin{solution}Dos rectas, una creciente desde 0 y otra decreciente desde \qty{10}{km}; se cortan en \((\qty{10}{min},\qty{6}{km})\): mismo lugar al mismo tiempo.\end{solution}
+\end{parts}
+
+\question \tiempo{30} \textbf{Rapidez media.} Ida a \(v_1\), regreso a \(v_2\) por el mismo camino.
+\begin{parts}
+\part[4] Demuestra que la rapidez media es \(\dfrac{2v_1v_2}{v_1+v_2}\). \hfill \respuesta[\dfrac{2v_1v_2}{v_1+v_2}]{sym: 2*v1*v2/(v1+v2)}\verifica{sym: 2*d/(d/v1 + d/v2)}
+\begin{solution}Distancia total \(2d\), tiempo total \(d/v_1+d/v_2\); se divide y se simplifica.\end{solution}
+\part[2] Con \(v_1=\qty{60}{km/h}\) y \(v_2=\qty{40}{km/h}\), calcúlala. \hfill \respuesta[\qty{48}{km/h}]{48 km/h}\verifica{2 * 60 km/h * 40 km/h / (60 km/h + 40 km/h)}
+\begin{solution}\(2(60)(40)/100=\qty{48}{km/h}\), no 50.\end{solution}
+\end{parts}
+
+\question[4] \tiempo{15} \textbf{Estimación.} ¿Cuántos kilómetros camina una persona en un año? Escribe tus supuestos; se califica el orden de magnitud.
+\begin{solution}Con \qty{1}{h} diaria a \qty{1.4}{m/s}: \(\approx\qty{5}{km}\) al día, \(\approx\qty{1800}{km}\) al año: miles de km.\end{solution}
+
+\fullwidth{\section*{Parte II: análisis de datos (experimental en papel)}}
+\question \tiempo{40} Un carrito pasa por marcas a 0.50, 1.00, 1.50 y \qty{2.00}{m} con tiempos promedio de 1.02, 1.98, 3.05 y \qty{3.96}{s} (incertidumbre \(\pm\qty{0.05}{s}\)).
+\begin{parts}
+\part[4] Grafica y decide si es MRU.
+\begin{solution}Los puntos quedan sobre una recta que pasa cerca del origen: sí.\end{solution}
+\part[4] Ajusta \(x=v\,t\) por mínimos cuadrados. \hfill \respuesta[\qty{0.500}{m/s}]{0.500 m/s}\verifica{(0.50*1.02 + 1.00*1.98 + 1.50*3.05 + 2.00*3.96) m*s / ((1.02**2 + 1.98**2 + 3.05**2 + 3.96**2) s**2)}
+\begin{solution}\(v=\sum x_it_i/\sum t_i^2=14.985/29.945=\qty{0.500}{m/s}\).\end{solution}
+\part[2] Propón una mejora al experimento y explica qué error reduce.
+\begin{solution}Medir con video en cámara lenta: elimina el tiempo de reacción.\end{solution}
+\end{parts}
+\end{questions}
+\end{document}

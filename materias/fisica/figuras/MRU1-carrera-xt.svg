@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110mm" height="72mm" viewBox="0 0 440 288" font-family="Nunito, 'Fira Sans', 'DejaVu Sans', sans-serif" font-weight="300">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="440" height="288" fill="white"/>
+<line x1="58.0" y1="238.0" x2="58.0" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="58.0" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >0</text>
+<line x1="109.1" y1="238.0" x2="109.1" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="109.1" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >2</text>
+<line x1="160.3" y1="238.0" x2="160.3" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="160.3" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >4</text>
+<line x1="211.4" y1="238.0" x2="211.4" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="211.4" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >6</text>
+<line x1="262.6" y1="238.0" x2="262.6" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="262.6" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >8</text>
+<line x1="313.7" y1="238.0" x2="313.7" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="313.7" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >10</text>
+<line x1="364.9" y1="238.0" x2="364.9" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="364.9" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >12</text>
+<line x1="416.0" y1="238.0" x2="416.0" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="416.0" y="256.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >14</text>
+<line x1="58.0" y1="238.0" x2="416.0" y2="238.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="242.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >0</text>
+<line x1="58.0" y1="202.0" x2="416.0" y2="202.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="206.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >10</text>
+<line x1="58.0" y1="166.0" x2="416.0" y2="166.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="170.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >20</text>
+<line x1="58.0" y1="130.0" x2="416.0" y2="130.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="134.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >30</text>
+<line x1="58.0" y1="94.0" x2="416.0" y2="94.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="98.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >40</text>
+<line x1="58.0" y1="58.0" x2="416.0" y2="58.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="62.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >50</text>
+<line x1="58.0" y1="22.0" x2="416.0" y2="22.0" stroke="#CFC7DF" stroke-width="0.8" />
+<text x="50.0" y="26.0" font-size="12" fill="#20201E" text-anchor="end" font-weight="300" >60</text>
+<line x1="58.0" y1="238.0" x2="430.0" y2="238.0" stroke="#20201E" stroke-width="1.4" marker-end="url(#flecha)"/>
+<line x1="58.0" y1="238.0" x2="58.0" y2="8.0" stroke="#20201E" stroke-width="1.4" marker-end="url(#flecha)"/>
+<text x="237.0" y="278.0" font-size="14" fill="#20201E" text-anchor="middle" font-weight="300" >tiempo t (s)</text>
+<text x="16.0" y="130.0" font-size="14" fill="#20201E" text-anchor="middle" font-weight="300" transform="rotate(-90 16 130.0)">posición x (m)</text>
+<path d="M58.0,238.0 L109.1,209.2 L160.3,180.4 L211.4,151.6 L262.6,122.8 L313.7,94.0 L364.9,65.2 L416.0,36.4" fill="none" stroke="#4B49E8" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="58.0" cy="238.0" r="3.2" fill="#4B49E8"/>
+<circle cx="109.1" cy="209.2" r="3.2" fill="#4B49E8"/>
+<circle cx="160.3" cy="180.4" r="3.2" fill="#4B49E8"/>
+<circle cx="211.4" cy="151.6" r="3.2" fill="#4B49E8"/>
+<circle cx="262.6" cy="122.8" r="3.2" fill="#4B49E8"/>
+<circle cx="313.7" cy="94.0" r="3.2" fill="#4B49E8"/>
+<circle cx="364.9" cy="65.2" r="3.2" fill="#4B49E8"/>
+<circle cx="416.0" cy="36.4" r="3.2" fill="#4B49E8"/>
+<text x="410.0" y="26.4" font-size="14" fill="#4B49E8" text-anchor="end" font-weight="600" >Ana</text>
+<path d="M58.0,166.0 L109.1,151.6 L160.3,137.2 L211.4,122.8 L262.6,108.4 L313.7,94.0 L364.9,79.6 L416.0,65.2" fill="none" stroke="#B83C00" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="58.0" cy="166.0" r="3.2" fill="#B83C00"/>
+<circle cx="109.1" cy="151.6" r="3.2" fill="#B83C00"/>
+<circle cx="160.3" cy="137.2" r="3.2" fill="#B83C00"/>
+<circle cx="211.4" cy="122.8" r="3.2" fill="#B83C00"/>
+<circle cx="262.6" cy="108.4" r="3.2" fill="#B83C00"/>
+<circle cx="313.7" cy="94.0" r="3.2" fill="#B83C00"/>
+<circle cx="364.9" cy="79.6" r="3.2" fill="#B83C00"/>
+<circle cx="416.0" cy="65.2" r="3.2" fill="#B83C00"/>
+<text x="410.0" y="87.2" font-size="14" fill="#B83C00" text-anchor="end" font-weight="600" >Beto</text>
+</svg>

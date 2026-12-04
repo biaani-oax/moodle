@@ -1,0 +1,70 @@
+% biaani-fisica.sty v0.1: piezas que la física necesita encima de biaani-guia.cls (o de la clase exam + biaani-marca).
+%   \usepackage{biaani-fisica}   (tools/compilar.py pone esta carpeta en TEXINPUTS)
+% Qué agrega:
+%   unidades con siunitx (\qty, \unit, \qty{1.20 +- 0.05}{s}) con punto decimal;
+%   \figura[ancho]{nombre}: imagen SVG (convertida a PDF por tools/compilar.py) con aviso si falta;
+%   entornos: practica (hoja experimental), estimacion (Fermi), pistaavanzada, datos;
+%   \tabladatos{n filas}{encabezado1 & encabezado2 & ...}: tabla vacía para que el alumno anote;
+%   \incisos ... \inciso[pts]: problemas de varios incisos (estilo olimpiada).
+% Regla del proyecto: las imágenes de apoyo son SVG (carpeta materias/fisica/figuras/); TikZ solo para piezas mínimas.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{biaani-fisica}[2026/12/04 v0.1 Fisica Biaani]
+\RequirePackage{siunitx,booktabs,array,enumitem,xparse,graphicx}
+\RequirePackage[most]{tcolorbox}
+
+% ---------- Si no estamos en biaani-guia (p. ej. clase exam), define lo mínimo que usan las cajas ----------
+\@ifclassloaded{biaani-guia}{}{%
+  \tcbset{biaani/.style={enhanced,breakable,arc=3mm,boxrule=0pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+    fonttitle=\titulos\normalsize,coltitle=carbon,attach boxed title to top left={xshift=3mm,yshift=-2.5mm},
+    boxed title style={arc=2mm,boxrule=0pt,left=1.5mm,right=1.5mm,top=0.6mm,bottom=0.6mm},before skip=8pt,after skip=8pt}}
+  \providecommand\espacio[1][3]{\par\vspace{#1cm}\par}}
+
+% ---------- Unidades ----------
+% México usa punto decimal. "per-mode=symbol" escribe m/s; el producto de unidades es un punto medio.
+\sisetup{output-decimal-marker={.},group-separator={\,},group-minimum-digits=5,
+  per-mode=symbol,inter-unit-product=\ensuremath{{}\cdot{}},uncertainty-mode=separate,
+  separate-uncertainty-units=single,exponent-product=\times,range-phrase={ a }}
+
+% ---------- Figuras SVG ----------
+% \figura[width=0.8\linewidth]{MRU1-grafica-xt}  busca MRU1-grafica-xt.pdf (generado del .svg).
+\NewDocumentCommand\figura{O{width=\linewidth} m}{%
+  \par\smallskip{\centering
+  \IfFileExists{#2.pdf}{\includegraphics[#1]{#2}}%
+    {\fbox{\parbox{0.8\linewidth}{\centering\ttfamily\small Falta la figura #2.pdf\\
+      (corre tools/compilar.py, que convierte figuras/#2.svg)}}}\par}\smallskip}
+
+% ---------- Cajas propias de física ----------
+\newtcolorbox{estimacion}[1][Estimación (Fermi)]{biaani,colback=azultinte!30,boxed title style={colback=azul},coltitle=hueso,title={#1}}
+\newtcolorbox{pistaavanzada}[1][Pista avanzada]{biaani,colback=white,boxrule=0.6pt,colframe=carbon,boxed title style={colback=carbon},coltitle=hueso,title={#1}}
+\newtcolorbox{datos}[1][Datos reales]{biaani,colback=verdetinte!40,boxed title style={colback=verde},title={#1},fontupper=\small}
+
+% ---------- Tabla vacía para tomar datos ----------
+% \tabladatos{3}{6}{Distancia (\unit{m}) & Tiempo 1 (\unit{s}) & Tiempo 2 (\unit{s})}
+%   3 columnas de datos, 6 renglones; la columna "#" la agrega sola.
+\RequirePackage{tabularx}
+\directlua{dofile(kpse.find_file("biaani-fisica.lua"))}
+\NewDocumentCommand\tabladatos{m m m}{\par\smallskip{\centering\renewcommand\arraystretch{1.6}%
+  \directlua{biaani.tabladatos(#1,#2,"\luaescapestring{\detokenize{#3}}")}\par}\smallskip}
+
+% ---------- Hoja de práctica experimental ----------
+% \begin{practica}{Título}  \hipotesis \materiales{...} \procedimiento ... \analisis ... \conclusion  \end{practica}
+\newcommand\paso[1]{\par\medskip{\titulos\color{azul}#1}\par\nopagebreak}
+\newcommand\hipotesis{\paso{1. Hipótesis: ¿qué creo que va a pasar y por qué?}\espacio[1.5]}
+\newcommand\materiales[1]{\paso{2. Materiales}#1}
+\newcommand\procedimiento{\paso{3. Procedimiento}}
+\newcommand\registro{\paso{4. Datos}}
+\newcommand\analisis{\paso{5. Análisis}}
+\newcommand\conclusion{\paso{6. Conclusión: ¿se cumplió mi hipótesis? ¿qué mejoraría?}\espacio[2]}
+\NewDocumentEnvironment{practica}{m}
+  {\begin{tcolorbox}[biaani,colback=white,boxrule=0.6pt,colframe=verdetinta,boxed title style={colback=verdetinta},coltitle=hueso,
+     title={Práctica experimental: #1}]}
+  {\end{tcolorbox}}
+
+% ---------- Incisos (problemas de varias partes) ----------
+\newlist{incisos}{enumerate}{1}
+\setlist[incisos]{label=\textbf{\alph*)},leftmargin=*,itemsep=3pt}
+\NewDocumentCommand\inciso{o}{\item\IfValueT{#1}{{\scriptsize\ttfamily\color{carbon!60}[#1 pts]}\enspace}}
+
+% ---------- Datos por verificar ----------
+% \porverificar: marca para el docente (solo aparece en el solucionario). Equivale al ⚠️ de los documentos.
+\newcommand\porverificar{\ifbiasol\ \textcolor{naranjatinta}{\footnotesize[por verificar]}\fi}

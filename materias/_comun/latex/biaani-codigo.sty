@@ -1,0 +1,66 @@
+% biaani-codigo.sty v0.1: bloques de código para guías y exámenes Biaani (Programación y quien lo necesite).
+% Usa `listings` (no `minted`): no necesita Pygments ni --shell-escape, así compila igual en cualquier máquina.
+%   \usepackage{biaani-codigo}   (después de la clase biaani-guia o de biaani-marca)
+%
+% Entornos:
+%   \begin{codigo} ... \end{codigo}           Python con colores de marca
+%   \begin{codigo}[title=precio.py] ...       con nombre de archivo
+%   \begin{codigocpp} ... \end{codigocpp}     C++ (pista avanzada)
+%   \begin{terminal} ... \end{terminal}       lo que se ve en la terminal (fondo carbón)
+%   \begin{codigohuecos} ... (*\borra{x}*) ... \end{codigohuecos}   ejemplo con huecos (desvanecimiento)
+% Comandos:
+%   \py{print("hola")}   código en línea (Python)
+%   \cpp{int main()}     código en línea (C++)
+%   \verificacon{python verificar.py PY4-R01}   píldora con la orden que verifica el reto
+% Regla: el código de \begin{codigo} dentro de un ejercicio se EJECUTA en la verificación
+% (scripts/verificar_guia.py): lo que imprime debe coincidir con \respuesta{...}. No pongas huecos ahí.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{biaani-codigo}[2026/12/04 v0.1 Codigo Biaani]
+\RequirePackage{listings,xcolor}
+\RequirePackage[most]{tcolorbox}
+
+\lstdefinestyle{biaani}{
+  basicstyle=\ttfamily\small\color{carbon},
+  keywordstyle=\color{azul}\bfseries,
+  keywordstyle=[2]\color{azul},
+  commentstyle=\color{carbon!60}\itshape,
+  stringstyle=\color{verdetinta},
+  numberstyle=\tiny\ttfamily\color{carbon!45},
+  numbers=left, numbersep=6pt, xleftmargin=14pt,
+  backgroundcolor=\color{azultinte!22},
+  frame=none, framesep=3pt, aboveskip=6pt, belowskip=6pt,
+  columns=fullflexible, keepspaces=true, showstringspaces=false,
+  breaklines=true, breakatwhitespace=true, tabsize=4,
+  upquote=true,
+  title=\scriptsize\ttfamily\color{carbon!60}\lstname,
+}
+\lstdefinestyle{biaanipy}{style=biaani,language=Python,
+  morekeywords=[2]{print,input,len,range,int,float,str,round,abs,min,max,sum,list,dict,True,False,None}}
+\lstdefinestyle{biaanicpp}{style=biaani,language=C++,
+  morekeywords=[2]{cin,cout,endl,std,vector,string,long}}
+\lstdefinestyle{biaaniterminal}{basicstyle=\ttfamily\small\color{hueso},backgroundcolor=\color{carbon},
+  columns=fullflexible,keepspaces=true,showstringspaces=false,breaklines=true,frame=single,
+  framesep=4pt,rulecolor=\color{carbon},xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt,upquote=true}
+
+\lstnewenvironment{codigo}[1][]{\lstset{style=biaanipy,#1}}{}
+\lstnewenvironment{codigocpp}[1][]{\lstset{style=biaanicpp,#1}}{}
+\lstnewenvironment{terminal}[1][]{\lstset{style=biaaniterminal,#1}}{}
+% Huecos: dentro de (* ... *) se escribe LaTeX, por ejemplo (*\borra{return}*)
+\lstnewenvironment{codigohuecos}[1][]{\lstset{style=biaanipy,escapeinside={(*}{*)},#1}}{}
+
+\newcommand\py{\lstinline[style=biaanipy,basicstyle=\ttfamily\color{carbon},numbers=none,backgroundcolor={}]}
+\newcommand\cpp{\lstinline[style=biaanicpp,basicstyle=\ttfamily\color{carbon},numbers=none,backgroundcolor={}]}
+
+% Píldora con la orden que verifica un reto (en la terminal de la computadora del alumno)
+\newcommand\verificacon[1]{\par\smallskip\noindent{\small Verifica:}\enspace
+  \tikz[baseline=(v.base)]\node[fill=carbon,text=hueso,rounded corners=3pt,inner xsep=5pt,inner ysep=2.5pt,
+  font=\ttfamily\footnotesize](v){#1};\par}
+
+% Caja de reto de programación con pruebas automáticas
+%   \begin{retocodigo}[PY4-R01]{Precio en el tianguis} ... \end{retocodigo}
+\newtcolorbox{retocodigo}[2][]{enhanced,breakable,arc=3mm,boxrule=0pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  colback=naranjatinte!40,fonttitle=\titulos\normalsize,coltitle=carbon,
+  attach boxed title to top left={xshift=3mm,yshift=-2.5mm},
+  boxed title style={arc=2mm,boxrule=0pt,left=1.5mm,right=1.5mm,top=0.6mm,bottom=0.6mm,colback=naranja},
+  before skip=9pt,after skip=7pt,title={#2},
+  overlay={\node[anchor=south east,font=\scriptsize\ttfamily,text=carbon!55] at ([xshift=-2mm,yshift=0.3mm]frame.north east){#1};}}

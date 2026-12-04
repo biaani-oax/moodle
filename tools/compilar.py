@@ -9,16 +9,39 @@ Uso:
 Qué hace: pone la carpeta compartida en TEXINPUTS (para que se encuentren biaani-guia.cls,
 biaani-marca.sty y biaani.lua desde cualquier carpeta) y corre latexmk con LuaLaTeX.
 Con --sol el PDF se llama <archivo>-sol.pdf (el nombre termina en "-sol" y eso activa el solucionario).
+Imágenes: las figuras se guardan en SVG (carpeta figuras/ junto al .tex). Antes de compilar, cada SVG nuevo o
+modificado se convierte a PDF con Inkscape o rsvg-convert (el que haya); el PDF no se sube al repo.
 Requiere TeX Live o MiKTeX con LuaLaTeX y latexmk.
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 COMUN = RAIZ / "materias" / "_comun" / "latex"
+
+
+def convierte_svg(carpeta, dry_run=False):
+    """Convierte figuras/*.svg a PDF si el PDF no existe o es más viejo que el SVG."""
+    svgs = sorted((carpeta / "figuras").glob("*.svg")) if (carpeta / "figuras").is_dir() else []
+    pendientes = [s for s in svgs if not s.with_suffix(".pdf").exists()
+                  or s.with_suffix(".pdf").stat().st_mtime < s.stat().st_mtime]
+    if not pendientes:
+        return
+    if shutil.which("inkscape"):
+        cmd = lambda s: ["inkscape", str(s), "--export-type=pdf", f"--export-filename={s.with_suffix('.pdf')}"]
+    elif shutil.which("rsvg-convert"):
+        cmd = lambda s: ["rsvg-convert", "-f", "pdf", "-o", str(s.with_suffix(".pdf")), str(s)]
+    else:
+        print("Aviso: no encontré inkscape ni rsvg-convert; las figuras SVG no se verán en el PDF.")
+        return
+    for s in pendientes:
+        print("SVG -> PDF:", s.name)
+        if not dry_run:
+            subprocess.run(cmd(s), check=True)
 
 
 def main():
@@ -46,6 +69,7 @@ def main():
     print("Carpeta:", tex.parent)
     print("TEXINPUTS:", env["TEXINPUTS"])
     print("Comando:", " ".join(cmd))
+    convierte_svg(tex.parent, a.dry_run)
     if a.dry_run:
         return
     sys.exit(subprocess.run(cmd, cwd=tex.parent, env=env).returncode)

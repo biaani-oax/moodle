@@ -97,7 +97,6 @@
   font=\titulos\large,text=azul,label={[font=\tiny,text=carbon!60]below:#1}](c){#2};\hspace{1mm}}
 \newcommand\claveitem[2]{\tikz[baseline=(x.base)]\node[draw=carbon!40,rounded corners=2pt,inner sep=3pt](x){#1\enspace$\to$\enspace\textbf{#2}};\hspace{2mm}\allowbreak}
 \newtcolorbox{codigocaja}[1]{biaani,colback=naranjatinte!45,boxed title style={colback=naranja},title={#1}}
-\makeatletter
 \NewDocumentCommand\pista{m o m m}{%
   \IfNoValueTF{#2}{\def\bia@disp{\ensuremath{#3}}}{\def\bia@disp{\ensuremath{#2}}}%
   \directlua{biaani.pista("\luaescapestring{\detokenize\expandafter{\bia@disp}}","\luaescapestring{#4}")}%
@@ -105,7 +104,6 @@
 \NewDocumentCommand\senuelocodigo{o m m}{%
   \IfNoValueTF{#1}{\def\bia@disp{\ensuremath{#2}}}{\def\bia@disp{\ensuremath{#1}}}%
   \directlua{biaani.senueloCodigo("\luaescapestring{\detokenize\expandafter{\bia@disp}}","\luaescapestring{#3}")}}
-\makeatother
 \NewDocumentEnvironment{codigosecreto}{O{Código secreto}}
   {\directlua{biaani.codigoInicio()}\begin{codigocaja}{#1}
    {\small Resuelve cada pista, busca tu resultado en la clave y escribe su letra en el cuadro.}

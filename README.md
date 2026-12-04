@@ -6,6 +6,7 @@ Repositorio de contenido de **Biaani** (academia STEAM y maker space, Oaxaca) pa
 materias/            contenido por materia
   _comun/latex/      clase y marca compartidas por todas las materias (guías LaTeX)
   matematicas/       curso de Matemáticas
+  programacion/      curso de Programación y herramientas digitales (Python, CAD, web; pista OMI en C++)
 prompts/             prompts maestros para diseñar otras materias (física, programación)
 tools/               scripts generales (compilar)
 ```

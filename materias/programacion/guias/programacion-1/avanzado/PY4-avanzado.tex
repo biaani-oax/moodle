@@ -1,0 +1,84 @@
+% PY4 · Funciones, pista avanzada: de Python a C++ y problemas con entrada/salida estándar (estilo OMI/omegaUp).
+%   python tools/compilar.py materias/programacion/guias/programacion-1/avanzado/PY4-avanzado.tex [--sol]
+%   Problemas y casos: materias/programacion/ejercicios/programacion-1/avanzado/PY4/
+\documentclass{biaani-guia}
+\usepackage{biaani-codigo}
+\guiatitulo{Funciones en C++}
+\guiasubtitulo{Pista avanzada: el mismo poder, el lenguaje de la olimpiada}
+\guianivel{PY4}
+\guiatema{Programación · avanzado}
+\guiaclave{PY4-AV}
+
+\begin{document}
+
+\begin{competencia}[Pista avanzada]
+Traduzco una función de Python a C++, elijo el tipo de dato correcto (\cpp{long long} cuando el número es grande) y resuelvo problemas que leen de la entrada estándar y escriben en la salida estándar.
+\end{competencia}
+
+{\small \textbf{¿Por qué C++?} En la Olimpiada Internacional de Informática (IOI 2025) «cada solución debe estar escrita en C++» y se compila con \texttt{g++ -std=gnu++20 -O2}. La OMI califica en omegaUp. Python sigue siendo tu lenguaje para pensar; C++ es para competir.}
+
+\section{La misma función en dos lenguajes}
+\begin{multicols}{2}
+\begin{codigo}[title=Python]
+def mcd(a, b):
+    if b == 0:
+        return a
+    return mcd(b, a % b)
+
+a, b = map(int, input().split())
+print(mcd(a, b))
+\end{codigo}
+\columnbreak
+\begin{codigocpp}[title=C++]
+long long mcd(long long a, long long b) {
+    if (b == 0) return a;
+    return mcd(b, a % b);
+}
+int main() {
+    long long a, b;
+    cin >> a >> b;
+    cout << mcd(a, b) << '\n';
+}
+\end{codigocpp}
+\end{multicols}
+
+\begin{definicion}[Lo que cambia]
+\begin{itemize}
+\item En C++ cada parámetro y la función llevan \textbf{tipo}: \cpp{long long mcd(long long a, long long b)}.
+\item Llaves \{\,\} en lugar de sangría y \cpp{;} al final de cada instrucción.
+\item El programa empieza en \cpp{int main()}. Leer: \cpp{cin >> a;} Escribir: \cpp{cout << x << '\n';}
+\item \cpp{int} llega a unos $2.1\times10^{9}$. Si el número puede ser mayor, usa \cpp{long long} (hasta $9.2\times10^{18}$). En Python los enteros no tienen límite: por eso este error no lo habías visto.
+\end{itemize}
+\end{definicion}
+
+\begin{ojo}[¡Ojo con el desbordamiento!]
+\cpp{a * b} con $a,b$ de $10^9$ da $10^{18}$: no cabe en \cpp{int}. Primero divide, luego multiplica: \cpp{a / mcd(a, b) * b}.
+\end{ojo}
+
+\section{Problemas con juez}
+Cada problema trae \texttt{enunciado.md}, casos de prueba (\texttt{casos/*.in} y \texttt{*.out}) y tu archivo \texttt{alumno.cpp}. El verificador compila tu programa, lo corre con cada caso y compara la salida, igual que un juez en línea.
+
+\begin{retocodigo}[AV-PY4-P01]{Tonal gigante}
+Fecha del \emph{tonalpohualli} (13 números × 20 signos) para días hasta $10^{18}$. Escribe la función \cpp{fecha(d)} que regresa un \cpp{pair}, y llámala $T$ veces. Se aprende: \cpp{long long}, residuo y lectura rápida.
+\verificacon{python verificar.py ...avanzado/PY4/AV-PY4-P01-tonal-gigante --alumno}
+\end{retocodigo}
+
+\begin{retocodigo}[AV-PY4-P02]{Rueda calendárica}
+260 y 365 días vuelven a coincidir cada 18\,980 días (52 años). Para dos ruedas cualesquiera de hasta $10^9$ días, calcula el mínimo común múltiplo con tu propia función \cpp{mcd} (algoritmo de Euclides, recursivo).
+\verificacon{python verificar.py ...avanzado/PY4/AV-PY4-P02-rueda-calendarica --alumno}
+\end{retocodigo}
+
+\begin{ejercicio}[PY4-AV-E01]
+¿Cuántos días pasan para que coincidan una rueda de 12 y una de 18 días? \respuesta[36]{36}\verifica{lcm(12, 18)}\senuelo[216]{216}
+\end{ejercicio}
+\begin{ejercicio}[PY4-AV-E02]
+¿Qué fecha tonal (número, signo) toca el día 100? \respuesta[(9,\ 20)]{(9, 20)}\verifica{(Mod(100-1, 13) + 1, Mod(100-1, 20) + 1)}\senuelo[(9,\ 19)]{(9, 19)}
+\end{ejercicio}
+\bancorespuestas
+
+\begin{reto}[Para la siguiente sesión]
+Crea tu cuenta en omegaUp y envía \texttt{AV-PY4-P02} a un problema equivalente de mínimo común múltiplo. Anota cuántos envíos necesitaste.
+\end{reto}
+
+\semaforo
+\end{document}

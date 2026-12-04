@@ -1,0 +1,40 @@
+% Plantilla de examen Biaani: CARTA, clase exam. 60–75 min.
+%   Examen:        latexmk -lualatex examen-plantilla.tex
+%   Solucionario:  latexmk -lualatex -jobname=examen-plantilla-sol examen-plantilla.tex
+\documentclass[11pt,letterpaper,addpoints]{exam}
+\usepackage[margin=2cm,headsep=8mm]{geometry}
+\usepackage{biaani-marca}
+\directlua{biaani.solcmd("printanswers")}% solo en modo -sol
+
+\color{carbon}
+\setlength{\parindent}{0pt}
+\pointname{ pts}
+\renewcommand{\solutiontitle}{\noindent\textbf{\color{azul}Solución:}\enspace}
+\unframedsolutions
+\SolutionEmphasis{\color{azul}}
+% Tiempo sugerido por reactivo (en el margen)
+\newcommand\tiempo[1]{\marginpar{\footnotesize\ttfamily\color{carbon!60}$\approx$#1 min}}
+
+\pagestyle{headandfoot}
+\firstpageheader{\titulos\color{azul}Biaani}{\small Examen F3: Suma y resta de fracciones}{\small\ttfamily F3-EX01}
+\runningheader{\titulos\color{azul}Biaani}{\small F3 \ifprintanswers\textcolor{naranjatinta}{SOLUCIONARIO}\fi}{}
+\footer{}{\small Página \thepage\ de \numpages}{}
+
+\begin{document}
+\noindent Nombre: \rule{8cm}{0.4pt}\hfill Fecha: \rule{3cm}{0.4pt}\par\medskip
+{\small Tiempo: 60 min. Escribe tu procedimiento: también cuenta.}\par\medskip
+\begin{center}\gradetable[h][questions]\end{center}
+
+\begin{questions}
+\question[4] \tiempo{5} Calcula \(\dfrac23+\dfrac14\). \hfill \respuesta[\tfrac{11}{12}]{11/12}\verifica{2/3+1/4}
+\begin{solution}Doceavos: \(\tfrac8{12}+\tfrac3{12}=\tfrac{11}{12}\).\end{solution}
+
+\question[3] \tiempo{4} \reciclado{F2} Ordena de menor a mayor: \(\tfrac35,\ \tfrac12,\ \tfrac23\).
+\hfill \respuesta[\tfrac12<\tfrac35<\tfrac23]{[1/2, 3/5, 2/3]}
+\begin{solution}En decimales: 0.5, 0.6 y 0.666…\end{solution}
+
+\question[5] \tiempo{8} En el mercado, doña Rosa vende \(\tfrac34\) de su costal de cacahuate en la mañana y \(\tfrac16\) en la tarde. ¿Qué fracción le queda?
+\hfill \respuesta[\tfrac1{12}]{1/12}\verifica{1-3/4-1/6}
+\begin{solution}Vendió \(\tfrac9{12}+\tfrac2{12}=\tfrac{11}{12}\); le queda \(\tfrac1{12}\).\end{solution}
+\end{questions}
+\end{document}

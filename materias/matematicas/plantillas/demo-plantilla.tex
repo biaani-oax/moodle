@@ -1,0 +1,57 @@
+% Demo de la plantilla v0.2: muestra cada pieza. NO es el módulo F3 (ese se hace en la Fase 3).
+\documentclass{biaani-guia}
+\guiatitulo{Demo de plantilla}
+\guiasubtitulo{Todas las piezas de una guía Biaani}
+\guianivel{F3}
+\guiatema{Fracciones}
+\guiaclave{F3-DEMO}
+
+\begin{document}
+\portada
+
+\begin{competencia}
+Sumar fracciones con distinto denominador convirtiéndolas en pedazos del mismo tamaño (fracciones equivalentes).
+\end{competencia}
+
+\section{Ejemplo completo}
+\begin{ejemplo}
+\(\dfrac12+\dfrac13\): busco un tamaño de pedazo en el que quepan exacto los medios y los tercios: \textbf{sextos}.\par
+\tira{2}{1}\par\tira{3}{1}\par\tira{6}{5}\par
+\(\dfrac12=\dfrac36\quad\) y \(\quad\dfrac13=\dfrac26\quad\Rightarrow\quad\dfrac36+\dfrac26=\dfrac56\)
+\end{ejemplo}
+
+\section{Ejemplo con huecos}
+\begin{ejemplo}[Ahora tú completas]
+\(\dfrac14+\dfrac16\): los dos caben en \borra{doceavos}.\par
+\(\dfrac14=\dfrac{\borra{3}}{12}\quad\) y \(\quad\dfrac16=\dfrac{\borra{2}}{12}\quad\Rightarrow\quad\) total \(=\borra{$\dfrac{5}{12}$}\)
+\end{ejemplo}
+
+\section{Ejercicios}
+\begin{ejercicio}[F3-E01]
+\(\dfrac12+\dfrac14=\) \respuesta[\tfrac34]{3/4}\verifica{1/2+1/4}\senuelo[\tfrac26]{2/6}
+\end{ejercicio}
+\begin{ejercicio}[F3-E02]
+\(\dfrac23+\dfrac16=\) \respuesta[\tfrac56]{5/6}\verifica{2/3+1/6}\senuelo[\tfrac39]{3/9}
+\end{ejercicio}
+\begin{ejercicio}[F3-E03]
+\(\dfrac35-\dfrac1{10}=\) \respuesta[\tfrac12]{1/2}\verifica{3/5-1/10}\senuelo[\tfrac25]{2/5}
+\end{ejercicio}
+\bancorespuestas
+
+\begin{problema}[F3-P01]
+En el tianguis compras \(\tfrac34\) kg de jitomate y \(\tfrac12\) kg de tomate verde. ¿Cuánto pesa tu bolsa? \reciclado{F2}\par
+Peso total: \respuesta[\tfrac54\text{ kg}]{5/4}\verifica{3/4+1/2}\ \senuelo[\tfrac46\text{ kg}]{4/6}
+\end{problema}
+\bancorespuestas
+
+\begin{codigosecreto}
+\pista{\(\tfrac12+\tfrac12\)}{1}{O}
+\pista{\(\tfrac13+\tfrac16\)}[\tfrac12]{1/2}{A}
+\pista{\(\tfrac14+\tfrac12\)}[\tfrac34]{3/4}{X}
+\pista{\(\tfrac15+\tfrac1{10}\)}[\tfrac3{10}]{3/10}{A}
+\senuelocodigo[\tfrac27]{2/7}{L}
+\senuelocodigo[\tfrac2{15}]{2/15}{M}
+\end{codigosecreto}
+
+\semaforo
+\end{document}

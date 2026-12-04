@@ -1,0 +1,59 @@
+% biaani-marca.sty: marca y comandos comunes a guías (biaani-guia.cls) y exámenes (clase exam).
+% Requiere LuaLaTeX:  latexmk -lualatex archivo.tex
+% Solucionario:       latexmk -lualatex -jobname=archivo-sol archivo.tex
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{biaani-marca}[2026/11/30 v0.2 Marca Biaani]
+
+\RequirePackage{fontspec,unicode-math}
+\IfFileExists{spanish.ldf}{\RequirePackage[spanish,es-noshorthands,es-nodecimaldot]{babel}}
+  {\RequirePackage{polyglossia}\setdefaultlanguage{spanish}}
+\RequirePackage{xcolor,graphicx,tikz,xparse}
+\usetikzlibrary{calc,positioning}
+
+% ---------- Colores de marca (canon v1) ----------
+\definecolor{carbon}{HTML}{20201E}
+\definecolor{hueso}{HTML}{F4EBDC}
+\definecolor{azul}{HTML}{4B49E8}
+\definecolor{verde}{HTML}{8AB801}
+\definecolor{naranja}{HTML}{F16A3A}
+\definecolor{azultinte}{HTML}{CFC7DF}
+\definecolor{verdetinte}{HTML}{DDE0AC}
+\definecolor{naranjatinte}{HTML}{F3CFB8}
+\definecolor{verdetinta}{HTML}{4F7000}    % verde seguro para texto
+\definecolor{naranjatinta}{HTML}{B83C00}  % naranja seguro para texto
+
+% ---------- Tipografía (con respaldo) ----------
+\IfFontExistsTF{Nunito}
+  {\setmainfont{Nunito}[BoldFont={* ExtraBold}]\newfontfamily\titulos{Nunito}[UprightFont={* Black},BoldFont={* Black}]}
+  {\setmainfont{Fira Sans}[BoldFont={* SemiBold}]\newfontfamily\titulos{Fira Sans}[UprightFont={* ExtraBold},BoldFont={* Black}]}
+\IfFontExistsTF{Space Mono}{\setmonofont{Space Mono}[Scale=0.9]}{\setmonofont{DejaVu Sans Mono}[Scale=0.85]}
+\IfFontExistsTF{Fira Math}
+  {\setmathfont{Fira Math}}
+  {\setmathfont{Latin Modern Math}
+   \IfFontExistsTF{Fira Sans}{\setmathfont[range=up/num]{Fira Sans}}{}}
+
+% ---------- Modo solucionario ----------
+\directlua{dofile(kpse.find_file("biaani.lua"))}
+\newif\ifbiasol
+\directlua{biaani.setsol()}
+
+% ---------- Piezas gráficas comunes ----------
+\newcommand\pildora[3][azul]{\tikz[baseline=(p.base)]\node[fill=#1,text=#2,rounded corners=7pt,inner xsep=8pt,inner ysep=3pt,font=\small\bfseries](p){#3};}
+\newcommand\reciclado[1]{\pildora[verdetinte]{carbon}{\footnotesize repaso #1}}% marca práctica espaciada
+
+% ---------- Respuestas legibles por máquina ----------
+% \respuesta[forma bonita]{forma SymPy}   ej. \respuesta[\tfrac56]{5/6}   o   \respuesta{x=4}
+% Alumno: línea en blanco. Solucionario: la respuesta en azul. Siempre entra al banco de respuestas.
+\newcommand\hueco{\rule[-2pt]{2.2cm}{0.5pt}}
+\makeatletter
+\NewDocumentCommand\respuesta{o m}{%
+  \IfNoValueTF{#1}{\def\bia@disp{\ensuremath{#2}}}{\def\bia@disp{\ensuremath{#1}}}%
+  \directlua{biaani.agrega("\luaescapestring{\detokenize\expandafter{\bia@disp}}")}%
+  \ifbiasol\textcolor{azul}{\bfseries\bia@disp}\else\hueco\fi}
+% Señuelo: respuesta de un error típico, solo aparece en el banco (no imprime nada aquí)
+\NewDocumentCommand\senuelo{o m}{%
+  \IfNoValueTF{#1}{\def\bia@disp{\ensuremath{#2}}}{\def\bia@disp{\ensuremath{#1}}}%
+  \directlua{biaani.agrega("\luaescapestring{\detokenize\expandafter{\bia@disp}}")}}
+\makeatother
+% \verifica{expresión SymPy}: el cálculo que Python compara con \respuesta. No imprime nada.
+\NewDocumentCommand\verifica{m}{}

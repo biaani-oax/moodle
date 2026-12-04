@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Compila un .tex de Biaani con la clase y la marca compartidas (materias/_comun/latex).
+
+Uso:
+  python tools/compilar.py materias/matematicas/plantillas/demo-plantilla.tex
+  python tools/compilar.py materias/matematicas/plantillas/demo-plantilla.tex --sol   # solucionario
+  python tools/compilar.py archivo.tex --dry-run                                      # solo muestra el comando
+
+Qué hace: pone la carpeta compartida en TEXINPUTS (para que se encuentren biaani-guia.cls,
+biaani-marca.sty y biaani.lua desde cualquier carpeta) y corre latexmk con LuaLaTeX.
+Con --sol el PDF se llama <archivo>-sol.pdf (el nombre termina en "-sol" y eso activa el solucionario).
+Requiere TeX Live o MiKTeX con LuaLaTeX y latexmk.
+"""
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+COMUN = RAIZ / "materias" / "_comun" / "latex"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("tex", help="archivo .tex a compilar")
+    ap.add_argument("--sol", action="store_true", help="genera el solucionario (<archivo>-sol.pdf)")
+    ap.add_argument("--dry-run", action="store_true", help="muestra el comando sin ejecutarlo")
+    a = ap.parse_args()
+
+    tex = Path(a.tex).resolve()
+    if not tex.is_file():
+        sys.exit(f"No existe: {tex}")
+    if not COMUN.is_dir():
+        sys.exit(f"No encuentro la carpeta compartida: {COMUN}")
+
+    cmd = ["latexmk", "-lualatex", "-interaction=nonstopmode", "-halt-on-error"]
+    if a.sol:
+        cmd.append(f"-jobname={tex.stem}-sol")
+    cmd.append(tex.name)
+
+    env = dict(os.environ)
+    # La barra doble final hace que TeX busque también en subcarpetas; el separador final conserva las rutas del sistema.
+    env["TEXINPUTS"] = f"{COMUN}//{os.pathsep}{env.get('TEXINPUTS', '')}"
+
+    print("Carpeta:", tex.parent)
+    print("TEXINPUTS:", env["TEXINPUTS"])
+    print("Comando:", " ".join(cmd))
+    if a.dry_run:
+        return
+    sys.exit(subprocess.run(cmd, cwd=tex.parent, env=env).returncode)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,22 @@
+# Archivos intermedios de LaTeX
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Salida de scripts (se regenera)
+respuestas.csv

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110mm" height="34mm" viewBox="0 0 440 136" font-family="Nunito, 'Fira Sans', 'DejaVu Sans', sans-serif" font-weight="300">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="440" height="136" fill="white"/>
+<line x1="30.0" y1="70.0" x2="410.0" y2="70.0" stroke="#20201E" stroke-width="1.4" />
+<line x1="30.0" y1="70.0" x2="30.0" y2="78.0" stroke="#20201E" stroke-width="1" />
+<text x="30.0" y="94.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >0 m</text>
+<line x1="61.7" y1="70.0" x2="61.7" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="93.3" y1="70.0" x2="93.3" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="125.0" y1="70.0" x2="125.0" y2="78.0" stroke="#20201E" stroke-width="1" />
+<text x="125.0" y="94.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >3 m</text>
+<line x1="156.7" y1="70.0" x2="156.7" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="188.3" y1="70.0" x2="188.3" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="220.0" y1="70.0" x2="220.0" y2="78.0" stroke="#20201E" stroke-width="1" />
+<text x="220.0" y="94.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >6 m</text>
+<line x1="251.7" y1="70.0" x2="251.7" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="283.3" y1="70.0" x2="283.3" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="315.0" y1="70.0" x2="315.0" y2="78.0" stroke="#20201E" stroke-width="1" />
+<text x="315.0" y="94.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >9 m</text>
+<line x1="346.7" y1="70.0" x2="346.7" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="378.3" y1="70.0" x2="378.3" y2="74.0" stroke="#20201E" stroke-width="1" />
+<line x1="410.0" y1="70.0" x2="410.0" y2="78.0" stroke="#20201E" stroke-width="1" />
+<text x="410.0" y="94.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >12 m</text>
+<rect x="17.0" y="40.0" width="26" height="14" rx="3" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="22.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<circle cx="38.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<text x="30.0" y="32.0" font-size="12" fill="#4B49E8" text-anchor="middle" font-weight="300" >t = 0 s</text>
+<rect x="112.0" y="40.0" width="26" height="14" rx="3" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="117.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<circle cx="133.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<text x="125.0" y="32.0" font-size="12" fill="#4B49E8" text-anchor="middle" font-weight="300" >t = 2 s</text>
+<rect x="207.0" y="40.0" width="26" height="14" rx="3" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="212.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<circle cx="228.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<text x="220.0" y="32.0" font-size="12" fill="#4B49E8" text-anchor="middle" font-weight="300" >t = 4 s</text>
+<rect x="302.0" y="40.0" width="26" height="14" rx="3" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="307.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<circle cx="323.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<text x="315.0" y="32.0" font-size="12" fill="#4B49E8" text-anchor="middle" font-weight="300" >t = 6 s</text>
+<rect x="397.0" y="40.0" width="26" height="14" rx="3" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="402.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<circle cx="418.0" cy="60.0" r="5" fill="white" stroke="#20201E" stroke-width="1.2"/>
+<text x="410.0" y="32.0" font-size="12" fill="#4B49E8" text-anchor="middle" font-weight="300" >t = 8 s</text>
+<text x="220.0" y="128.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >Una foto cada 2 s: el triciclo avanza lo mismo en cada intervalo</text>
+</svg>

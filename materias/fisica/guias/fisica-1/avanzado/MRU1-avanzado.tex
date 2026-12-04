@@ -1,0 +1,56 @@
+% MRU1 pista avanzada: problemas originales "al estilo" de la Olimpiada de Física (SMF): varios incisos, estimación y análisis de datos.
+%   python tools/compilar.py materias/fisica/guias/fisica-1/avanzado/MRU1-avanzado.tex [--sol]
+%   python3 materias/fisica/scripts/verificar.py materias/fisica/guias/fisica-1/avanzado/MRU1-avanzado.tex
+\documentclass{biaani-guia}
+\usepackage{biaani-fisica}
+\guiatitulo{MRU para olimpiada}
+\guiasubtitulo{Encuentros, rapidez media, estimación y datos con incertidumbre}
+\guianivel{MRU1-A}
+\guiatema{Física}
+\guiaclave{MRU1-AVZ}
+
+\begin{document}
+\section{MRU1 \textbullet\ Pista avanzada}
+{\small Problemas originales al estilo de la Olimpiada de Física. Escribe tu razonamiento: en concurso, el procedimiento vale tanto como el número.}
+
+\begin{problema}[MRU1-A01]
+\textbf{Los colectivos.} Entre la ciudad de Oaxaca y Monte Albán hay unos \qty{10}{km} de camino (dato aproximado; la situación es ficticia). A las 8:00 sale un colectivo A de Oaxaca a \qty{36}{km/h} y, a la misma hora, un colectivo B de Monte Albán hacia Oaxaca a \qty{24}{km/h}. Suponlos con rapidez constante y el camino recto.
+\begin{incisos}
+\inciso[2] ¿Cuántos minutos después de las 8:00 se cruzan? \hfill \respuesta[\qty{10}{min}]{10 min}\verifica{10 km / (36 km/h + 24 km/h)}\senuelo[\qty{50}{min}]{50 min}
+\inciso[2] ¿A qué distancia de Oaxaca? \hfill \respuesta[\qty{6}{km}]{6 km}\verifica{36 km/h * 10 km / (36 km/h + 24 km/h)}\senuelo[\qty{5}{km}]{5 km}
+\inciso[2] Dibuja en una misma gráfica \(x\)–\(t\) los dos movimientos (toma \(x=0\) en Oaxaca). ¿Qué representa el punto donde se cortan?
+\inciso[3] Si B sale 5 minutos tarde, ¿a qué distancia de Oaxaca se cruzan ahora? \hfill \respuesta[\qty{7.2}{km}]{7.2 km}\verifica{36 km/h * (5 min + (10 km - 36 km/h * 5 min) / (36 km/h + 24 km/h))}\senuelo[\qty{6}{km}]{6 km}
+\end{incisos}
+\end{problema}
+
+\begin{problema}[MRU1-A02]
+\textbf{La trampa del promedio.} Una ciclista va a un pueblo a \qty{60}{km/h} y regresa por el mismo camino a \qty{40}{km/h}.
+\begin{incisos}
+\inciso[3] ¿Cuál es su rapidez media en el viaje redondo? (No es \qty{50}{km/h}: compruébalo con una distancia cualquiera, por ejemplo \qty{120}{km}.) \hfill \respuesta[\qty{48}{km/h}]{48 km/h}\verifica{2 * 120 km / (120 km / (60 km/h) + 120 km / (40 km/h))}\senuelo[\qty{50}{km/h}]{50 km/h}
+\inciso[2] Demuestra que para cualquier distancia \(d\) la rapidez media es \(\dfrac{2v_1v_2}{v_1+v_2}\). \hfill \respuesta[\dfrac{2v_1v_2}{v_1+v_2}]{sym: 2*v1*v2/(v1+v2)}\verifica{sym: 2*d/(d/v1 + d/v2)}
+\end{incisos}
+\end{problema}
+\bancorespuestas
+
+\begin{estimacion}[Estimación (Fermi): ¿cuánto caminas en un año?]
+Sin calculadora y con números redondos: estima cuántos kilómetros caminas en un año. Decide tú cuánto caminas al día y a qué rapidez (una persona camina a poco más de \qty{1}{m/s}\porverificar). Lo que se califica es que tus supuestos sean razonables y estén escritos; basta con acertar el \textbf{orden de magnitud} (¿decenas, cientos o miles de km?).
+\ifbiasol\par\textcolor{azul}{Ejemplo: \qty{1}{h} al día a \qty{1.4}{m/s} son unos \qty{5}{km} diarios; por 365 días, unos \qty{1800}{km}: orden de magnitud, \emph{miles} de km.}\fi
+\end{estimacion}
+
+\begin{problema}[MRU1-A03]
+\textbf{Parte experimental: datos con incertidumbre.} Un equipo midió su carrito tres veces en cada marca; estos son los promedios:\par
+{\centering\begin{tabular}{c|cccc}
+\(x\) (\unit{m}) & 0.50 & 1.00 & 1.50 & 2.00\\\hline
+\(\bar t\) (\unit{s}) & 1.02 & 1.98 & 3.05 & 3.96
+\end{tabular}\par}
+\begin{incisos}
+\inciso[2] Grafica \(x\) contra \(\bar t\). ¿Los datos son compatibles con un MRU? Justifica.
+\inciso[3] Ajusta una recta que pase por el origen, \(x=v\,t\). Con mínimos cuadrados, \(v=\dfrac{\sum x_i t_i}{\sum t_i^2}\). ¿Cuánto vale \(v\)? \hfill \respuesta[\qty{0.500}{m/s}]{0.500 m/s}\verifica{(0.50*1.02 + 1.00*1.98 + 1.50*3.05 + 2.00*3.96) m*s / ((1.02**2 + 1.98**2 + 3.05**2 + 3.96**2) s**2)}\senuelo[\qty{2.00}{s/m}]{2.00 s/m}
+\inciso[2] Si cada tiempo tiene una incertidumbre de \(\pm\qty{0.05}{s}\), ¿cuál es la incertidumbre relativa del tiempo en la marca de \qty{2.00}{m}? \hfill \respuesta[\qty{1.26}{\percent}]{1.26 percent}\verifica{0.05 s / (3.96 s)}\senuelo[\qty{5}{\percent}]{5 percent}
+\inciso[1] ¿Por qué conviene arrancar el carrito antes de la salida?
+\end{incisos}
+\end{problema}
+\bancorespuestas
+
+\semaforo
+\end{document}

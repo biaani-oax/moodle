@@ -1,0 +1,51 @@
+% MRU1: práctica experimental con equipo maker. ⚠️ Confirmar con Edgardo qué carritos/motores hay antes de usarla.
+%   python tools/compilar.py materias/fisica/guias/fisica-1/base/MRU1-practica.tex [--sol]
+\documentclass{biaani-guia}
+\usepackage{biaani-fisica}
+\guiatitulo{¿Mi carrito va parejo?}
+\guiasubtitulo{Práctica experimental de MRU}
+\guianivel{MRU1}
+\guiatema{Física}
+\guiaclave{MRU1-PRAC}
+
+\begin{document}
+\begin{practica}{¿Mi carrito va parejo?}
+\textbf{Pregunta:} un carrito de pilas (o impreso en 3D con un motor de juguete), ¿avanza con rapidez constante? ¿Cuánto vale?\par
+\textbf{Tiempo:} \qty{40}{min} (la práctica guiada de la sesión). Equipos de 2: una persona suelta y otra mide.
+
+\hipotesis
+
+\materiales{\begin{itemize}
+\item Carrito de pilas o carrito maker con motor TT\porverificar.
+\item Cinta métrica o flexómetro y cinta adhesiva de color (para marcar 0.5, 1.0, 1.5 y \qty{2.0}{m}).
+\item Cronómetro del teléfono o, mejor, video en cámara lenta (el video evita el tiempo de reacción).
+\item Computadora con hoja de cálculo (o papel cuadriculado).
+\end{itemize}}
+
+\procedimiento
+\begin{enumerate}
+\item Marca la salida y las cuatro distancias en el piso, en línea recta.
+\item Arranca el carrito \qty{30}{cm} \emph{antes} de la salida: así ya va a su rapidez de crucero al pasar por 0.
+\item Mide el tiempo desde la salida hasta cada marca. Repite \textbf{3 veces} cada distancia.
+\item Calcula el promedio de los tres tiempos de cada distancia.
+\end{enumerate}
+
+\registro
+\tabladatos{5}{5}{\(d\) (\unit{m}) & \(t_1\) (\unit{s}) & \(t_2\) (\unit{s}) & \(t_3\) (\unit{s}) & \(\bar t\) (\unit{s})}
+
+\analisis
+\begin{enumerate}
+\item Grafica \(x\) (vertical) contra \(\bar t\) (horizontal). Si los puntos quedan en una recta que pasa por el origen, el movimiento es MRU.
+\item La rapidez es la \textbf{pendiente}: \(v=\Delta x/\Delta t\). Mi resultado: \(v=\)\hueco\ \unit{m/s}.
+\item \textbf{Incertidumbre:} ¿cuánto cambian tus tres tiempos entre sí? La mitad de esa diferencia (el ``rango'' entre 2) es tu incertidumbre en \(t\). Si mediste con el dedo, el tiempo de reacción de una persona ronda unas décimas de segundo\porverificar.
+\end{enumerate}
+\begin{ejemplo}[Así se ve con datos de otro equipo]
+\figura[width=0.8\linewidth]{MRU1-carrito-xt}
+Con los promedios \((\qty{1.02}{s},\qty{0.50}{m})\), \((\qty{1.98}{s},\qty{1.00}{m})\), \((\qty{3.05}{s},\qty{1.50}{m})\) y \((\qty{3.96}{s},\qty{2.00}{m})\) la recta pasa casi por el origen y su pendiente da \(v\approx\qty{0.50}{m/s}\).
+\end{ejemplo}
+
+\conclusion
+\end{practica}
+
+\semaforo
+\end{document}

@@ -1,6 +1,6 @@
 # AV-PY4-P01 · Tonal gigante
 
-**Pista avanzada · estilo OMI/omegaUp (entrada y salida estándar)**
+**Pista avanzada · estilo concurso, en Python (entrada y salida estándar, como en omegaUp)**
 
 El *tonalpohualli* mexica combina un número del 1 al 13 con uno de 20 signos (Cipactli = 1, …, Xóchitl = 20). El día 1 es «1 Cipactli» y cada día avanzan los dos a la vez.
 
@@ -25,7 +25,7 @@ Entrada        Salida
 
 ## Qué se aprende
 - Escribir **una función** `fecha(d)` y llamarla `T` veces.
-- En C++, `int` llega a ~2.1 × 10⁹: con `d` hasta 10¹⁸ hay que usar `long long`. En Python no pasa.
-- Leer rápido: en C++, `ios::sync_with_stdio(false); cin.tie(nullptr);`.
+- Los enteros de Python no se desbordan: 10¹⁸ cabe sin problema.
+- Leer rápido: con 10⁴ líneas, `input()` en un ciclo es lento; lee todo de una vez con `sys.stdin.read().split()` y escribe una sola vez con `"\n".join(...)`.
 
-Verifica: `python materias/programacion/scripts/verificar.py <esta carpeta> --ref` (o `--alumno` con tu `alumno.py` / `alumno.cpp`).
+Verifica: `python materias/programacion/scripts/verificar.py <esta carpeta> --ref` (o `--alumno` con tu `alumno.py`).

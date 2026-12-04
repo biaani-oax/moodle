@@ -3,8 +3,8 @@
 
 Busca retos dentro de las carpetas que le des y los califica sin IA:
   * Reto con pruebas (carpeta con test_*.py): corre pytest contra solucion.py (--ref) o alumno.py (--alumno).
-  * Problema de entrada/salida (carpeta con casos/*.in y *.out, estilo OMI/omegaUp): ejecuta
-    solucion.py y/o solucion.cpp con cada .in y compara su salida con el .out.
+  * Problema de entrada/salida (carpeta con casos/*.in y *.out, estilo omegaUp): ejecuta
+    solucion.py (o alumno.py) con cada .in y compara su salida con el .out.
 
 Uso (desde la raíz del repo):
   python materias/programacion/scripts/verificar.py materias/programacion/ejercicios --ref
@@ -12,19 +12,17 @@ Uso (desde la raíz del repo):
   python materias/programacion/scripts/verificar.py <carpeta> --plantilla   # alumno.py SIN resolver debe FALLAR
   python materias/programacion/scripts/verificar.py <carpeta> --ref --solo PY4-R03
 
---ref        califica las soluciones de referencia (lo que corre Edgardo antes de publicar). Es el modo por defecto.
+--ref        califica las soluciones de referencia (solucion.py) (lo que corre Edgardo antes de publicar). Es el modo por defecto.
 --alumno     califica alumno.py (lo que corre el alumno en su computadora).
 --plantilla  revisa que las pruebas sí detecten un alumno.py vacío (si una plantilla pasa, la prueba es floja).
 Sale con código 0 si todo salió como se esperaba; 1 si hubo fallas.
-Requiere Python 3.9+ y pytest; para C++, g++ con -std=gnu++20 (el mismo estándar que la IOI 2025).
+Requiere Python 3.9+ y pytest. Solo Python: el curso no usa C++.
 """
 import argparse
 import os
 import re
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 TIEMPO = 5  # segundos por caso de entrada/salida
@@ -62,68 +60,42 @@ def normaliza(texto):
     return [linea.split() for linea in texto.strip().splitlines()]
 
 
-def compila_cpp(fuente, carpeta_tmp):
-    exe = Path(carpeta_tmp) / "sol"
-    r = subprocess.run(["g++", "-std=gnu++20", "-O2", "-pipe", "-o", str(exe), str(fuente)],
-                       capture_output=True, text=True)
-    if r.returncode != 0:
-        return None, r.stderr
-    return [str(exe)], ""
-
-
 def corre_io(d, modo):
-    nombre = "solucion" if modo == "ref" else "alumno"
-    programas = []
-    tmp = tempfile.mkdtemp(prefix="biaani-")
-    try:
-        if (d / f"{nombre}.py").exists():
-            programas.append(("py", [sys.executable, "-I", str(d / f"{nombre}.py")]))
-        if (d / f"{nombre}.cpp").exists():
-            if shutil.which("g++") is None:
-                programas.append(("cpp", None))
-            else:
-                cmd, err = compila_cpp(d / f"{nombre}.cpp", tmp)
-                if cmd is None:
-                    return False, "C++ no compila:\n" + err[-800:], ""
-                programas.append(("cpp", cmd))
-        if not programas:
-            return False, f"no hay {nombre}.py ni {nombre}.cpp", ""
-        casos = sorted((d / "casos").glob("*.in"))
-        if not casos:
-            return False, "la carpeta casos/ no tiene .in", ""
-        fallas, detalle = [], []
-        for lenguaje, cmd in programas:
-            if cmd is None:
-                detalle.append("cpp: g++ no instalado, se omitió")
-                continue
-            for caso in casos:
-                esperado = caso.with_suffix(".out")
-                if not esperado.exists():
-                    fallas.append(f"{lenguaje}:{caso.name} sin .out")
-                    continue
-                try:
-                    r = subprocess.run(cmd, stdin=caso.open("rb"), capture_output=True, timeout=TIEMPO)
-                except subprocess.TimeoutExpired:
-                    fallas.append(f"{lenguaje}:{caso.stem} tardó más de {TIEMPO} s")
-                    continue
-                salida = r.stdout.decode("utf-8", "replace")
-                if r.returncode != 0:
-                    fallas.append(f"{lenguaje}:{caso.stem} terminó con error {r.returncode}")
-                elif normaliza(salida) != normaliza(esperado.read_text(encoding="utf-8")):
-                    fallas.append(f"{lenguaje}:{caso.stem} salida distinta")
-            detalle.append(f"{lenguaje}: {len(casos)} casos")
-        resumen = "; ".join(detalle) + (" · FALLAS: " + ", ".join(fallas) if fallas else "")
-        return not fallas, resumen, ""
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
+    programa = d / ("solucion.py" if modo == "ref" else "alumno.py")
+    if not programa.exists():
+        return False, f"no existe {programa.name}", ""
+    casos = sorted((d / "casos").glob("*.in"))
+    if not casos:
+        return False, "la carpeta casos/ no tiene .in", ""
+    fallas = []
+    for caso in casos:
+        esperado = caso.with_suffix(".out")
+        if not esperado.exists():
+            fallas.append(f"{caso.stem} sin .out")
+            continue
+        try:
+            with caso.open("rb") as entrada:
+                r = subprocess.run([sys.executable, "-I", str(programa)], stdin=entrada,
+                                   capture_output=True, timeout=TIEMPO)
+        except subprocess.TimeoutExpired:
+            fallas.append(f"{caso.stem} tardó más de {TIEMPO} s")
+            continue
+        if r.returncode != 0:
+            fallas.append(f"{caso.stem} terminó con error")
+        elif normaliza(r.stdout.decode("utf-8", "replace")) != normaliza(esperado.read_text(encoding="utf-8")):
+            fallas.append(f"{caso.stem} salida distinta")
+    resumen = f"{len(casos) - len(fallas)} de {len(casos)} casos"
+    if fallas:
+        resumen += " · " + ", ".join(fallas[:5]) + (" …" if len(fallas) > 5 else "")
+    return not fallas, resumen, ""
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("carpetas", nargs="+", help="carpetas con retos (se buscan dentro, recursivamente)")
     g = ap.add_mutually_exclusive_group()
-    g.add_argument("--ref", action="store_true", help="califica solucion.py / solucion.cpp (por defecto)")
-    g.add_argument("--alumno", action="store_true", help="califica alumno.py / alumno.cpp")
+    g.add_argument("--ref", action="store_true", help="califica solucion.py (por defecto)")
+    g.add_argument("--alumno", action="store_true", help="califica alumno.py")
     g.add_argument("--plantilla", action="store_true", help="alumno.py sin resolver debe fallar")
     ap.add_argument("--solo", help="solo retos cuyo nombre de carpeta empiece así (ej. PY4-R03)")
     ap.add_argument("-v", "--detalle", action="store_true", help="muestra la salida completa de pytest si falla")

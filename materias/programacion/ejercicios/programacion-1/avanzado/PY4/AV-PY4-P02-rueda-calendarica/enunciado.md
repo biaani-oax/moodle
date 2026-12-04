@@ -1,6 +1,6 @@
 # AV-PY4-P02 · Rueda calendárica
 
-**Pista avanzada · estilo OMI/omegaUp**
+**Pista avanzada · estilo concurso, en Python**
 
 En Mesoamérica corrían a la vez una cuenta de 260 días (*tonalpohualli*) y otra de 365 (*xiuhpohualli*). La misma combinación de las dos fechas volvía cada 18 980 días: 52 años de 365 días, la «atadura de años».
 
@@ -21,4 +21,5 @@ Entrada        Salida
 ## Qué se aprende
 - Escribir **tu propia** función `mcd(a, b)` con el algoritmo de Euclides (≈ 300 a. C.), y usarla dentro de `mcm(a, b)`.
 - Funciones que llaman a funciones, y recursión: `mcd(a, b) = mcd(b, a % b)`.
-- En C++: `a * b` puede llegar a 10¹⁸ y desborda `int`; calcula `a / mcd(a, b) * b` con `long long`.
+- Sin `math.gcd` ni `math.lcm`: el chiste es escribir la función tú.
+- Divide antes de multiplicar (`a // mcd(a, b) * b`): da lo mismo en Python, pero es el hábito que evita errores en otros lenguajes y con números de punto flotante.

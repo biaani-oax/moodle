@@ -182,7 +182,7 @@ Cada reto es una carpeta en \texttt{ejercicios/programacion-1/base/PY4/}. Abre \
 
 \begin{retocodigo}[PY4-R01]{Así se trabaja un reto}
 \begin{terminal}
-> python -m pytest PY4-R01-precio-tianguis
+$ python -m pytest PY4-R01-precio-tianguis
 FAILED test_kilos_enteros - assert None == 60
 \end{terminal}
 \py{None == 60}: tu función no regresó nada. ¿Te faltó el \py{return}? Corrige y vuelve a correr hasta ver \texttt{5 passed}.
@@ -202,9 +202,22 @@ R07 & La cuenta de los días mexica & 3\\
 R08 & Maratón de series (texto con formato) & 3\\
 R09 & Ticket con IVA (función que llama a otra) & 3\\
 R10 & El sapo y la cuesta & 3\\
+R11 & Reseñas con IA (el modelo entra como parámetro) & IA\\
 \end{tabular}
 \end{center}
-{\small Meta de la sesión: R01 a R06 en verde. R07 a R10 son para quien va más rápido o para la casa.}
+{\small Meta de la sesión: R01 a R06 en verde. R07 a R11 son para quien va más rápido o para la casa.}
+
+\begin{definicion}[Hacia la IA: un modelo también es una función]
+En Hugging Face, un modelo se usa igual que las funciones de hoy: le das un argumento y te regresa un resultado.
+\begin{codigo}
+from transformers import pipeline
+
+modelo = pipeline("text-classification",
+                  model="pysentimiento/robertuito-sentiment-analysis")
+print(modelo("¡Qué juegazo!"))   # [{'label': 'POS', 'score': 0.9...}]
+\end{codigo}
+En el reto R11 tu función \textbf{recibe el modelo como parámetro}. Así las pruebas usan un modelo de mentiras y te califican igual en cualquier computadora, sin internet. Lo mismo harás con modelos de voz y de imágenes en el área IA.
+\end{definicion}
 
 \section{Juego de recuperación: subasta de salidas}
 \begin{dinamica}[Subasta de salidas (15 min, en equipos)]
@@ -212,7 +225,7 @@ Edgardo proyecta un código corto; cada equipo tiene 100 puntos para apostar a q
 \end{dinamica}
 
 \begin{reto}[Pista avanzada]
-¿Te late concursar? En \texttt{PY4-avanzado} escribes las mismas funciones en \textbf{C++}, el lenguaje de la Olimpiada Internacional de Informática, y resuelves dos problemas con entrada y salida estándar como en omegaUp.
+¿Te late concursar? En \texttt{PY4-avanzado} escribes funciones recursivas, lees datos grandes rápido y resuelves dos problemas con entrada y salida estándar, como en omegaUp. Todo en Python.
 \end{reto}
 
 \semaforo

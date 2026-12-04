@@ -2,6 +2,15 @@
 
 **Curso de Programación y herramientas digitales Biaani** · 2026-12-04
 
+## Respuestas de Edgardo (2026-12-04)
+- **P2:** las computadoras tienen Windows, pero **programación se dará en Linux** para que los alumnos aprendan ahí.
+- **Lenguaje:** **solo Python**; nada de C++ (quizá después, en robótica).
+- **Autoevaluación:** se conserva.
+- **Rumbo:** **todo encaminado a usar IA** (Hugging Face, modelos de voz y de difusión).
+- Siguen abiertas: P1, P3, P4 y P5 (se mantienen los supuestos de abajo).
+
+## Preguntas originales
+
 El prompt pide una sola ronda de preguntas antes de proponer. Para no detener el trabajo, cada pregunta trae la opción que **asumí** (⚠️) para avanzar con el mapa y el módulo de muestra. Si eliges otra, solo cambian las partes marcadas.
 
 ## Decisiones heredadas de Matemáticas (no se preguntan)
@@ -19,8 +28,8 @@ El prompt pide una sola ronda de preguntas antes de proponer. Para no detener el
 ### P2. Sistema operativo y equipo de las computadoras de los alumnos
 | Opción | Qué implica |
 |---|---|
-| A. Windows 10/11, 8 GB RAM ⚠️ **(asumida)** | Python 3.12 + VS Code + pytest; Inkscape; CAD 3D en navegador. |
-| B. Linux | Todo lo anterior sin costo; g++ ya incluido. |
+| A. Windows 10/11, 8 GB RAM | Python 3.12 + VS Code + pytest; Inkscape; CAD 3D en navegador. |
+| B. Linux ✓ **(elegida por Edgardo para programación)** | Python, pytest y las bibliotecas de IA sin costo; la terminal se aprende desde PY1. |
 | C. Equipos viejos (4 GB) o Chromebook | Python en navegador (por ejemplo, un servidor Jupyter en la academia); CAD solo en navegador. |
 
 **Necesito:** sistema, RAM, si hay internet estable y si los alumnos pueden instalar programas.
@@ -28,8 +37,8 @@ El prompt pide una sola ronda de preguntas antes de proponer. Para no detener el
 ### P3. ¿Hay alumnos que quieran concursar ya?
 | Opción | Qué implica |
 |---|---|
-| A. No todavía; piloto de 2 a 4 el próximo año ⚠️ **(asumida)** | La pista avanzada se escribe por módulo (1–2 páginas) y se abre en serio cuando haya grupo. |
-| B. Sí, ya hay 1 o 2 | Se adelanta AV1 (de Python a C++) y se inscriben en omegaUp. |
+| A. No todavía; piloto de 2 a 4 el próximo año ⚠️ **(asumida)** | La pista avanzada (en Python) se escribe por módulo y se abre en serio cuando haya grupo. |
+| B. Sí, ya hay 1 o 2 | Se adelanta AV1 (Python para jueces) y se inscriben en omegaUp. |
 
 ### P4. ¿Una edición o curso continuo?
 | Opción | Qué implica |
@@ -40,11 +49,11 @@ El prompt pide una sola ronda de preguntas antes de proponer. Para no detener el
 ### P5. Horas totales que puedes ofrecer
 | Opción | Qué implica |
 |---|---|
-| A. 9 sesiones (≈13.5 h): ruta mínima | Python base + una página + una pieza CAD + proyecto. |
-| B. 18 sesiones (≈27 h): todo lo que ENTRA ⚠️ **(asumida como meta)** | Agrega datos, JS, Git y más CAD. |
-| C. 18 + pista avanzada (≈13 módulos más) | Para quienes van a concursar. |
+| A. 9 sesiones (≈13.5 h): ruta mínima | Python base + texto, voz, imágenes con IA + demo web. |
+| B. 13 sesiones (≈19.5 h): todo lo que ENTRA ⚠️ **(asumida como meta)** | Agrega archivos, entornos, datos y Git. |
+| C. 13 + pista avanzada (≈13 módulos más) | Para quienes van a concursar. |
 
 ## Lo que asumí y dónde impacta
-- Herramientas (Python 3.12, VS Code, pytest, Inkscape, CAD en navegador): `fase-1-mapa-curricular.md` §3.
-- Avanzado en C++ desde AV1: `investigacion.md` §1.
+- Herramientas (Linux, Python, VS Code, pytest, Hugging Face): `fase-1-mapa-curricular.md` §3.
+- Pista avanzada en Python: `fase-1-mapa-curricular.md` §5.
 - Calificación local con pytest antes de CodeRunner: `moodle-coderunner.md`.

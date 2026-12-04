@@ -16,7 +16,7 @@
    ```
    sudo docker run -d -p 4000:80 --name jobe trampgeek/jobeinabox:latest
    ```
-   Probar: `curl http://<ip-jobe>:4000/jobe/index.php/restapi/languages` debe listar `python3` y `cpp`.
+   Probar: `curl http://<ip-jobe>:4000/jobe/index.php/restapi/languages` debe listar `python3`.
 2. **En Moodle:** instalar el plugin `qtype_coderunner` (y su dependencia `qbehaviour_adaptive_adapted_for_coderunner`) desde *Administración del sitio > Extensiones*. Verificar que la versión del plugin soporte la versión de Moodle instalada ⚠️.
 3. *Administración del sitio > Extensiones > Tipos de pregunta > CodeRunner*: poner la dirección del servidor Jobe (`<ip-jobe>:4000`).
 4. *Administración del sitio > Seguridad > Seguridad HTTP*: agregar `4000` a **cURL allowed ports** y, si Jobe está en la red interna, quitar su IP de **cURL blocked hosts**.
@@ -28,7 +28,8 @@
 | `alumno.py` | «Answer box preload» (lo que ve el alumno al abrir) |
 | `solucion.py` | «Answer» (CodeRunner la valida contra los casos al guardar) |
 | Cada `assert mod.f(x) == y` | Un caso: *Test* = `print(f(x))`, *Expected* = `y` |
-| Problemas `casos/*.in` / `*.out` (avanzado) | Tipo `cpp` o `python3` con *Standard input* = `.in` y *Expected* = `.out` |
+| Problemas `casos/*.in` / `*.out` (avanzado) | Tipo `python3` con *Standard input* = `.in` y *Expected* = `.out` |
+| Retos con IA (modelo como parámetro) | Tipo `python3`; el modelo de mentiras va en el *Template* de la pregunta. Jobe no tiene GPU ni internet: los modelos reales nunca corren en CodeRunner |
 
 Ejemplo (PY4-R01): tipo `python3`, caso `print(precio_total(2, 30))` → `60`; caso `print(precio_total(0.25, 18.5))` → `4.62`.
 

@@ -1,6 +1,6 @@
-# Programación y herramientas digitales
+# Programación: Python hacia la IA
 
-Curso de **programación sencilla y herramientas útiles para cualquier carrera** (Python, CAD, HTML/CSS/JS, Git) con una pista para **concursos** (OMI, en C++).
+Curso de **Python en Linux encaminado a usar IA** (Hugging Face: texto, voz e imágenes por difusión), con autoevaluación automática y una pista para **concursos** (omegaUp, también en Python). Solo Python.
 
 ```
 guias/programacion-1/{base,avanzado}/       guías por módulo (LaTeX, clase biaani-guia)
@@ -12,15 +12,15 @@ docs/                                       diagnóstico, mapa, investigación, 
 CLAUDE.md                                   convenciones para generar módulos
 ```
 
-**Dos pistas:** `base` = programar para la escuela y el trabajo (proyectos que se ven); `avanzado` = concursos (C++, temario tipo IOI).
+**Dos pistas:** `base` = Python y apps con IA que se pueden mostrar; `avanzado` = concursos (Python, temario tipo IOI).
 
 ## Dónde está cada cosa
-- **Mapa y ruta mínima (9 sesiones):** `docs/fase-1-mapa-curricular.md` (borrador por aprobar).
+- **Mapa y ruta mínima (9 sesiones, de cero a una app con IA):** `docs/fase-1-mapa-curricular.md` (borrador por aprobar).
 - **Preguntas de la Fase 0 y supuestos:** `docs/fase-0-diagnostico.md`.
 - **Investigación con fuentes:** `docs/investigacion.md`.
 - **Moodle y CodeRunner:** `docs/moodle-coderunner.md`.
 - **Decisiones y siguiente paso:** `docs/estado-consolidado.md`.
-- **Módulo de muestra:** PY4 Funciones (guía base, 10 retos, página avanzada y 2 problemas en C++).
+- **Módulo de muestra:** PY4 Funciones (guía base, 11 retos, uno de ellos con IA; página avanzada y 2 problemas tipo juez).
 
 ## Comandos (desde la raíz del repositorio)
 
@@ -32,7 +32,7 @@ python tools/compilar.py materias/programacion/guias/programacion-1/base/PY4-gui
 # Verificar que lo que dice la guía es cierto (ejecuta el código de "¿Qué imprime?")
 python materias/programacion/scripts/verificar_guia.py materias/programacion/guias/programacion-1/base/PY4-guia.tex
 
-# Verificar las soluciones de referencia de todos los retos (Python y C++)
+# Verificar las soluciones de referencia de todos los retos
 python materias/programacion/scripts/verificar.py materias/programacion/ejercicios --ref
 
 # Revisar que las pruebas sí detectan una plantilla sin resolver
@@ -43,4 +43,4 @@ cd materias/programacion/ejercicios/programacion-1/base/PY4
 python -m pytest PY4-R01-precio-tianguis
 ```
 
-Requiere LuaLaTeX y `latexmk` para las guías; Python 3.9+ y `pytest` para los retos; `g++` para la pista avanzada. Las figuras se guardan en SVG y `tools/compilar.py` las convierte a PDF con Inkscape o `rsvg-convert`.
+Requiere LuaLaTeX y `latexmk` para las guías; Python 3.9+ y `pytest` para los retos (las pruebas de IA usan modelos de mentiras: no necesitan internet ni GPU); `transformers`, `diffusers` y `gradio` solo para las demos con modelos reales. Las figuras se guardan en SVG y `tools/compilar.py` las convierte a PDF con Inkscape o `rsvg-convert`.

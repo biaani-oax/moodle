@@ -16,13 +16,15 @@ Consultado el 2026-12-04. ✓ = visto en la fuente · ⚠️ = no verificado o f
 | Lenguajes permitidos en la **OMI nacional**. | ⚠️ | No encontré la convocatoria vigente. Dado que la IOI es solo C++ y la OMI selecciona para la IOI, **C++ es la apuesta segura**. Confirmar en olimpiadadeinformatica.org.mx. |
 | Comité de la OMI en Oaxaca y fechas de la etapa estatal. | ⚠️ | Pendiente. |
 
-**Decisión que sale de aquí:** la pista avanzada usa Python para pensar y C++ para competir. El salto a C++ es el módulo AV1, y cada módulo base trae su página avanzada en C++.
+| omegaUp acepta Python 3 (3.10 o más nuevo), además de C, C++, Java y Karel. | ✓ | [omegaUp: referencia](https://omegaup.github.io/documentation/en/reference) |
+
+**Decisión (Edgardo, 2026-12-04): solo Python.** La pista avanzada se entrena en omegaUp con Python. ⚠️ La IOI solo acepta C++: si un alumno llega a la selección nacional, ese salto se planea aparte (quizá con robótica).
 
 ## 2. Calificar código en Moodle: CodeRunner
 
 | Hecho | Estado | Fuente |
 |---|---|---|
-| CodeRunner es un tipo de pregunta de Moodle que ejecuta el código del alumno contra casos de prueba. Lenguajes: Python3, C, C++, Java, PHP, JavaScript (NodeJS), Octave y Matlab. | ✓ | [moodle.org/plugins/qtype_coderunner](https://moodle.org/plugins/qtype_coderunner), [documentación](https://docs.moodle.org/en/CodeRunner_question_type) |
+| CodeRunner es un tipo de pregunta de Moodle que ejecuta el código del alumno contra casos de prueba. Lenguajes: Python3 (el que usamos), C, C++, Java, PHP, JavaScript (NodeJS), Octave y Matlab. | ✓ | [moodle.org/plugins/qtype_coderunner](https://moodle.org/plugins/qtype_coderunner), [documentación](https://docs.moodle.org/en/CodeRunner_question_type) |
 | El código se ejecuta en un servidor aparte llamado **Jobe**; para producción se recomienda instalar uno propio y en una máquina dedicada. | ✓ | [moodle.org/plugins/qtype_coderunner](https://moodle.org/plugins/qtype_coderunner) |
 | JobeInABox: imagen Docker lista (`docker run -d -p 4000:80 --name jobe trampgeek/jobeinabox:latest`); hay que agregar el puerto 4000 a «cURL allowed ports» en Moodle. | ✓ | [github.com/trampgeek/jobeinabox](https://github.com/trampgeek/jobeinabox) |
 | Compatibilidad exacta de la última versión de CodeRunner con la versión de Moodle que se instale. | ⚠️ | Revisar en la página del plugin el día de la instalación. |
@@ -40,7 +42,18 @@ Detalle de instalación y cómo se traducen nuestros retos: `moodle-coderunner.m
 
 **Qué implica:** no hay un estándar SEP de programación tan claro como en Matemáticas. La pista base se guía por **utilidad** (proyectos que se ven) y por el temario de fundamentos de la IOI en su parte inicial. El grado SEP se escribe ⚠️ hasta revisar Cultura Digital.
 
-## 4. Datos que usan los retos del módulo PY4
+## 4. IA con Hugging Face
+
+| Hecho | Estado | Fuente |
+|---|---|---|
+| `stabilityai/sd-turbo`: texto a imagen en **1 paso** (`num_inference_steps=1`, `guidance_scale=0.0`) con `AutoPipelineForText2Image` de `diffusers`; 512 × 512; no escribe texto legible; el ejemplo usa GPU (`.to("cuda")`, `float16`). Uso comercial: «please refer to stability.ai/license». | ✓ | [Model card sd-turbo](https://huggingface.co/stabilityai/sd-turbo) |
+| SDXL-Turbo: 1 paso basta; 2 a 4 pasos mejoran la calidad. | ✓ | [Diffusers: SDXL Turbo](https://huggingface.co/docs/diffusers/main/en/using-diffusers/sdxl_turbo) |
+| `facebook/mms-tts-spa`: texto a voz en español con `pipeline("text-to-speech")` o `VitsModel`; **licencia CC-BY-NC 4.0** (no comercial); no es determinista (fijar semilla). | ✓ | [Model card mms-tts-spa](https://huggingface.co/facebook/mms-tts-spa) |
+| `zuazo/whisper-small-es`: voz a texto en español con `pipeline("automatic-speech-recognition")`; Apache-2.0; WER 8.27 en Common Voice 13 (es). | ✓ | [Model card whisper-small-es](https://huggingface.co/zuazo/whisper-small-es) |
+| `pysentimiento/robertuito-sentiment-analysis` (sentimiento en español, etiquetas POS/NEG/NEU). | ⚠️ | Licencia y tamaño no revisados. |
+| Memoria de GPU necesaria para SD-Turbo y velocidad de Whisper small en CPU. | ⚠️ | Probar en las estaciones de Biaani. |
+
+## 5. Datos que usan los retos del módulo PY4
 
 | Dato | Estado | Nota |
 |---|---|---|

@@ -6,6 +6,7 @@ Repositorio de contenido de **Biaani** (academia STEAM y maker space, Oaxaca) pa
 materias/            contenido por materia
   _comun/latex/      clase y marca compartidas por todas las materias (guías LaTeX)
   matematicas/       curso de Matemáticas
+prompts/             prompts maestros para diseñar otras materias (física, programación)
 tools/               scripts generales (compilar)
 ```
 
@@ -22,4 +23,4 @@ El script añade `materias/_comun/latex` a `TEXINPUTS`, así cualquier guía o e
 
 ## Nueva materia
 
-Crea `materias/<materia>/` con `guias/`, `ejercicios/` y `examenes/`, igual que matemáticas, y reutiliza `materias/_comun/latex`.
+Crea `materias/<materia>/` con `guias/`, `ejercicios/` y `examenes/` (cada una con subcarpeta `<materia>-1/{base,avanzado}`), igual que matemáticas, y reutiliza `materias/_comun/latex`.

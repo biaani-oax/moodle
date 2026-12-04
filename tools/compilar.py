@@ -19,6 +19,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 COMUN = RAIZ / "materias" / "_comun" / "latex"
+# Íconos PDF del kit de marca (submódulo marca/ → biaani-oax/biaani). Opcional.
+ICONOS = RAIZ / "marca" / "kit-marca" / "latex" / "iconos"
 
 
 def main():
@@ -41,7 +43,9 @@ def main():
 
     env = dict(os.environ)
     # La barra doble final hace que TeX busque también en subcarpetas; el separador final conserva las rutas del sistema.
-    env["TEXINPUTS"] = f"{COMUN}//{os.pathsep}{env.get('TEXINPUTS', '')}"
+    # La clase v0.2 de materias/_comun va primero; el kit de marca solo aporta los íconos.
+    rutas = [f"{COMUN}//"] + ([f"{ICONOS}//"] if ICONOS.is_dir() else [])
+    env["TEXINPUTS"] = os.pathsep.join(rutas + [env.get("TEXINPUTS", "")])
 
     print("Carpeta:", tex.parent)
     print("TEXINPUTS:", env["TEXINPUTS"])

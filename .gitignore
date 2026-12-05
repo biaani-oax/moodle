@@ -20,3 +20,8 @@ Thumbs.db
 
 # Salida de scripts (se regenera)
 respuestas.csv
+
+# Figuras: el SVG es la fuente; el PDF se genera al compilar
+**/figuras/*.pdf
+# Salidas esperadas de los problemas tipo juez (no son archivos de LaTeX)
+!materias/**/casos/*.out

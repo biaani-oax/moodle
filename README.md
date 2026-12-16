@@ -8,7 +8,17 @@ materias/            contenido por materia
   matematicas/       curso de Matemáticas
   computacion-ia/    curso de Computación e IA por grados (IA, Python, ofimática, sistemas, hardware, diseño)
 prompts/             prompts maestros para diseñar otras materias (física, programación)
+servidor/            Moodle 5.3 en Docker para el servidor Ubuntu 24.04 (ver servidor/README.md)
+marca/               submódulo → biaani-oax/biaani (logos, íconos y colores del kit de marca)
 tools/               scripts generales (compilar)
+```
+
+Clonar con el submódulo de la marca (es privado; necesitas acceso a `biaani-oax/biaani`):
+
+```
+git clone --recurse-submodules https://github.com/biaani-oax/moodle.git
+# si ya lo tenías clonado:
+git submodule update --init
 ```
 
 ## Compilar un archivo LaTeX

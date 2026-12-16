@@ -45,7 +45,6 @@
 % \respuesta[forma bonita]{forma SymPy}   ej. \respuesta[\tfrac56]{5/6}   o   \respuesta{x=4}
 % Alumno: línea en blanco. Solucionario: la respuesta en azul. Siempre entra al banco de respuestas.
 \newcommand\hueco{\rule[-2pt]{2.2cm}{0.5pt}}
-\makeatletter
 \NewDocumentCommand\respuesta{o m}{%
   \IfNoValueTF{#1}{\def\bia@disp{\ensuremath{#2}}}{\def\bia@disp{\ensuremath{#1}}}%
   \directlua{biaani.agrega("\luaescapestring{\detokenize\expandafter{\bia@disp}}")}%
@@ -54,6 +53,5 @@
 \NewDocumentCommand\senuelo{o m}{%
   \IfNoValueTF{#1}{\def\bia@disp{\ensuremath{#2}}}{\def\bia@disp{\ensuremath{#1}}}%
   \directlua{biaani.agrega("\luaescapestring{\detokenize\expandafter{\bia@disp}}")}}
-\makeatother
 % \verifica{expresión SymPy}: el cálculo que Python compara con \respuesta. No imprime nada.
 \NewDocumentCommand\verifica{m}{}

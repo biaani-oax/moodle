@@ -1,0 +1,74 @@
+% Plantilla de EXAMEN PRÁCTICO de Computación e IA Biaani: CARTA, clase exam, 60–75 min, en computadora.
+%   python tools/compilar.py materias/computacion-ia/plantillas/examen-practico-plantilla.tex          # examen
+%   python tools/compilar.py materias/computacion-ia/plantillas/examen-practico-plantilla.tex --sol    # solucionario
+% Parte A (papel, 15 min): ¿qué imprime? — se verifica con scripts/verificar_guia.py si usas \begin{ejercicio}.
+% Parte B (computadora, 45–55 min): retos con pruebas automáticas; la calificación la da verificar.py --alumno.
+% Regla del curso: 10–20 % de reactivos de módulos anteriores (\reciclado{...}).
+\documentclass[11pt,letterpaper,addpoints]{exam}
+\usepackage[margin=2cm,headsep=8mm]{geometry}
+\usepackage{biaani-marca}
+\usepackage{biaani-codigo}
+\directlua{biaani.solcmd("printanswers")}
+
+\color{carbon}
+\setlength{\parindent}{0pt}
+\pointname{ pts}
+\hqword{Reactivo:}\hpword{Puntos:}\hsword{Obtenido:}\htword{Total}
+\renewcommand{\solutiontitle}{\noindent\textbf{\color{azul}Solución:}\enspace}
+\unframedsolutions
+\SolutionEmphasis{\color{azul}}
+\newcommand\tiempo[1]{\marginpar{\footnotesize\ttfamily\color{carbon!60}$\approx$#1 min}}
+
+\pagestyle{headandfoot}
+\firstpageheader{\titulos\color{azul}Biaani}{\small Examen práctico PY4: Funciones}{\small\ttfamily PY4-EX01}
+\runningheader{\titulos\color{azul}Biaani}{\small PY4 \ifprintanswers\textcolor{naranjatinta}{SOLUCIONARIO}\fi}{}
+\footer{}{\small Página \thepage\ de \numpages}{}
+
+\begin{document}
+\noindent Nombre: \rule{8cm}{0.4pt}\hfill Fecha: \rule{3cm}{0.4pt}\par\medskip
+{\small Tiempo: 70 min. Parte A en papel (sin computadora). Parte B en tu computadora: al terminar corre el verificador y entrega la carpeta.}\par\medskip
+\begin{center}\gradetable[h][questions]\end{center}
+
+\section*{Parte A · ¿Qué imprime? (papel)}
+\begin{questions}
+\question[3] \tiempo{4} ¿Qué imprime?
+\begin{codigo}
+def triple(n):
+    return n * 3
+
+print(triple(4) + 1)
+\end{codigo}
+\hfill \respuesta[\texttt{13}]{13}
+\begin{solution}\py{triple(4)} regresa 12; más 1, 13.\end{solution}
+
+\question[3] \tiempo{4} \reciclado{PY3} ¿Qué imprime?
+\begin{codigo}
+def cuenta(n):
+    total = 0
+    for i in range(n):
+        total += 2
+    return total
+
+print(cuenta(3))
+\end{codigo}
+\hfill \respuesta[\texttt{6}]{6}
+\begin{solution}El ciclo da 3 vueltas y suma 2 cada vez.\end{solution}
+
+\question[4] \tiempo{6} Explica con tus palabras la diferencia entre \py{print} y \py{return}, con un ejemplo de 3 líneas.
+\begin{solution}\py{print} muestra; \py{return} entrega el valor para usarlo después. Sin \py{return} la función regresa \py{None}.\end{solution}
+\vspace{2.5cm}
+
+\section*{Parte B · Retos en la computadora}
+\question[10] \tiempo{15} Reto \texttt{EX-R01}: \py{precio_mayoreo(kilos, precio)} cobra el precio normal hasta 5 kg y 10 \% menos en cada kilo después de 5.
+\begin{solution}Ver \texttt{solucion.py}. Puntaje = 10 × (pruebas que pasan) / (pruebas totales).\end{solution}
+
+\question[10] \tiempo{15} Reto \texttt{EX-R02}: \py{nivel(xp)} regresa el nivel de un jugador si cada nivel pide 100 XP más que el anterior (ficticio).
+\begin{solution}Ver \texttt{solucion.py}.\end{solution}
+
+\question[10] \tiempo{20} Reto \texttt{EX-R03} (integra): \py{resumen(precios)} usa dos funciones tuyas y regresa el texto \texttt{"min - max (promedio)"}.
+\begin{solution}Ver \texttt{solucion.py}. Se revisa además que haya al menos dos funciones.\end{solution}
+\end{questions}
+
+\medskip
+{\small \textbf{Cómo se califica la Parte B:} \texttt{python verificar.py examen/ --alumno}. Lo califica el programa, no una persona ni una IA; Edgardo solo revisa la explicación de la Parte A.}
+\end{document}

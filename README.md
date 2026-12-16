@@ -7,6 +7,7 @@ materias/            contenido por materia
   _comun/latex/      clase y marca compartidas por todas las materias (guías LaTeX)
   matematicas/       curso de Matemáticas
   fisica/            curso de Física (MRU1 de muestra, verificador con unidades)
+  computacion-ia/    curso de Computación e IA por grados (IA, Python, ofimática, sistemas, hardware, diseño)
 prompts/             prompts maestros para diseñar otras materias (física, programación)
 tools/               scripts generales (compilar)
 ```

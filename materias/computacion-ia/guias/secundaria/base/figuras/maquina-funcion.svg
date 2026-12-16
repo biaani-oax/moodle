@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200" font-family="Nunito, 'Fira Sans', sans-serif">
+  <title>Una función es una máquina: entran argumentos, sale un valor</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#20201E"/>
+    </marker>
+  </defs>
+  <!-- entradas -->
+  <rect x="10" y="50" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#4B49E8" stroke-width="1.5"/>
+  <text x="70" y="76" text-anchor="middle" font-size="16" fill="#20201E" font-family="'Space Mono', 'DejaVu Sans Mono', monospace">kilos = 2</text>
+  <rect x="10" y="110" width="120" height="40" rx="10" fill="#FFFFFF" stroke="#4B49E8" stroke-width="1.5"/>
+  <text x="70" y="136" text-anchor="middle" font-size="16" fill="#20201E" font-family="'Space Mono', 'DejaVu Sans Mono', monospace">precio = 30</text>
+  <text x="70" y="36" text-anchor="middle" font-size="14" fill="#20201E" font-weight="300">entran (argumentos)</text>
+  <path d="M132,70 C160,70 160,95 182,95" fill="none" stroke="#20201E" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <path d="M132,130 C160,130 160,105 182,105" fill="none" stroke="#20201E" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <!-- máquina -->
+  <rect x="186" y="55" width="160" height="90" rx="16" fill="#CFC7DF" stroke="#20201E" stroke-width="1.5"/>
+  <circle cx="210" cy="72" r="5" fill="#8AB801"/>
+  <circle cx="226" cy="72" r="5" fill="#F16A3A"/>
+  <text x="266" y="105" text-anchor="middle" font-size="15" fill="#20201E" font-family="'Space Mono', 'DejaVu Sans Mono', monospace">precio_total</text>
+  <text x="266" y="128" text-anchor="middle" font-size="13" fill="#20201E" font-weight="300">kilos × precio</text>
+  <text x="266" y="40" text-anchor="middle" font-size="14" fill="#20201E" font-weight="300">la máquina (def)</text>
+  <!-- salida -->
+  <path d="M348,100 L392,100" fill="none" stroke="#20201E" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <rect x="396" y="78" width="110" height="44" rx="10" fill="#20201E"/>
+  <text x="451" y="107" text-anchor="middle" font-size="20" fill="#F4EBDC" font-family="'Space Mono', 'DejaVu Sans Mono', monospace">60</text>
+  <text x="451" y="64" text-anchor="middle" font-size="14" fill="#20201E" font-weight="300">sale (return)</text>
+</svg>

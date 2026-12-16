@@ -1,0 +1,9 @@
+# HTTPS automático. Requiere que MOODLE_DOMINIO (en .env) apunte a la IP pública del servidor
+# y que los puertos 80 y 443 estén abiertos. Pon MOODLE_URL=https://<dominio> y MOODLE_SSLPROXY=1.
+{$MOODLE_DOMINIO} {
+	encode zstd gzip
+	request_body {
+		max_size 256MB
+	}
+	reverse_proxy moodle:80
+}

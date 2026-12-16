@@ -1,0 +1,13 @@
+# Plugins que se hornean en la imagen. Formato: <ruta dentro de moodle> <url git> <rama o etiqueta>
+# Desde Moodle 5.1 los plugins van dentro de public/.
+# Descomenta solo los que vayas a usar y revisa que la rama sea compatible con la versión de Moodle
+# (ver servidor/README.md, sección "Autoevaluación").
+#
+# --- Problemas de programación con autocalificación (CodeRunner + servidor Jobe) ---
+# public/question/type/coderunner https://github.com/trampgeek/moodle-qtype_coderunner.git master
+# public/question/behaviour/adaptive_adapted_for_coderunner https://github.com/trampgeek/moodle-qbehaviour_adaptive_adapted_for_coderunner.git master
+#
+# --- Problemas de matemáticas y física evaluados con álgebra computacional (STACK + Maxima) ---
+# public/question/type/stack https://github.com/maths/moodle-qtype_stack.git master
+# public/question/behaviour/dfexplicitvaildate https://github.com/maths/moodle-qbehaviour_dfexplicitvaildate.git master
+# public/question/behaviour/dfcbmexplicitvaildate https://github.com/maths/moodle-qbehaviour_dfcbmexplicitvaildate.git master

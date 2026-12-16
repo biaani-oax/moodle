@@ -25,6 +25,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 COMUN = RAIZ / "materias" / "_comun" / "latex"
+# Íconos PDF del kit de marca (submódulo marca/ → biaani-oax/biaani). Opcional.
+ICONOS = RAIZ / "marca" / "kit-marca" / "latex" / "iconos"
 
 
 def materia_de(tex):
@@ -104,6 +106,8 @@ def main():
                 rutas.append(f"{materia / sub}//")
         if (materia / "figuras").is_dir():
             svg_a_pdf(materia / "figuras", a.dry_run)
+    # La clase v0.2 de materias/_comun va primero; el kit de marca solo aporta los íconos.
+    rutas = [f"{COMUN}//"] + ([f"{ICONOS}//"] if ICONOS.is_dir() else [])
     env["TEXINPUTS"] = os.pathsep.join(rutas + [env.get("TEXINPUTS", "")])
 
     print("Carpeta:", tex.parent)

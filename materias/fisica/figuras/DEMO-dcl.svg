@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="60mm" viewBox="0 0 240 240" font-family="Nunito, 'Fira Sans', 'DejaVu Sans', sans-serif" font-weight="300">
+<defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>
+<rect width="240" height="240" fill="white"/>
+<line x1="18.0" y1="142.0" x2="222.0" y2="142.0" stroke="#20201E" stroke-width="1.2" />
+<rect x="98.0" y="98.0" width="44" height="44" rx="4" fill="#CFC7DF" stroke="#4B49E8" stroke-width="1.4"/>
+<circle cx="120.0" cy="120.0" r="3" fill="#20201E"/>
+<line x1="120.0" y1="120.0" x2="120.0" y2="50.0" stroke="#4B49E8" stroke-width="2.4" marker-end="url(#flecha)"/>
+<text x="132.0" y="42.0" font-size="15" fill="#4B49E8" text-anchor="start" font-weight="500" >N</text>
+<line x1="120.0" y1="120.0" x2="120.0" y2="190.0" stroke="#20201E" stroke-width="2.4" marker-end="url(#flecha)"/>
+<text x="132.0" y="206.0" font-size="15" fill="#20201E" text-anchor="start" font-weight="500" >P = mg</text>
+<line x1="120.0" y1="120.0" x2="200.0" y2="120.0" stroke="#4F7000" stroke-width="2.4" marker-end="url(#flecha)"/>
+<text x="210.0" y="112.0" font-size="15" fill="#4F7000" text-anchor="start" font-weight="500" >F</text>
+<line x1="120.0" y1="120.0" x2="75.0" y2="120.0" stroke="#B83C00" stroke-width="2.4" marker-end="url(#flecha)"/>
+<text x="65.0" y="112.0" font-size="15" fill="#B83C00" text-anchor="end" font-weight="500" >f</text>
+<text x="120.0" y="232.0" font-size="12" fill="#20201E" text-anchor="middle" font-weight="300" >Caja jalada sobre el piso</text>
+</svg>

@@ -1,0 +1,57 @@
+% Demo de las piezas de física (Fase 2) encima de la plantilla biaani-guia v0.2. NO es un módulo.
+%   python tools/compilar.py materias/fisica/plantillas/demo-fisica.tex [--sol]
+\documentclass{biaani-guia}
+\usepackage{biaani-fisica}
+\guiatitulo{Demo de física}
+\guiasubtitulo{Las piezas que agrega biaani-fisica.sty}
+\guianivel{DEMO}
+\guiatema{Física}
+\guiaclave{FIS-DEMO}
+
+\begin{document}
+\section{Unidades con siunitx}
+\verb|\qty{9.8}{m/s^2}| da \qty{9.8}{m/s^2}; \verb|\qty{1.20 +- 0.05}{s}| da \qty{1.20 +- 0.05}{s}; \verb|\qty{1.496e8}{km}| da \qty{1.496e8}{km}; \verb|\unit{N.m}| da \unit{N.m}.
+
+\section{Figuras SVG}
+Las figuras viven en \texttt{materias/fisica/figuras/*.svg}; \verb|\figura[width=..]{nombre}| incluye el PDF que \texttt{tools/compilar.py} genera del SVG.
+\figura[width=0.55\linewidth]{DEMO-dcl}
+\figura[width=0.9\linewidth]{MRU1-carrera-xt}
+
+\section{Ejercicio con unidades verificadas}
+\begin{ejercicio}[DEMO-E01]
+Con \(F=\qty{12}{N}\) y \(m=\qty{3}{kg}\), ¿qué aceleración tiene la caja (sin fricción)?\par
+\(a=\) \respuesta[\qty{4}{m/s^2}]{4 m/s**2}\verifica{12 N / (3 kg)}\senuelo[\qty{36}{N.kg}]{36 N*kg}
+\end{ejercicio}
+\bancorespuestas
+
+\section{Problema de varios incisos}
+\begin{problema}[DEMO-P01]
+Enunciado común a todos los incisos.
+\begin{incisos}
+\inciso[2] Primer inciso.
+\inciso[3] Segundo inciso.
+\end{incisos}
+\end{problema}
+
+\begin{estimacion}
+¿Cuántos litros de agua caben en el salón? Escribe tus supuestos.
+\end{estimacion}
+
+\begin{datos}
+Cada dato real lleva fuente en una línea así, en letra chica. Lo no verificado lleva \verb|\porverificar| (solo se ve en el solucionario)\porverificar.
+\end{datos}
+
+\begin{pistaavanzada}
+Cada guía base cierra con una caja así que apunta a la página avanzada del mismo módulo.
+\end{pistaavanzada}
+
+\begin{practica}{Hoja experimental (resumen)}
+\hipotesis
+\materiales{Lista corta de materiales.}
+\procedimiento Pasos numerados.
+\registro
+\tabladatos{3}{4}{\(x\) (\unit{m}) & \(t\) (\unit{s}) & \(v\) (\unit{m/s})}
+\analisis Gráfica, pendiente e incertidumbre.
+\conclusion
+\end{practica}
+\end{document}

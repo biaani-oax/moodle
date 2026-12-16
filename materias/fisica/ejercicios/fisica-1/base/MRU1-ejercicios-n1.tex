@@ -1,0 +1,70 @@
+% MRU1: 10 ejercicios de nivel 1 con respuestas (banco con señuelos). Mismo archivo = hoja y solucionario.
+%   python tools/compilar.py materias/fisica/ejercicios/fisica-1/base/MRU1-ejercicios-n1.tex [--sol]
+%   python3 materias/fisica/scripts/verificar.py materias/fisica/ejercicios/fisica-1/base/MRU1-ejercicios-n1.tex
+\documentclass{biaani-guia}
+\usepackage{biaani-fisica}
+\guiatitulo{MRU: 10 ejercicios}
+\guiasubtitulo{Rapidez, distancia y tiempo con unidades}
+\guianivel{MRU1}
+\guiatema{Física}
+\guiaclave{MRU1-EJ-N1}
+
+\begin{document}
+\section{MRU1 \textbullet\ Ejercicios nivel 1}
+{\small Usa \(v=d/t\), \(d=v\,t\) o \(t=d/v\). Escribe siempre la unidad. Al terminar cada bloque, busca tus resultados en el banco.}
+
+\subsection{Bloque A: calcular}
+\begin{ejercicio}[MRU1-N1-01]
+En el tianguis, un tamalero en triciclo recorre \qty{150}{m} en \qty{100}{s} sin cambiar su rapidez. ¿Cuál es su rapidez?\par
+\(v=\) \respuesta[\qty{1.5}{m/s}]{1.5 m/s}\verifica{150 m / (100 s)}\senuelo[\qty{0.667}{s/m}]{0.667 s/m}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-02]
+En un juego de carreras, tu kart va a \qty{30}{m/s} constantes durante \qty{12}{s} (situación ficticia). ¿Qué distancia recorre?\par
+\(d=\) \respuesta[\qty{360}{m}]{360 m}\verifica{30 m/s * 12 s}\senuelo[\qty{2.5}{m}]{2.5 m}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-03]
+En Minecraft caminas a \qty{4.317}{m/s} (1 bloque = \qty{1}{m}). ¿Cuántos metros avanzas en un minuto?\par
+\(d=\) \respuesta[\qty{259}{m}]{259 m}\verifica{4.317 m/s * 1 min}\senuelo[\qty{4.32}{m}]{4.317 m}
+{\footnotesize\ Fuente: Minecraft Wiki, «Walking».\porverificar}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-04]
+Convierte \qty{72}{km/h} a \unit{m/s}.\par
+\respuesta[\qty{20}{m/s}]{20 m/s}\verifica{72 km/h}\senuelo[\qty{259}{m/s}]{259.2 m/s}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-05]
+Usain Bolt corrió \qty{100}{m} en \qty{9.58}{s} (Berlín 2009, World Athletics). ¿Cuál fue su rapidez media en \unit{km/h}?\par
+\(v=\) \respuesta[\qty{37.6}{km/h}]{37.6 km/h}\verifica{100 m / (9.58 s)}\senuelo[\qty{10.4}{km/h}]{10.4 km/h}
+\end{ejercicio}
+\bancorespuestas
+
+\subsection{Bloque B: pensar antes de calcular}
+\begin{ejercicio}[MRU1-N1-06]
+La Luna está, en promedio, a \qty{384400}{km} de la Tierra. La luz viaja a \qty{299792}{km/s}. ¿Cuánto tarda en llegar la luz que refleja la Luna?\par
+\(t=\) \respuesta[\qty{1.28}{s}]{1.28 s}\verifica{384400 km / (299792 km/s)}\senuelo[\qty{0.780}{s}]{0.780 s}
+{\footnotesize\ Fuente: NASA Space Place, «How far away is the Moon?».\porverificar}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-07]
+Aplaudes frente a la pared del frontón y el eco regresa \qty{0.5}{s} después. Con el sonido a \qty{343}{m/s}, ¿a qué distancia está la pared? (Pista: el sonido va \emph{y vuelve}.)\par
+\(d=\) \respuesta[\qty{85.8}{m}]{85.8 m}\verifica{343 m/s * 0.5 s / 2}\senuelo[\qty{172}{m}]{171.5 m}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-08]
+Un dron de reparto vuela a \qty{15}{m/s} (situación ficticia). ¿Cuánto tarda en recorrer \qty{3}{km}?\par
+\(t=\) \respuesta[\qty{200}{s}]{200 s}\verifica{3 km / (15 m/s)}\senuelo[\qty{0.2}{s}]{0.2 s}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-09]
+En la gráfica de la carrera de la guía (Ana y Beto), ¿qué rapidez lleva Beto?\reciclado{V1}\par
+\figura[width=0.75\linewidth]{MRU1-carrera-xt}
+\(v_\mathrm{Beto}=\) \respuesta[\qty{2}{m/s}]{2 m/s}\verifica{(24 m - 20 m) / (2 s)}\senuelo[\qty{12}{m/s}]{12 m/s}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-N1-10]
+La tabla muestra la posición del triciclo. Si sigue igual, ¿dónde estará en \(t=\qty{10}{s}\)?\par
+{\centering\begin{tabular}{c|cccc}
+\(t\) (\unit{s}) & 0 & 2 & 4 & 6\\\hline
+\(x\) (\unit{m}) & 5 & 8 & 11 & 14
+\end{tabular}\par}
+\(x=\) \respuesta[\qty{20}{m}]{20 m}\verifica{5 m + (3 m / (2 s)) * 10 s}\senuelo[\qty{15}{m}]{15 m}
+\end{ejercicio}
+\bancorespuestas
+
+\semaforo
+\end{document}

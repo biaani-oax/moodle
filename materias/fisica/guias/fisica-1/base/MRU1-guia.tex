@@ -1,0 +1,100 @@
+% MRU1: Movimiento rectilíneo uniforme (rapidez constante). Guía base (regularización).
+%   Alumno:        python tools/compilar.py materias/fisica/guias/fisica-1/base/MRU1-guia.tex
+%   Solucionario:  python tools/compilar.py materias/fisica/guias/fisica-1/base/MRU1-guia.tex --sol
+%   Verificar:     python3 materias/fisica/scripts/verificar.py materias/fisica/guias/fisica-1/base/MRU1-guia.tex
+% Figuras: materias/fisica/figuras/MRU1-*.svg (las genera scripts/figuras.py con los mismos datos).
+\documentclass{biaani-guia}
+\usepackage{biaani-fisica}
+\guiatitulo{Movimiento con rapidez constante}
+\guiasubtitulo{MRU: distancia, tiempo y rapidez, con unidades}
+\guianivel{MRU1}
+\guiatema{Física}
+\guiaclave{MRU1-GUIA}
+
+\begin{document}
+\portada
+
+\begin{competencia}
+Calculo la rapidez, la distancia o el tiempo de algo que se mueve en línea recta con rapidez constante, \textbf{siempre con unidades}, y reconozco ese movimiento en una tabla y en una gráfica posición-tiempo.
+\end{competencia}
+
+\section{La idea en una línea}
+\begin{definicion}[Rapidez constante]
+Un objeto tiene \textbf{movimiento rectilíneo uniforme (MRU)} cuando va en línea recta y recorre \textbf{la misma distancia en cada segundo}.
+\[ v=\frac{d}{t}\qquad d=v\,t\qquad t=\frac{d}{v} \]
+$v$: rapidez (\unit{m/s} o \unit{km/h}) \quad $d$: distancia (\unit{m}, \unit{km}) \quad $t$: tiempo (\unit{s}, \unit{h}).\par
+Truco de unidades: \(\qty{1}{m/s}=\qty{3.6}{km/h}\) \quad(porque \(\qty{1}{km}=\qty{1000}{m}\) y \(\qty{1}{h}=\qty{3600}{s}\)).
+\end{definicion}
+
+\figura[width=\linewidth]{MRU1-triciclo}
+{\small El triciclo de tamales (situación ficticia) avanza \qty{3}{m} cada \qty{2}{s}: su rapidez es \(\qty{3}{m}/\qty{2}{s}=\qty{1.5}{m/s}\) todo el tiempo.}
+
+\begin{ojo}[¡Ojo con las unidades!]
+Las unidades \textbf{son parte de la respuesta}. \qty{1.5}{m/s} es correcto; \textit{1.5} solo, no. Si al dividir te queda \unit{s/m}, dividiste al revés.
+\end{ojo}
+
+\section{Ejemplo completo}
+\begin{ejemplo}[El récord de Usain Bolt]
+En el Mundial de Berlín 2009, Usain Bolt corrió los \qty{100}{m} en \qty{9.58}{s}.\par
+\(v=\dfrac{d}{t}=\dfrac{\qty{100}{m}}{\qty{9.58}{s}}=\qty{10.4}{m/s}\)\par
+En \unit{km/h}: \(\qty{10.4}{m/s}\times3.6=\qty{37.6}{km/h}\), más rápido que muchos coches en una calle del centro.\par
+{\footnotesize Fuente: World Athletics, «Bolt again! 9.58 World record in Berlin» (16 ago 2009). Es su rapidez \emph{media}: arrancó desde cero, así que no fue constante toda la carrera.}
+\end{ejemplo}
+
+\section{Ejemplo con huecos}
+\begin{ejemplo}[Ahora tú completas: caminar en Minecraft]
+En Minecraft, caminar es avanzar unos \qty{4.317}{bloques/s} y cada bloque mide \qty{1}{m}. ¿Cuánto tardas en caminar \qty{100}{bloques}?\par
+Busco \borra{el tiempo}, así que uso \(t=\dfrac{\borra{$d$}}{\borra{$v$}}\).\par
+\(t=\dfrac{\qty{100}{m}}{\qty{4.317}{m/s}}=\borra{\qty{23.2}{s}}\)\par
+{\footnotesize Fuente: Minecraft Wiki, artículo «Walking» (velocidad de caminata, edición Java)\porverificar}
+\end{ejemplo}
+
+\section{Ejercicios}
+\begin{ejercicio}[MRU1-E01]
+El triciclo de tamales recorre \qty{12}{m} en \qty{8}{s} con rapidez constante. ¿Cuál es su rapidez?\par
+\(v=\) \respuesta[\qty{1.5}{m/s}]{1.5 m/s}\verifica{12 m / (8 s)}\senuelo[\qty{96}{m.s}]{96 m*s}\senuelo[\qty{0.667}{s/m}]{0.667 s/m}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-E02]
+Convierte \qty{10}{m/s} a \unit{km/h}.\par
+\respuesta[\qty{36}{km/h}]{36 km/h}\verifica{10 m/s}\senuelo[\qty{2.78}{km/h}]{2.78 km/h}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-E03]
+Entre el Sol y la Tierra hay unos \qty{1.496e8}{km} y la luz viaja a \qty{3.00e5}{km/s}. ¿Cuántos segundos tarda la luz del Sol en llegarte?\par
+\(t=\) \respuesta[\qty{499}{s}]{499 s}\verifica{1.496e8 km / (3.00e5 km/s)}\senuelo[\qty{2.01e-3}{s}]{2.01e-3 s}\par
+{\footnotesize Fuente: Unión Astronómica Internacional, 1 unidad astronómica \(=\qty{149597870.7}{km}\) (resolución B2, 2012)\porverificar}
+\end{ejercicio}
+\begin{ejercicio}[MRU1-E04]
+Ves un rayo y cuentas \qty{3}{s} hasta oír el trueno. El sonido viaja a \qty{343}{m/s} (aire a \qty{20}{\degreeCelsius}). ¿A qué distancia cayó? (La luz llega casi al instante.)\par
+\(d=\) \respuesta[\qty{1029}{m}]{1029 m}\verifica{343 m/s * 3 s}\senuelo[\qty{114}{m}]{114 m}
+\end{ejercicio}
+\bancorespuestas
+
+\section{Problema: la carrera}
+\figura[width=0.95\linewidth]{MRU1-carrera-xt}
+\begin{problema}[MRU1-P01]
+Ana y Beto hacen una carrera (situación ficticia). Beto sale con \qty{20}{m} de ventaja. La gráfica muestra la posición de cada uno.\par
+\begin{enumerate}
+\item ¿Qué rapidez lleva Ana? (Mira cuánto sube su recta en \qty{2}{s}.) \hfill \respuesta[\qty{4}{m/s}]{4 m/s}\verifica{8 m / (2 s)}\senuelo[\qty{2}{m/s}]{2 m/s}
+\item ¿En qué instante alcanza Ana a Beto? \hfill \respuesta[\qty{10}{s}]{10 s}\verifica{20 m / (4 m/s - 2 m/s)}\senuelo[\qty{5}{s}]{5 s}
+\item ¿A cuántos metros de la salida lo alcanza? \hfill \respuesta[\qty{40}{m}]{40 m}\verifica{4 m/s * 10 s}\senuelo[\qty{20}{m}]{20 m}
+\end{enumerate}
+\reciclado{V1}\ {\small En la gráfica posición-tiempo, \textbf{más inclinada = más rápido}.}
+\end{problema}
+\bancorespuestas
+
+\begin{codigosecreto}
+\pista{\qty{20}{m} en \qty{4}{s}: ¿rapidez?}[\qty{5}{m/s}]{5 m/s}{B}\verifica{20 m / (4 s)}
+\pista{\qty{2}{m/s} durante \qty{30}{s}: ¿distancia?}[\qty{60}{m}]{60 m}{O}\verifica{2 m/s * 30 s}
+\pista{\qty{90}{km/h} en \unit{m/s}}[\qty{25}{m/s}]{25 m/s}{L}\verifica{90 km/h}
+\pista{\qty{300}{m} a \qty{6}{m/s}: ¿tiempo?}[\qty{50}{s}]{50 s}{T}\verifica{300 m / (6 m/s)}
+\senuelocodigo[\qty{324}{m/s}]{324 m/s}{R}
+\senuelocodigo[\qty{0.2}{s/m}]{0.2 s/m}{X}
+\senuelocodigo[\qty{1800}{m}]{1800 m}{M}
+\end{codigosecreto}
+
+\begin{pistaavanzada}
+¿Te sobró tiempo? En la carrera, si Beto corriera a \qty{4}{m/s} igual que Ana, ¿lo alcanzaría alguna vez? Explica con la gráfica. La página \texttt{MRU1-avanzado} tiene problemas de olimpiada con este mismo tema.
+\end{pistaavanzada}
+
+\semaforo
+\end{document}

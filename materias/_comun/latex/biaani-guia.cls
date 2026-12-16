@@ -69,7 +69,7 @@
 
 % ---------- Desvanecimiento en ejemplos ----------
 % \borra{paso}: el alumno ve un hueco punteado del tamaño del paso; el solucionario lo muestra en azul.
-\NewDocumentCommand\borra{m}{\ifbiasol\textcolor{azul}{#1}\else
+\NewDocumentCommand\borra{m}{\ifbiasol\textcolor{azul}{\mbox{#1}}\else
   \tikz[baseline=(b.base)]\node[draw=carbon!45,dashed,rounded corners=2pt,inner sep=2pt](b){\phantom{#1}\hspace{3mm}};\fi}
 
 % ---------- Ejercicios y problemas ----------
@@ -97,6 +97,7 @@
   font=\titulos\large,text=azul,label={[font=\tiny,text=carbon!60]below:#1}](c){#2};\hspace{1mm}}
 \newcommand\claveitem[2]{\tikz[baseline=(x.base)]\node[draw=carbon!40,rounded corners=2pt,inner sep=3pt](x){#1\enspace$\to$\enspace\textbf{#2}};\hspace{2mm}\allowbreak}
 \newtcolorbox{codigocaja}[1]{biaani,colback=naranjatinte!45,boxed title style={colback=naranja},title={#1}}
+% (en un .cls la @ ya es letra: no usar \makeatletter/\makeatother aquí)
 \NewDocumentCommand\pista{m o m m}{%
   \IfNoValueTF{#2}{\def\bia@disp{\ensuremath{#3}}}{\def\bia@disp{\ensuremath{#2}}}%
   \directlua{biaani.pista("\luaescapestring{\detokenize\expandafter{\bia@disp}}","\luaescapestring{#4}")}%

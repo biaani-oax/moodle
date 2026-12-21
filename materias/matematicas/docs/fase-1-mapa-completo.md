@@ -1,5 +1,7 @@
 # Fase 1 (completa): mapa de las 10 áreas con las pistas Base y Avanzado
 
+> **2026-12-21:** la organización en cursos y etapas ahora está en `temario.md` (4 cursos por eje). Este mapa sigue sirviendo como ficha de cada tema (grado SEP, razón, pista avanzada).
+
 **Fecha:** 2026-12-04 · **Estado:** borrador de Claude para tu aprobación. Amplía `fase-1-ruta-puente.md` (que ya aprobaste): los módulos **F1–F4, S1–S3, P1–P4 y D1–D4 no se repiten aquí**, solo se referencian.
 
 ## Cómo leer

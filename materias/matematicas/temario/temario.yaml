@@ -7,7 +7,7 @@
 # Campos de cada tema:
 #   id         ID del mapa (fase-1-mapa-completo.md y fase-1-ruta-puente.md); no se renombra.
 #   tema       Nombre corto.
-#   etapa      campamento (básico) · explorador (intermedio) · conquistador (avanzado, concursos).
+#   etapa      entrenamiento (nivel 0, primaria, fuera de los 4 cursos) · campamento (básico) · explorador (intermedio) · conquistador (avanzado, concursos).
 #   req        Prerrequisitos (IDs). Pueden ser de otro curso.
 #   ses        Sesiones de 1.5 h.
 #   opcional   true = puede salir: se quita sin romper la ruta de nadie que no lo pida.
@@ -18,32 +18,48 @@ fecha: 2026-12-21
 estado: borrador para aprobar
 
 etapas:
+  entrenamiento: {nombre: Entrenamiento, nivel: "0 (primaria)", descripcion: "Lo de primaria que hay que dominar antes de empezar cualquier curso. No pertenece a ninguno de los 4."}
   campamento: {nombre: Campamento base, nivel: básico, descripcion: "Recuperar huecos; lo mínimo que todo alumno del curso necesita."}
   explorador: {nombre: Explorador, nivel: intermedio, descripcion: "Temario escolar de secundaria y bachillerato (SEP, MCCEMS, EXANI)."}
   conquistador: {nombre: Conquistador, nivel: avanzado, descripcion: "Olimpiadas y concursos de matemáticas (OMMEB, OMM)."}
+
+# Nivel 0. Temas de primaria, sin agrupar en ningún curso. Grado SEP ⚠️ por verificar (primaria, Fases 3 a 5).
+entrenamiento:
+  - {id: EN1, tema: "Leer, escribir y comparar números naturales (hasta millones)", etapa: entrenamiento, req: [], ses: 1}
+  - {id: N0, tema: Valor posicional y cálculo mental, etapa: entrenamiento, req: [EN1], ses: 1, nota: "Estaba en Campamento base de Número y proporción."}
+  - {id: EN2, tema: "Suma y resta con reagrupamiento (llevar y pedir prestado)", etapa: entrenamiento, req: [N0], ses: 1, nota: "Es el N-1 que propuso la revisión."}
+  - {id: EN3, tema: "Tablas de multiplicar: significado y fluidez", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: N1, tema: "Multiplicación y división de naturales", etapa: entrenamiento, req: [N0, EN3], ses: 1, nota: "Estaba en Campamento base de Número y proporción."}
+  - {id: EN4, tema: "Problemas de varios pasos con las cuatro operaciones", etapa: entrenamiento, req: [N1], ses: 1}
+  - {id: EN5, tema: "Múltiplos y divisores sencillos: pares, impares, de 2, 5 y 10", etapa: entrenamiento, req: [EN3], ses: 1}
+  - {id: EN6, tema: "Fracciones comunes en contexto: medios, tercios, cuartos, octavos", etapa: entrenamiento, req: [N1], ses: 1}
+  - {id: EN7, tema: "Decimales con dinero: pesos y centavos", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: EN8, tema: "Medir longitud, masa, capacidad y tiempo (reloj y calendario)", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: EN9, tema: "Figuras y cuerpos: reconocer, trazar y usar regla, escuadra y transportador", etapa: entrenamiento, req: [], ses: 1}
+  - {id: EN10, tema: "Ubicación en el plano: croquis, cuadrículas y coordenadas en mapas", etapa: entrenamiento, req: [EN9], ses: 1}
+  - {id: EN11, tema: "Tablas, pictogramas y gráficas de barras sencillas", etapa: entrenamiento, req: [EN1], ses: 1}
+  - {id: EN12, tema: "Patrones y sucesiones con figuras y números", etapa: entrenamiento, req: [EN2], ses: 1}
 
 cursos:
   - id: numero
     nombre: Número y proporción
     temas:
       # Campamento base
-      - {id: N0, tema: Valor posicional y cálculo mental, etapa: campamento, req: [], ses: 1}
-      - {id: N1, tema: "Multiplicación y división de naturales", etapa: campamento, req: [N0], ses: 1}
-      - {id: F1, tema: "La fracción como medida: recta y equivalentes", etapa: campamento, req: [N1], ses: 1, nota: "Se agrega N1 como prerrequisito."}
+      - {id: F1, tema: "La fracción como medida: recta y equivalentes", etapa: campamento, req: [N1, EN6], ses: 1, nota: "Se agregan N1 y EN6 como prerrequisitos."}
       - {id: F2, tema: "Comparar y ordenar fracciones; fracción ↔ decimal", etapa: campamento, req: [F1], ses: 1, nota: "Propuesta: el porcentaje pasa a P3."}
       - {id: F3, tema: Suma y resta de fracciones por equivalencia, etapa: campamento, req: [F1, F2], ses: 1}
       - {id: F4, tema: "Multiplicar y dividir fracciones", etapa: campamento, req: [F3], ses: 1}
-      - {id: N2, tema: Decimales y estimación, etapa: campamento, req: [N1, F2], ses: 1}
+      - {id: N2, tema: Decimales y estimación, etapa: campamento, req: [N1, F2, EN7], ses: 1}
       - {id: N8, tema: Uso responsable de la calculadora, etapa: campamento, req: [N2], ses: 0.5, opcional: true, nota: "Puede fusionarse en N2."}
       - {id: S1, tema: "Números con signo: recta, orden y valor absoluto", etapa: campamento, req: [F1], ses: 1}
       - {id: S2, tema: Suma y resta con signos, etapa: campamento, req: [S1], ses: 1}
       - {id: S3, tema: "Multiplicación y división con signos", etapa: campamento, req: [S2], ses: 1, nota: "La jerarquía de operaciones sale de S3 y pasa a N7."}
       - {id: N7, tema: Jerarquía de operaciones y paréntesis, etapa: campamento, req: [S3], ses: 1, nota: "Se reactiva como tema propio (antes estaba dentro de S3)."}
-      - {id: P1, tema: "Razón, tasa y valor unitario", etapa: campamento, req: [F2, N2], ses: 1}
+      - {id: P1, tema: "Razón, tasa y valor unitario", etapa: campamento, req: [F2, N2, EN4], ses: 1}
       - {id: P2, tema: "Proporcionalidad directa y regla de tres entendida", etapa: campamento, req: [P1, F4], ses: 1}
       - {id: P3, tema: "Porcentajes: descuentos, aumentos, ¿de cuánto era?", etapa: campamento, req: [P2, F2, N2], ses: 1}
       # Explorador
-      - {id: N3, tema: "Divisibilidad: múltiplos, divisores y primos", etapa: explorador, req: [N1], ses: 1}
+      - {id: N3, tema: "Divisibilidad: múltiplos, divisores y primos", etapa: explorador, req: [N1, EN5], ses: 1}
       - {id: N4, tema: MCD y MCM en problemas, etapa: explorador, req: [N3], ses: 1}
       - {id: N5, tema: "Potencias, raíces y leyes de exponentes", etapa: explorador, req: [N1, S3], ses: 1, nota: "Absorbe A7 (exponentes y radicales). Incluye potencias de 10 y de 2, la base para binario en computación."}
       - {id: N6, tema: "Notación científica: conversión con el sistema decimal", etapa: explorador, req: [N5], ses: 1}
@@ -64,7 +80,7 @@ cursos:
     nombre: Álgebra y funciones
     temas:
       # Campamento base
-      - {id: D1, tema: "Lenguaje algebraico: traducir y evaluar", etapa: campamento, req: [S2], ses: 1}
+      - {id: D1, tema: "Lenguaje algebraico: traducir y evaluar", etapa: campamento, req: [S2, EN12], ses: 1}
       - {id: D2, tema: "Ecuaciones Ax = B y Ax + B = C", etapa: campamento, req: [D1, S3, N7, F4], ses: 1, nota: "Se agrega N7 como prerrequisito."}
       - {id: D3, tema: "Ax + B = Cx + D, con paréntesis y fracciones", etapa: campamento, req: [D2, F3], ses: 1}
       - {id: D4, tema: Despejar fórmulas, etapa: campamento, req: [D3], ses: 1}
@@ -82,7 +98,7 @@ cursos:
       - {id: V3, tema: Función cuadrática y parábola, etapa: explorador, req: [V2, A4], ses: 2}
       - {id: V5, tema: Funciones exponencial y logarítmica, etapa: explorador, req: [V2, N5], ses: 2, nota: "Absorbe N11 (logaritmos), que estaba partido entre dos áreas."}
       - {id: V6, tema: "Dominio, rango y composición", etapa: explorador, req: [V2], ses: 1, opcional: true}
-      - {id: GA1, tema: "Plano cartesiano, distancia y punto medio", etapa: explorador, req: [G6, V1], ses: 1}
+      - {id: GA1, tema: "Plano cartesiano, distancia y punto medio", etapa: explorador, req: [G6, V1, EN10], ses: 1}
       - {id: GA2, tema: "La recta: pendiente y formas de la ecuación", etapa: explorador, req: [V2, GA1], ses: 2}
       - {id: C1, tema: Razón de cambio (intuitivo), etapa: explorador, req: [V2], ses: 1}
       - {id: C2, tema: Límites intuitivos, etapa: explorador, req: [C1], ses: 1, opcional: true}
@@ -101,11 +117,11 @@ cursos:
     nombre: Geometría y trigonometría
     temas:
       # Campamento base
-      - {id: G1, tema: Rectas y ángulos, etapa: campamento, req: [], ses: 1}
+      - {id: G1, tema: Rectas y ángulos, etapa: campamento, req: [EN9], ses: 1}
       - {id: G2, tema: "Triángulos: propiedades y congruencia", etapa: campamento, req: [G1], ses: 2}
       - {id: G3, tema: Cuadriláteros y polígonos, etapa: campamento, req: [G2], ses: 1}
       - {id: G4, tema: Perímetro y área de figuras planas, etapa: campamento, req: [G3], ses: 2}
-      - {id: G10, tema: "Medición y conversión de unidades de una misma magnitud (m ↔ km, g ↔ kg, prefijos kilo, mili, micro)", etapa: campamento, req: [N2], ses: 1, nota: "Solo la parte numérica. Las conversiones entre magnitudes compuestas (km/h ↔ m/s) van en física."}
+      - {id: G10, tema: "Medición y conversión de unidades de una misma magnitud (m ↔ km, g ↔ kg, prefijos kilo, mili, micro)", etapa: campamento, req: [N2, EN8], ses: 1, nota: "Solo la parte numérica. Las conversiones entre magnitudes compuestas (km/h ↔ m/s) van en física."}
       # Explorador
       - {id: G5, tema: "Circunferencia, círculo y π", etapa: explorador, req: [G4], ses: 1}
       - {id: G6, tema: Teorema de Pitágoras, etapa: explorador, req: [G2, N5], ses: 1}
@@ -138,7 +154,7 @@ cursos:
     nombre: Datos y azar
     temas:
       # Campamento base
-      - {id: E1, tema: Recolección y representación de datos, etapa: campamento, req: [], ses: 1}
+      - {id: E1, tema: Recolección y representación de datos, etapa: campamento, req: [EN11], ses: 1}
       - {id: E2, tema: "Media, mediana y moda", etapa: campamento, req: [E1, N2], ses: 1}
       - {id: E4, tema: Probabilidad frecuencial y clásica, etapa: campamento, req: [F2], ses: 2, nota: "Lo básico: frecuencias con dados y juegos, y casos favorables entre posibles."}
       # Explorador

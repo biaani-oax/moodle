@@ -23,7 +23,8 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 TEMARIO = RAIZ / "temario" / "temario.yaml"
 MAPAS = [RAIZ / "docs" / "fase-1-mapa-completo.md", RAIZ / "docs" / "fase-1-ruta-puente.md"]
-ORDEN = {"campamento": 0, "explorador": 1, "conquistador": 2}
+ORDEN = {"entrenamiento": -1, "campamento": 0, "explorador": 1, "conquistador": 2}
+ETAPAS_CURSO = ["campamento", "explorador", "conquistador"]
 # D5–D7 en los mapas son decisiones de investigacion-metodologias.md, no temas.
 NO_SON_TEMAS = {"D5", "D6", "D7"}
 PATRON_ID = re.compile(r"(?<![A-Za-z0-9])(GA|AN|AA|AG|AC|AR|AP|N|P|F|S|D|A|V|G|T|E|C|R)(\d+)(?![A-Za-z0-9])")
@@ -36,9 +37,16 @@ def cargar():
 
 def aplanar(datos):
     temas = {}
+    for t in datos.get("entrenamiento", []):
+        t = dict(t, curso="entrenamiento", curso_nombre="Entrenamiento")
+        t.setdefault("req", [])
+        t.setdefault("opcional", False)
+        temas.setdefault(t["id"], []).append(t)
     for curso in datos["cursos"]:
         for t in curso["temas"]:
             t = dict(t, curso=curso["id"], curso_nombre=curso["nombre"])
+            if t["etapa"] == "entrenamiento":
+                t["etapa"] = "?entrenamiento dentro de un curso"
             t.setdefault("req", [])
             t.setdefault("opcional", False)
             temas.setdefault(t["id"], []).append(t)
@@ -113,7 +121,7 @@ def resumen(datos, temas):
     filas = []
     for curso in datos["cursos"]:
         ts = [temas[t["id"]] for t in curso["temas"]]
-        por_etapa = {e: [t for t in ts if t["etapa"] == e] for e in ORDEN}
+        por_etapa = {e: [t for t in ts if t["etapa"] == e] for e in ETAPAS_CURSO}
         filas.append((curso["nombre"], por_etapa))
     return filas
 
@@ -130,47 +138,60 @@ def markdown(datos, temas):
     o.append("Los IDs son los del mapa (`fase-1-mapa-completo.md` y `fase-1-ruta-puente.md`); no se renombran. "
              "1 sesión = 1.5 h. **Opcional** = puede salir sin romper la ruta: el alumno lo toma según su nivel, su grado o su interés.")
     o.append("")
-    o.append("## Etapas de cada curso")
+    o.append("## Niveles y etapas")
     o.append("")
     o.append("| Etapa | Nivel | Qué cubre |")
     o.append("|---|---|---|")
     for k in ORDEN:
         o.append(f"| {et[k]['nombre']} | {et[k]['nivel']} | {et[k]['descripcion']} |")
     o.append("")
+    o.append("Entrenamiento es un solo bloque, común a los 4 cursos. Campamento base, Explorador y Conquistador existen dentro de cada curso.")
+    o.append("")
     o.append("## Resumen")
     o.append("")
-    o.append("| Curso | " + " | ".join(et[k]["nombre"] for k in ORDEN) + " | Opcionales | Sesiones (sin opcionales) |")
-    o.append("|---|" + "---|" * (len(ORDEN) + 2))
-    tot_t = tot_s = tot_o = 0
+    o.append("| Curso | " + " | ".join(et[k]["nombre"] for k in ETAPAS_CURSO) + " | Opcionales | Sesiones (sin opcionales) |")
+    o.append("|---|" + "---|" * (len(ETAPAS_CURSO) + 2))
+    ent = [temas[t["id"]] for t in datos.get("entrenamiento", [])]
+    tot_t, tot_s, tot_o = len(ent), sum(t["ses"] for t in ent if not t["opcional"]), sum(t["opcional"] for t in ent)
+    o.append(f"| Entrenamiento (nivel 0, común) | {len(ent)} temas | | | {tot_o} | {tot_s:g} |")
     for nombre, por_etapa in resumen(datos, temas):
-        todos = [t for e in ORDEN for t in por_etapa[e]]
+        todos = [t for e in ETAPAS_CURSO for t in por_etapa[e]]
         n_op = sum(t["opcional"] for t in todos)
         ses = sum(t["ses"] for t in todos if not t["opcional"])
         tot_t += len(todos); tot_s += ses; tot_o += n_op
-        o.append(f"| {nombre} | " + " | ".join(str(len(por_etapa[e])) for e in ORDEN) + f" | {n_op} | {ses:g} |")
+        o.append(f"| {nombre} | " + " | ".join(str(len(por_etapa[e])) for e in ETAPAS_CURSO) + f" | {n_op} | {ses:g} |")
     o.append(f"| **Total** | | | | {tot_o} de {tot_t} temas | {tot_s:g} |")
     o.append("")
     o.append("Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada quien sigue solo su ruta.")
     o.append("")
+    def tabla(ts):
+        o.append("| ID | Tema | Prerrequisitos | Ses. | Opcional | Nota |")
+        o.append("|---|---|---|---|---|---|")
+        for t in ts:
+            req = []
+            for r in t["req"]:
+                q = temas.get(r)
+                req.append(f"{r} ({q['curso_nombre'].split()[0]})" if q and q["curso"] != t["curso"] else r)
+            o.append(f"| {t['id']} | {t['tema']} | {', '.join(req) or '—'} | {t['ses']:g} | "
+                     f"{'sí' if t['opcional'] else ''} | {t.get('nota', '')} |")
+        o.append("")
+
+    if ent:
+        o.append("## 0. Entrenamiento (nivel 0, primaria)")
+        o.append("")
+        o.append(et["entrenamiento"]["descripcion"] + " Grado SEP ⚠️ por verificar (primaria, Fases 3 a 5).")
+        o.append("")
+        tabla(ent)
     for n, curso in enumerate(datos["cursos"], 1):
         o.append(f"## {n}. {curso['nombre']}")
         o.append("")
-        for k in ORDEN:
+        for k in ETAPAS_CURSO:
             ts = [temas[t["id"]] for t in curso["temas"] if t["etapa"] == k]
             if not ts:
                 continue
             o.append(f"### {et[k]['nombre']}")
             o.append("")
-            o.append("| ID | Tema | Prerrequisitos | Ses. | Opcional | Nota |")
-            o.append("|---|---|---|---|---|---|")
-            for t in ts:
-                req = []
-                for r in t["req"]:
-                    q = temas.get(r)
-                    req.append(f"{r} ({q['curso_nombre'].split()[0]})" if q and q["curso"] != t["curso"] else r)
-                o.append(f"| {t['id']} | {t['tema']} | {', '.join(req) or '—'} | {t['ses']:g} | "
-                         f"{'sí' if t['opcional'] else ''} | {t.get('nota', '')} |")
-            o.append("")
+            tabla(ts)
     o.append("## Transversal (va dentro de los cuatro cursos)")
     o.append("")
     o.append("| ID | Qué es | Cómo entra |")
@@ -211,6 +232,7 @@ def main(args):
     else:
         for nombre, por_etapa in resumen(datos, temas):
             print(f"{nombre}: " + ", ".join(f"{k} {len(v)}" for k, v in por_etapa.items()))
+        print(f"Entrenamiento: {len(datos.get('entrenamiento', []))}")
         print(f"{len(temas)} temas, {len(datos['transversal'])} transversales, "
               f"{len(datos['fusionados'])} fusionados, {len(datos['fuera_de_matematicas'])} fuera de matemáticas")
     for e in errores:

@@ -11,7 +11,7 @@ Este archivo resume las decisiones del curso para que Claude Code (o un chat nue
 - **Equipo en clase:** pintarrón, pantalla, proyector, una computadora por alumno, iPad con Pencil.
 
 ## Temario: 4 cursos, 3 etapas
-Número y proporción · Álgebra y funciones · Geometría y trigonometría · Datos y azar. Etapas: Campamento base (básico, recuperar huecos), Explorador (intermedio, temario escolar) y Conquistador (concursos). La fuente de verdad es `temario/temario.yaml`; después de editarlo, correr `scripts/temario.py` y regenerar `docs/temario.md`. Vectores van en física; Python, IA y concursos de programación en computación-ia: no se meten en matemáticas.
+Número y proporción · Álgebra y funciones · Geometría y trigonometría · Datos y azar. Antes de los 4 hay un nivel 0 común, Entrenamiento (primaria, IDs EN y N0–N1). Etapas de cada curso: Campamento base (básico, recuperar huecos), Explorador (intermedio, temario escolar) y Conquistador (concursos). La fuente de verdad es `temario/temario.yaml`; después de editarlo, correr `scripts/temario.py` y regenerar `docs/temario.md`. Vectores van en física; Python, IA y concursos de programación en computación-ia: no se meten en matemáticas.
 
 ## Dos pistas
 | Pista | Para quién | Estándar de contenido | Formato |

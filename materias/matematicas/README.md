@@ -1,6 +1,6 @@
 # Matemáticas
 
-Matemáticas en **4 cursos por eje** (Número y proporción · Álgebra y funciones · Geometría y trigonometría · Datos y azar), cada uno con 3 etapas: **Campamento base** (básico), **Explorador** (intermedio) y **Conquistador** (concursos). Referencia SEP (Fase 6 de secundaria y MCCEMS en bachillerato).
+Matemáticas en **4 cursos por eje** (Número y proporción · Álgebra y funciones · Geometría y trigonometría · Datos y azar), precedidos por un nivel 0 común, **Entrenamiento** (primaria). Cada curso tiene 3 etapas: **Campamento base** (básico), **Explorador** (intermedio) y **Conquistador** (concursos). Referencia SEP (Fase 6 de secundaria y MCCEMS en bachillerato).
 
 ```
 guias/matematicas-1/{base,avanzado}/       guías de competencias (una por módulo)

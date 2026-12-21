@@ -16,11 +16,11 @@ Los IDs son los del mapa (`fase-1-mapa-completo.md` y `fase-1-ruta-puente.md`); 
 
 | Curso | Campamento base | Explorador | Conquistador | Opcionales | Sesiones (sin opcionales) |
 |---|---|---|---|---|---|
-| Número y proporción | 15 | 9 | 8 | 4 | 29 |
+| Número y proporción | 15 | 8 | 7 | 4 | 27 |
 | Álgebra y funciones | 5 | 19 | 6 | 5 | 33 |
 | Geometría y trigonometría | 5 | 16 | 9 | 7 | 30 |
-| Datos y azar | 1 | 9 | 9 | 4 | 17 |
-| **Total** | | | | 20 de 111 temas | 109 |
+| Datos y azar | 3 | 7 | 9 | 4 | 17 |
+| **Total** | | | | 20 de 109 temas | 107 |
 
 Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada quien sigue solo su ruta.
 
@@ -52,20 +52,18 @@ Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada qui
 |---|---|---|---|---|---|
 | N3 | Divisibilidad: múltiplos, divisores y primos | N1 | 1 |  |  |
 | N4 | MCD y MCM en problemas | N3 | 1 |  |  |
-| N5 | Potencias, raíces y leyes de exponentes | N1, S3 | 1 |  | Absorbe A7 (exponentes y radicales), que estaba duplicado. |
-| N6 | Notación científica | N5 | 1 |  |  |
+| N5 | Potencias, raíces y leyes de exponentes | N1, S3 | 1 |  | Absorbe A7 (exponentes y radicales). Incluye potencias de 10 y de 2, la base para binario en computación. |
+| N6 | Notación científica: conversión con el sistema decimal | N5 | 1 |  |  |
 | N10 | Reales, irracionales y radicales | N5 | 1 | sí |  |
 | P4 | Proporcionalidad inversa y reparto proporcional | P2 | 1 |  | Absorbe V4 (variación inversa). |
 | P5 | Escalas, mapas y planos | P2 | 1 |  |  |
-| P6 | Tasas y conversión de unidades | P2, G10 (Geometría) | 1 |  | Se cruza con G10 y con física (ver pendientes). |
 | P8 | Interés simple y compuesto | P3, N5 | 1 |  |  |
 
 ### Conquistador
 
 | ID | Tema | Prerrequisitos | Ses. | Opcional | Nota |
 |---|---|---|---|---|---|
-| N9 | Sistemas de numeración: binario y bases | N5 | 1 |  | Ver pendientes: ¿matemáticas o computación? |
-| P7 | Problemas de mezclas, trabajo y movimiento | P2, D3 (Álgebra), A5 (Álgebra) | 2 |  | Absorbe AP1–AP2. Ver pendientes: la parte de movimiento quizá va a física. |
+| P7 | Problemas de mezclas y trabajo | P2, D3 (Álgebra), A5 (Álgebra) | 2 |  | Absorbe AP1–AP2. Los problemas de movimiento van en MRU1 de física. |
 | AN1 | Criterios de divisibilidad | N3 | 1 |  |  |
 | AN2 | Algoritmo de la división y residuos | AN1 | 1 |  |  |
 | AN3 | MCD, MCM y algoritmo de Euclides | N4, AN2 | 1 |  |  |
@@ -130,7 +128,7 @@ Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada qui
 | G2 | Triángulos: propiedades y congruencia | G1 | 2 |  |  |
 | G3 | Cuadriláteros y polígonos | G2 | 1 |  |  |
 | G4 | Perímetro y área de figuras planas | G3 | 2 |  |  |
-| G10 | Medición y conversión de unidades | N2 (Número) | 1 |  | Estaba en dos cursos; se queda solo aquí. |
+| G10 | Medición y conversión de unidades de una misma magnitud (m ↔ km, g ↔ kg, prefijos kilo, mili, micro) | N2 (Número) | 1 |  | Solo la parte numérica. Las conversiones entre magnitudes compuestas (km/h ↔ m/s) van en física. |
 
 ### Explorador
 
@@ -173,15 +171,15 @@ Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada qui
 
 | ID | Tema | Prerrequisitos | Ses. | Opcional | Nota |
 |---|---|---|---|---|---|
-| E1 | Recolección y representación de datos | — | 1 |  | Es el único tema de esta etapa (ver pendientes). |
+| E1 | Recolección y representación de datos | — | 1 |  |  |
+| E2 | Media, mediana y moda | E1, N2 (Número) | 1 |  |  |
+| E4 | Probabilidad frecuencial y clásica | F2 (Número) | 2 |  | Lo básico: frecuencias con dados y juegos, y casos favorables entre posibles. |
 
 ### Explorador
 
 | ID | Tema | Prerrequisitos | Ses. | Opcional | Nota |
 |---|---|---|---|---|---|
-| E2 | Media, mediana y moda | E1, N2 (Número) | 1 |  |  |
 | E3 | Dispersión: rango y desviación | E2 | 1 |  |  |
-| E4 | Probabilidad frecuencial y clásica | F2 (Número) | 2 |  |  |
 | E5 | Técnicas de conteo | E4, N1 (Número) | 2 |  |  |
 | E6 | Probabilidad condicional | E4 | 1 | sí |  |
 | E7 | Muestreo, sesgos y afirmaciones engañosas | E1 | 1 |  |  |
@@ -233,7 +231,7 @@ Nadie recorre todo: el diagnóstico decide dónde empieza cada alumno y cada qui
 
 ## Fuera de Matemáticas
 
-Propuestos en la revisión del 2026-12-12, pero son de otra materia.
+Temas del mapa o de la revisión del 2026-12-12 que van en otra materia.
 
 | ID | Tema | Va a | Nota |
 |---|---|---|---|
@@ -242,18 +240,20 @@ Propuestos en la revisión del 2026-12-12, pero son de otra materia.
 | IA1 | Tablas y matrices como datos | `materias/computacion-ia` |  |
 | IA2 | Error y pérdida | `materias/computacion-ia` |  |
 | PROG1 | Piso, techo, mod y crecimiento de funciones (concursos de programación) | `materias/computacion-ia` |  |
+| P6 | Tasas y conversión entre magnitudes compuestas (km/h ↔ m/s) | `materias/fisica` | Va con MED1. Las tasas simples siguen en P1 y la conversión numérica en G10. |
+| P7-movimiento | Problemas de movimiento (la parte de P7) | `materias/fisica` | Ya los cubre MRU1. |
+| N9 | Sistemas de numeración: binario, hexadecimal y conversión con decimal | `materias/computacion-ia` | En matemáticas quedan las potencias (N5) y la notación científica (N6). |
 | PY | Micro-actividades de Python dentro de cada tema | `materias/computacion-ia` | Se quitan del temario de matemáticas. |
 
 ## Pendientes para Biaani
 
 Nada de esto está aplicado en el temario de arriba; cada punto dice qué se dejó mientras decides.
 
-1. **Unidades: P6, G10 y física.** G10 (medición y conversión) y P6 (tasas y conversión) se enciman, y física ya tiene MED1 (unidades y análisis dimensional). Propuesta: G10 se queda con la conversión simple, P6 se vuelve "tasas y unidades compuestas" (km/h, $/kg) y el análisis dimensional vive solo en física. Hoy quedan los dos como estaban.
-2. **P7, la parte de movimiento.** Los problemas de movimiento (v = d/t, encuentros) ya los cubre MRU1 en física. Propuesta: P7 se queda con mezclas y trabajo, y el movimiento se va a física. Hoy P7 sigue completo.
-3. **N9, binario y bases.** Sale en concursos de matemáticas, pero también es tema natural de Computación. Hoy está en Conquistador de Número y proporción.
-4. **Datos y azar tiene un solo tema en Campamento base (E1).** Propuesta: bajar E2 (media, mediana y moda) y la parte básica de E4 (probabilidad) a Campamento. Hoy están en Explorador.
-5. **Primaria.** La revisión propuso un tema N-1 (suma y resta con reagrupamiento, tablas) antes de N0. No está en el temario.
-6. **Fusiones que siguen abiertas:** AG2 con AG3 (congruencia, semejanza, Pitágoras y Tales de concurso) y AA7 (binomio) dentro de AC2. Hoy son temas separados.
+1. **Primaria.** La revisión propuso un tema N-1 (suma y resta con reagrupamiento, tablas) antes de N0. No está en el temario.
+2. **Fusiones que siguen abiertas:** AG2 con AG3 (congruencia, semejanza, Pitágoras y Tales de concurso) y AA7 (binomio) dentro de AC2. Hoy son temas separados.
 
-Ya aplicado porque venía en la propuesta de 4 cursos: la jerarquía de operaciones sale de S3 y es N7; los duplicados A7, N11, V4, A10, AA2, AR1–AR3 y AP1–AP2 se dan dentro de otro tema; G10 queda solo en Geometría.
+## Decidido
+
+- **2026-12-21, Biaani:** en matemáticas solo va la conversión numérica de una misma magnitud (G10: m ↔ km, prefijos); las conversiones entre magnitudes compuestas (km/h ↔ m/s, antes P6) van en física. Los problemas de movimiento de P7 se quedan en MRU1 de física. Binario, hexadecimal y su conversión con decimal (N9) van en computación; matemáticas deja potencias y notación científica. E2 y E4 bajan a Campamento base de Datos y azar.
+- **Venía en la propuesta de 4 cursos:** la jerarquía de operaciones sale de S3 y es N7; los duplicados A7, N11, V4, A10, AA2, AR1–AR3 y AP1–AP2 se dan dentro de otro tema; G10 queda solo en Geometría.
 

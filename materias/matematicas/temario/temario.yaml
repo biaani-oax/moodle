@@ -45,16 +45,14 @@ cursos:
       # Explorador
       - {id: N3, tema: "Divisibilidad: múltiplos, divisores y primos", etapa: explorador, req: [N1], ses: 1}
       - {id: N4, tema: MCD y MCM en problemas, etapa: explorador, req: [N3], ses: 1}
-      - {id: N5, tema: "Potencias, raíces y leyes de exponentes", etapa: explorador, req: [N1, S3], ses: 1, nota: "Absorbe A7 (exponentes y radicales), que estaba duplicado."}
-      - {id: N6, tema: Notación científica, etapa: explorador, req: [N5], ses: 1}
+      - {id: N5, tema: "Potencias, raíces y leyes de exponentes", etapa: explorador, req: [N1, S3], ses: 1, nota: "Absorbe A7 (exponentes y radicales). Incluye potencias de 10 y de 2, la base para binario en computación."}
+      - {id: N6, tema: "Notación científica: conversión con el sistema decimal", etapa: explorador, req: [N5], ses: 1}
       - {id: N10, tema: "Reales, irracionales y radicales", etapa: explorador, req: [N5], ses: 1, opcional: true}
       - {id: P4, tema: Proporcionalidad inversa y reparto proporcional, etapa: explorador, req: [P2], ses: 1, nota: "Absorbe V4 (variación inversa)."}
       - {id: P5, tema: "Escalas, mapas y planos", etapa: explorador, req: [P2], ses: 1}
-      - {id: P6, tema: Tasas y conversión de unidades, etapa: explorador, req: [P2, G10], ses: 1, nota: "Se cruza con G10 y con física (ver pendientes)."}
       - {id: P8, tema: Interés simple y compuesto, etapa: explorador, req: [P3, N5], ses: 1}
       # Conquistador
-      - {id: N9, tema: "Sistemas de numeración: binario y bases", etapa: conquistador, req: [N5], ses: 1, nota: "Ver pendientes: ¿matemáticas o computación?"}
-      - {id: P7, tema: "Problemas de mezclas, trabajo y movimiento", etapa: conquistador, req: [P2, D3, A5], ses: 2, nota: "Absorbe AP1–AP2. Ver pendientes: la parte de movimiento quizá va a física."}
+      - {id: P7, tema: "Problemas de mezclas y trabajo", etapa: conquistador, req: [P2, D3, A5], ses: 2, nota: "Absorbe AP1–AP2. Los problemas de movimiento van en MRU1 de física."}
       - {id: AN1, tema: Criterios de divisibilidad, etapa: conquistador, req: [N3], ses: 1}
       - {id: AN2, tema: Algoritmo de la división y residuos, etapa: conquistador, req: [AN1], ses: 1}
       - {id: AN3, tema: "MCD, MCM y algoritmo de Euclides", etapa: conquistador, req: [N4, AN2], ses: 1}
@@ -107,7 +105,7 @@ cursos:
       - {id: G2, tema: "Triángulos: propiedades y congruencia", etapa: campamento, req: [G1], ses: 2}
       - {id: G3, tema: Cuadriláteros y polígonos, etapa: campamento, req: [G2], ses: 1}
       - {id: G4, tema: Perímetro y área de figuras planas, etapa: campamento, req: [G3], ses: 2}
-      - {id: G10, tema: Medición y conversión de unidades, etapa: campamento, req: [N2], ses: 1, nota: "Estaba en dos cursos; se queda solo aquí."}
+      - {id: G10, tema: "Medición y conversión de unidades de una misma magnitud (m ↔ km, g ↔ kg, prefijos kilo, mili, micro)", etapa: campamento, req: [N2], ses: 1, nota: "Solo la parte numérica. Las conversiones entre magnitudes compuestas (km/h ↔ m/s) van en física."}
       # Explorador
       - {id: G5, tema: "Circunferencia, círculo y π", etapa: explorador, req: [G4], ses: 1}
       - {id: G6, tema: Teorema de Pitágoras, etapa: explorador, req: [G2, N5], ses: 1}
@@ -140,11 +138,11 @@ cursos:
     nombre: Datos y azar
     temas:
       # Campamento base
-      - {id: E1, tema: Recolección y representación de datos, etapa: campamento, req: [], ses: 1, nota: "Es el único tema de esta etapa (ver pendientes)."}
+      - {id: E1, tema: Recolección y representación de datos, etapa: campamento, req: [], ses: 1}
+      - {id: E2, tema: "Media, mediana y moda", etapa: campamento, req: [E1, N2], ses: 1}
+      - {id: E4, tema: Probabilidad frecuencial y clásica, etapa: campamento, req: [F2], ses: 2, nota: "Lo básico: frecuencias con dados y juegos, y casos favorables entre posibles."}
       # Explorador
-      - {id: E2, tema: "Media, mediana y moda", etapa: explorador, req: [E1, N2], ses: 1}
       - {id: E3, tema: "Dispersión: rango y desviación", etapa: explorador, req: [E2], ses: 1}
-      - {id: E4, tema: Probabilidad frecuencial y clásica, etapa: explorador, req: [F2], ses: 2}
       - {id: E5, tema: Técnicas de conteo, etapa: explorador, req: [E4, N1], ses: 2}
       - {id: E6, tema: Probabilidad condicional, etapa: explorador, req: [E4], ses: 1, opcional: true}
       - {id: E7, tema: "Muestreo, sesgos y afirmaciones engañosas", etapa: explorador, req: [E1], ses: 1}
@@ -186,11 +184,14 @@ fusionados:
   AP1: P7
   AP2: P7
 
-# Temas propuestos en la revisión del 2026-12-12 que no van en Matemáticas.
+# Temas del mapa o de la revisión del 2026-12-12 que van en otra materia.
 fuera_de_matematicas:
   - {id: VEC1, tema: "Vectores en el plano", destino: fisica, nota: "Física ya tiene MED3 (vectores: suma gráfica y componentes)."}
   - {id: VEC2, tema: "Rotar un punto con seno y coseno", destino: fisica, nota: "Va con MED3 o después de T3 en física."}
   - {id: IA1, tema: "Tablas y matrices como datos", destino: computacion-ia}
   - {id: IA2, tema: "Error y pérdida", destino: computacion-ia}
   - {id: PROG1, tema: "Piso, techo, mod y crecimiento de funciones (concursos de programación)", destino: computacion-ia}
+  - {id: P6, tema: "Tasas y conversión entre magnitudes compuestas (km/h ↔ m/s)", destino: fisica, nota: "Va con MED1. Las tasas simples siguen en P1 y la conversión numérica en G10."}
+  - {id: P7-movimiento, tema: "Problemas de movimiento (la parte de P7)", destino: fisica, nota: "Ya los cubre MRU1."}
+  - {id: N9, tema: "Sistemas de numeración: binario, hexadecimal y conversión con decimal", destino: computacion-ia, nota: "En matemáticas quedan las potencias (N5) y la notación científica (N6)."}
   - {id: PY, tema: "Micro-actividades de Python dentro de cada tema", destino: computacion-ia, nota: "Se quitan del temario de matemáticas."}

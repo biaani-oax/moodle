@@ -187,7 +187,7 @@ def markdown(datos, temas):
     o.append("")
     o.append("## Fuera de Matemáticas")
     o.append("")
-    o.append("Propuestos en la revisión del 2026-12-12, pero son de otra materia.")
+    o.append("Temas del mapa o de la revisión del 2026-12-12 que van en otra materia.")
     o.append("")
     o.append("| ID | Tema | Va a | Nota |")
     o.append("|---|---|---|---|")

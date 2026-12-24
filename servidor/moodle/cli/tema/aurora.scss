@@ -14,16 +14,19 @@ h1, h2, h3, .h1, .h2, .h3 { font-family: $font-family-sans-serif; font-weight: 3
 h4, h5, h6, .h4, .h5, .h6 { font-family: $font-family-sans-serif; font-weight: 400; letter-spacing: 0.02em; }
 pre, code, kbd { font-size: 0.9em; }
 
+// El logo grande trae su propio fondo oscuro.
+#logoimage { border-radius: $border-radius-lg; }
+
 // Panel de acceso: cielo de aurora en vez de la foto de muestra de Moodle.
 // "html" al inicio para ganarle a la regla que Boost agrega después de este archivo.
 html body.pagelayout-login #page .login-layout-left {
-    background-color: $aurora-fondo;
+    background-color: $noche-barra;
     background-image:
         radial-gradient(ellipse 80% 60% at 10% 0%, rgba(156, 220, 192, 0.30), transparent 65%),
         radial-gradient(ellipse 80% 70% at 55% 0%, rgba(110, 123, 255, 0.38), transparent 65%),
         radial-gradient(ellipse 70% 60% at 100% 10%, rgba(139, 124, 255, 0.28), transparent 65%);
     &::after { content: none; }
-    .login-layout-left-content { background-color: transparent; color: $aurora-texto; }
+    .login-layout-left-content { background-color: transparent; color: $noche-texto; }
 }
 
 // Botón de contorno para Aurora: sin relleno, se enciende al pasar o enfocar.
@@ -31,10 +34,10 @@ html body.pagelayout-login #page .login-layout-left {
     --bs-btn-color: #{$texto};
     --bs-btn-bg: transparent;
     --bs-btn-border-color: #{$linea};
-    --bs-btn-hover-color: #{$aurora-texto};
+    --bs-btn-hover-color: #{$noche-texto};
     --bs-btn-hover-bg: #{rgba($linea, 0.22)};
     --bs-btn-hover-border-color: #{$texto};
-    --bs-btn-active-color: #{$aurora-texto};
+    --bs-btn-active-color: #{$noche-texto};
     --bs-btn-active-bg: #{rgba($linea, 0.32)};
     --bs-btn-active-border-color: #{$texto};
     --bs-btn-disabled-color: #{$texto};
@@ -45,48 +48,48 @@ html body.pagelayout-login #page .login-layout-left {
 
 // ---------- Aurora (modo oscuro) ----------
 [data-bs-theme="dark"] {
-    --bs-font-sans-serif: #{$font-family-monospace};
-    --bs-body-font-family: #{$font-family-monospace};
-    --bs-body-font-weight: 300;
-    --bs-body-font-size: 0.875rem;
-    --mds-font-family-base: #{$font-family-monospace};
+    --bs-font-sans-serif: #{$noche-fuente};
+    --bs-body-font-family: #{$noche-fuente};
+    --bs-body-font-weight: #{$noche-fuente-peso};
+    --bs-body-font-size: #{$noche-fuente-tamano};
+    --mds-font-family-base: #{$noche-fuente};
 
-    --bs-secondary-color: #{$aurora-tenue};
-    --bs-border-color: #{$aurora-borde};
-    --bs-border-color-translucent: #{$aurora-borde};
-    --bs-gray-300: #{$aurora-borde};
-    --mds-border-default: #{$aurora-borde};
-    --mds-text-default: #{$aurora-texto};
-    --mds-text-emphasis: #{$aurora-texto};
+    --bs-secondary-color: #{$noche-tenue};
+    --bs-border-color: #{$noche-borde};
+    --bs-border-color-translucent: #{$noche-borde};
+    --bs-gray-300: #{$noche-borde};
+    --mds-border-default: #{$noche-borde};
+    --mds-text-default: #{$noche-texto};
+    --mds-text-emphasis: #{$noche-texto};
 
     // Enlaces y acentos: el azul encendido
-    --bs-link-color: #{$aurora-azul-suave};
-    --bs-link-color-rgb: #{to-rgb($aurora-azul-suave)};
-    --bs-link-hover-color: #{$aurora-salvia};
-    --bs-link-hover-color-rgb: #{to-rgb($aurora-salvia)};
-    --mds-text-link-primary-default: #{$aurora-azul-suave};
-    --mds-text-link-primary-hover: #{$aurora-salvia};
-    --bs-primary-text-emphasis: #{$aurora-azul-suave};
-    --mds-text-feedback-primary: #{$aurora-azul-suave};
-    --bs-focus-ring-color: #{rgba($aurora-azul, 0.75)};
+    --bs-link-color: #{$noche-azul-suave};
+    --bs-link-color-rgb: #{to-rgb($noche-azul-suave)};
+    --bs-link-hover-color: #{$noche-salvia};
+    --bs-link-hover-color-rgb: #{to-rgb($noche-salvia)};
+    --mds-text-link-primary-default: #{$noche-azul-suave};
+    --mds-text-link-primary-hover: #{$noche-salvia};
+    --bs-primary-text-emphasis: #{$noche-azul-suave};
+    --mds-text-feedback-primary: #{$noche-azul-suave};
+    --bs-focus-ring-color: #{rgba($noche-azul, 0.75)};
 
     // Estados
-    --bs-success-text-emphasis: #{$aurora-exito};
-    --bs-warning-text-emphasis: #{$aurora-aviso};
-    --bs-danger-text-emphasis: #FF8099;
-    --bs-info-text-emphasis: #{$aurora-info};
-    --mds-text-feedback-success: #{$aurora-exito};
-    --mds-text-feedback-warning: #{$aurora-aviso};
-    --mds-text-feedback-danger: #FF8099;
-    --mds-text-danger: #FF8099;
-    --mds-text-feedback-info: #{$aurora-info};
-    .text-primary { --bs-primary-rgb: #{to-rgb($aurora-azul-suave)}; }
-    .text-success { --bs-success-rgb: #{to-rgb($aurora-exito)}; }
-    .text-warning { --bs-warning-rgb: #{to-rgb($aurora-aviso)}; }
-    .text-danger { --bs-danger-rgb: #{to-rgb(#FF8099)}; }
-    .text-info { --bs-info-rgb: #{to-rgb($aurora-info)}; }
+    --bs-success-text-emphasis: #{$noche-exito};
+    --bs-warning-text-emphasis: #{$noche-aviso};
+    --bs-danger-text-emphasis: #{$noche-error-texto};
+    --bs-info-text-emphasis: #{$noche-info};
+    --mds-text-feedback-success: #{$noche-exito};
+    --mds-text-feedback-warning: #{$noche-aviso};
+    --mds-text-feedback-danger: #{$noche-error-texto};
+    --mds-text-danger: #{$noche-error-texto};
+    --mds-text-feedback-info: #{$noche-info};
+    .text-primary { --bs-primary-rgb: #{to-rgb($noche-azul-suave)}; }
+    .text-success { --bs-success-rgb: #{to-rgb($noche-exito)}; }
+    .text-warning { --bs-warning-rgb: #{to-rgb($noche-aviso)}; }
+    .text-danger { --bs-danger-rgb: #{to-rgb($noche-error-texto)}; }
+    .text-info { --bs-info-rgb: #{to-rgb($noche-info)}; }
 
-    body { font-family: $font-family-monospace; font-weight: 300; }
+    body { font-family: $noche-fuente; font-weight: $noche-fuente-peso; }
     strong, b, th { font-weight: 500; }
 
     // Lo que se lee largo (lecciones, preguntas, foros, instrucciones) va en Jost.
@@ -105,32 +108,32 @@ html body.pagelayout-login #page .login-layout-left {
     }
 
     .navbar.fixed-top {
-        background-color: $aurora-fondo !important; // le gana a la utilidad .bg-body de la plantilla
+        background-color: $noche-barra !important; // le gana a la utilidad .bg-body de la plantilla
         background-image:
             radial-gradient(ellipse 55% 160% at 12% 0%, rgba(156, 220, 192, 0.16), transparent 60%),
             radial-gradient(ellipse 50% 160% at 50% 0%, rgba(110, 123, 255, 0.22), transparent 60%),
             radial-gradient(ellipse 45% 160% at 88% 0%, rgba(139, 124, 255, 0.15), transparent 60%);
-        border-bottom: 1px solid $aurora-borde;
+        border-bottom: 1px solid $noche-borde;
     }
 
-    .card, .dropdown-menu, .modal-content { border-color: $aurora-borde; }
+    .card, .dropdown-menu, .modal-content { border-color: $noche-borde; }
 
     // Botones: solo cambian colores y brillo; tamaños y foco siguen siendo los de Boost.
     .btn-primary {
-        --bs-btn-color: #{$aurora-fondo};
-        --bs-btn-bg: #{$aurora-azul};
-        --bs-btn-border-color: #{$aurora-azul};
-        --bs-btn-hover-color: #{$aurora-fondo};
-        --bs-btn-hover-bg: #{$aurora-azul-suave};
-        --bs-btn-hover-border-color: #{$aurora-azul-suave};
-        --bs-btn-active-color: #{$aurora-fondo};
-        --bs-btn-active-bg: #{$aurora-azul-suave};
-        --bs-btn-active-border-color: #{$aurora-azul-suave};
-        --bs-btn-disabled-color: #{$aurora-fondo};
-        --bs-btn-disabled-bg: #{$aurora-azul};
-        --bs-btn-disabled-border-color: #{$aurora-azul};
+        --bs-btn-color: #{$noche-boton-texto};
+        --bs-btn-bg: #{$noche-boton};
+        --bs-btn-border-color: #{$noche-boton};
+        --bs-btn-hover-color: #{$noche-boton-texto};
+        --bs-btn-hover-bg: #{$noche-boton-encima};
+        --bs-btn-hover-border-color: #{$noche-boton-encima};
+        --bs-btn-active-color: #{$noche-boton-texto};
+        --bs-btn-active-bg: #{$noche-boton-encima};
+        --bs-btn-active-border-color: #{$noche-boton-encima};
+        --bs-btn-disabled-color: #{$noche-boton-texto};
+        --bs-btn-disabled-bg: #{$noche-boton};
+        --bs-btn-disabled-border-color: #{$noche-boton};
         font-weight: 500;
-        &:not(:disabled):not(.disabled) { box-shadow: 0 0 14px rgba($aurora-azul, 0.45); }
+        &:not(:disabled):not(.disabled) { box-shadow: $noche-boton-brillo; }
     }
     // La acción principal de cada pantalla lleva el degradado completo.
     #loginbtn,
@@ -138,23 +141,23 @@ html body.pagelayout-login #page .login-layout-left {
     .quizattempt .btn-primary,
     [data-region="activity-information"] .btn-primary,
     .path-mod-assign .submissionaction .btn-primary {
-        background-image: $aurora;
+        background-image: $noche-boton-principal;
         border-color: transparent;
         background-origin: border-box;
     }
     .btn-secondary, .btn-outline-secondary {
-        @include aurora-contorno($aurora-tenue, $aurora-borde);
+        @include aurora-contorno($noche-tenue, $noche-borde);
     }
-    .btn-outline-primary { @include aurora-contorno($aurora-azul-suave, $aurora-azul); }
-    .btn-success, .btn-outline-success { @include aurora-contorno($aurora-salvia, $aurora-salvia); }
-    .btn-danger, .btn-outline-danger { @include aurora-contorno(#FF8099, $aurora-error); }
-    .btn-warning, .btn-outline-warning { @include aurora-contorno($aurora-cobre, $aurora-cobre); }
+    .btn-outline-primary { @include aurora-contorno($noche-azul-suave, $noche-azul); }
+    .btn-success, .btn-outline-success { @include aurora-contorno($noche-salvia, $noche-salvia); }
+    .btn-danger, .btn-outline-danger { @include aurora-contorno($noche-error-texto, $noche-error); }
+    .btn-warning, .btn-outline-warning { @include aurora-contorno($noche-cobre, $noche-cobre); }
 
-    .btn:focus-visible { outline: 2px solid $aurora-salvia; outline-offset: 2px; box-shadow: none; }
+    .btn:focus-visible { outline: 2px solid $noche-salvia; outline-offset: 2px; box-shadow: none; }
 
     // Cuestionarios: la pregunta va en panel, no en el verde azulado de Boost.
-    .que .formulation { background: $aurora-panel; border-color: $aurora-borde; }
-    .que .info { background-color: transparent; border: 1px solid $aurora-borde; border-radius: $border-radius; }
+    .que .formulation { background: $noche-panel; border-color: $noche-borde; }
+    .que .info { background-color: transparent; border: 1px solid $noche-borde; border-radius: $border-radius; }
     .questionflagimage { filter: invert(1) brightness(1.4); } // la banderita viene en negro
 
     // Tareas: Moodle fija estas celdas en negro sin fondo propio.
@@ -162,24 +165,24 @@ html body.pagelayout-login #page .login-layout-left {
     .path-mod-assign div.submissionnotgraded { color: inherit; }
 
     // Tarjetas mientras cargan: Boost parpadea hacia un gris claro.
-    .bg-pulse-grey { animation-name: aurora-carga; background-color: $aurora-borde; }
+    .bg-pulse-grey { animation-name: aurora-carga; background-color: $noche-borde; }
 
     // Avance y estados
-    .progress { --bs-progress-bg: #{$aurora-borde}; }
-    .progress-bar { background: $aurora; box-shadow: 0 0 10px rgba($aurora-salvia, 0.5); }
+    .progress { --bs-progress-bg: #{$noche-borde}; }
+    .progress-bar { background: $noche-aurora; box-shadow: 0 0 10px rgba($noche-salvia, 0.5); }
 
-    .alert { border-left-width: 3px; background-color: $aurora-panel; color: $aurora-texto; }
-    .alert-success { border-color: rgba($aurora-exito, 0.35); border-left-color: $aurora-exito; }
-    .alert-warning { border-color: rgba($aurora-aviso, 0.35); border-left-color: $aurora-aviso; }
-    .alert-danger { border-color: rgba($aurora-error, 0.45); border-left-color: $aurora-error; }
-    .alert-info { border-color: rgba($aurora-info, 0.35); border-left-color: $aurora-info; }
+    .alert { border-left-width: 3px; background-color: $noche-panel; color: $noche-texto; }
+    .alert-success { border-color: rgba($noche-exito, 0.35); border-left-color: $noche-exito; }
+    .alert-warning { border-color: rgba($noche-aviso, 0.35); border-left-color: $noche-aviso; }
+    .alert-danger { border-color: rgba($noche-error, 0.45); border-left-color: $noche-error; }
+    .alert-info { border-color: rgba($noche-info, 0.35); border-left-color: $noche-info; }
 
-    pre { background: #05060F; color: $aurora-texto; border: 1px solid $aurora-borde; border-radius: $border-radius; padding: 1rem 1.125rem; }
-    code { color: $aurora-salvia; }
+    pre { background: $noche-codigo; color: $noche-texto; border: 1px solid $noche-borde; border-radius: $border-radius; padding: 1rem 1.125rem; }
+    code { color: $noche-salvia; }
     pre code { color: inherit; }
 }
 
-@keyframes aurora-carga { 50% { background-color: $aurora-panel; } }
+@keyframes aurora-carga { 50% { background-color: $noche-panel; } }
 
 @media (prefers-reduced-motion: no-preference) {
     [data-bs-theme="dark"] .btn { transition: box-shadow 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s; }

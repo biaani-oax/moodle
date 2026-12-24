@@ -9,15 +9,16 @@ servidor/
   .env.example           variables (URL, contraseñas, idioma); se copia a .env, que no se sube a git
   moodle/                imagen de Moodle: Dockerfile, config.php, Apache, PHP, fuentes, scripts CLI
     cli/configura.php    idioma es_mx, zona horaria, tema y logos de la marca
-    cli/tema/            SCSS del tema: Aurora (oscuro, por omisión) e Iris + Lavanda (claro)
+    cli/tema/            SCSS de Aurora (oscuro) e Iris + Lavanda (claro), sobre Boost
+    tema-violeta/        tema "Biaani Violeta", hijo de Boost: reusa las reglas de Aurora con otra paleta
     plugins.txt          plugins que se hornean en la imagen (STACK, CodeRunner…)
   caddy/Caddyfile        HTTPS automático si hay dominio propio
-  scripts/               preparar-ubuntu, instalar, respaldar, restaurar, actualizar, configurar
+  scripts/               preparar-ubuntu, instalar, respaldar, restaurar, actualizar, configurar, tema
 ```
 
 ## Decisiones
 
-| Tema | Elección | Por qué |
+| Tema | Tres instalados: **aurora** (inicial), **claro** y **violeta** | Se elige con `scripts/tema.sh`. Aurora y claro son los dos modos de Boost, y cada persona puede alternarlos en la barra superior; violeta tiene un solo modo. Usan el modo oscuro nativo de Moodle 5.3, que Moodle todavía marca como experimental. |
 |---|---|---|
 | Versión | **Moodle 5.3 LTS** (`v5.3.2`) | Soporte de seguridad hasta octubre de 2029. Pide PHP ≥ 8.3, PostgreSQL ≥ 17, `sodium` y `max_input_vars ≥ 5000`. |
 | Forma | **Docker Compose** | Ubuntu 24.04 trae PostgreSQL 16 y Moodle 5.3 pide 17; en contenedores no se toca el PostgreSQL ni el bot de WhatsApp que ya viven en el servidor. Reinstalar = `git clone` + `.env` + un comando. |
@@ -25,7 +26,7 @@ servidor/
 | Raíz web | `public/` | Desde Moodle 5.1 el código del servidor queda fuera del alcance web. Apache manda las rutas a `r.php` (router configurado). |
 | Acceso | `127.0.0.1:8080` | Nada queda abierto a internet hasta que elijas cómo publicarlo (ver abajo). |
 | Marca | Submódulo `marca/` → `biaani-oax/biaani` | Los logos salen de `kit-marca/logo/` y `configura.php` los recolorea a la paleta nueva. Las fuentes Jost y JetBrains Mono (OFL) van dentro de la imagen, sin Google Fonts. |
-| Tema | Boost + `cli/tema/*.scss` | **Aurora** (oscuro) por omisión, con el modo oscuro nativo de Moodle 5.3; cada persona puede cambiar a claro o automático en la barra superior. Moodle todavía marca ese modo como experimental. Se apaga en Administración → Apariencia → Boost. |
+| Tema | Tres instalados: **aurora** (inicial), **claro** y **violeta** | Se elige con `scripts/tema.sh`. Aurora y claro son los dos modos de Boost, y cada persona puede alternarlos en la barra superior; violeta tiene un solo modo. Usan el modo oscuro nativo de Moodle 5.3, que Moodle todavía marca como experimental. |
 
 ## Pasos después de reinstalar Ubuntu 24.04
 
@@ -75,7 +76,8 @@ Elige una. Las tres conviven con el bot de WhatsApp.
 | Restaurar | `./scripts/restaurar.sh respaldos/<fecha>` |
 | Actualizar Moodle | cambia `MOODLE_REF` en `.env` (p. ej. `v5.3.3`) y `./scripts/actualizar.sh` |
 | Reaplicar la marca | `git -C .. submodule update --remote marca && ./scripts/configurar.sh` |
-| Aplicar cambios del tema (`cli/tema/`, fuentes) | `git -C .. pull && docker compose up -d --build`, esperar a que esté `healthy` y `./scripts/configurar.sh` |
+| Cambiar el tema inicial | `./scripts/tema.sh aurora` (o `claro`, o `violeta`) |
+| Aplicar cambios de los temas (`cli/tema/`, `tema-violeta/`, fuentes) | `git -C .. pull && docker compose up -d --build`, esperar a que esté `healthy` y `./scripts/configurar.sh` |
 | Comando de Moodle | `docker compose exec -u www-data moodle php admin/cli/<script>.php` |
 
 ## Autoevaluación sin IA (siguiente fase)
@@ -90,5 +92,5 @@ El puente con las guías LaTeX (`\respuesta{}`, `\verifica{}` y `extraer_respues
 
 ## Qué está probado
 
-- Instalación completa de Moodle 5.3.2 con este `config.php` sobre PHP 8.3 (Ubuntu 24.04) y PostgreSQL 17, y `cli/configura.php` aplicando el tema y los logos (el tema Aurora se probó con PostgreSQL 16): acceso, tablero, curso, lección, tarea, cuestionario, calendario y perfil, en oscuro y claro, con el texto a 4.5:1 de contraste o más.
+- Instalación completa de Moodle 5.3.2 con este `config.php` sobre PHP 8.3 (Ubuntu 24.04) y PostgreSQL 17, y `cli/configura.php` aplicando los temas y los logos (los tres temas se probaron con PostgreSQL 16): acceso, tablero, curso, lección, tarea, cuestionario, calendario y perfil, en los tres temas, con el texto a 4.5:1 de contraste o más.
 - **Falta probar** la construcción de la imagen Docker de punta a punta (el entorno donde se preparó no tenía acceso a los repositorios de Debian) y la descarga del paquete de idioma `es_mx`, que necesita salida a `download.moodle.org`. Si falla, `configura.php` lo avisa y Moodle queda en inglés; se reintenta con `./scripts/configurar.sh`.

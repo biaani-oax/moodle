@@ -38,6 +38,8 @@ COPY config.php /var/www/moodle/config.php
 COPY cli/ /opt/biaani/cli/
 # Tipografías de la marca (licencia OFL), servidas como archivos estáticos
 COPY fuentes/ /var/www/moodle/public/biaani/fuentes/
+# Tema violeta (hijo de Boost)
+COPY tema-violeta/ /var/www/moodle/public/theme/biaanivioleta/
 COPY entrypoint.sh /usr/local/bin/biaani-entrypoint
 RUN set -eux; \
     a2enmod rewrite headers remoteip expires; \

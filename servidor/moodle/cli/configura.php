@@ -1,11 +1,23 @@
 <?php
 // Configuración inicial de Biaani sobre un Moodle recién instalado. Se puede repetir sin problema.
-//   php /opt/biaani/cli/configura.php
+//   php /opt/biaani/cli/configura.php [--tema=aurora|claro|violeta]
+// Sin --tema respeta el tema que ya esté elegido; en una instalación nueva pone Aurora.
 // Hace: zona horaria, idioma es_mx, colores y tipografía de la marca en Boost, logos desde el kit de marca.
 define('CLI_SCRIPT', true);
 require('/var/www/moodle/config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/adminlib.php');
+
+[$opciones] = cli_get_params(['tema' => null]);
+$temas = [
+    // nombre => [tema de Moodle, modo de color por omisión en Boost]
+    'aurora' => ['boost', 'dark'],
+    'claro' => ['boost', 'light'],
+    'violeta' => ['biaanivioleta', 'dark'],
+];
+if ($opciones['tema'] !== null && !isset($temas[$opciones['tema']])) {
+    cli_error('[biaani] Tema desconocido. Opciones: ' . implode(', ', array_keys($temas)));
+}
 
 $paso = function (string $texto) {
     mtrace('[biaani] ' . $texto);
@@ -48,19 +60,27 @@ if ($scsspre === false || $scss === false) {
 set_config('brandcolor', '#4752C4', 'theme_boost');
 set_config('scsspre', $scsspre, 'theme_boost');
 set_config('scss', $scss, 'theme_boost');
-set_config('theme', 'boost');
 
-// Modo oscuro nativo de Moodle 5.3 (todavía experimental): Aurora por omisión.
+// Modo oscuro nativo de Moodle 5.3 (todavía experimental).
 // Cada persona puede cambiar a claro o automático desde el menú de la barra superior.
 set_config('enablecolourmodes', 1, 'theme_boost');
-set_config('defaultcolourmode', 'dark', 'theme_boost');
+
+// Tema inicial del sitio. Los tres quedan instalados; se cambia con scripts/tema.sh.
+$tema = $opciones['tema'] ?? (get_config('theme_boost', 'biaanitema') ? null : 'aurora');
+if ($tema !== null) {
+    [$temamoodle, $modo] = $temas[$tema];
+    set_config('theme', $temamoodle);
+    set_config('defaultcolourmode', $modo, 'theme_boost');
+    set_config('biaanitema', $tema, 'theme_boost');
+    $paso("Tema del sitio: {$tema}");
+}
 
 // Portadas automáticas de los cursos sin imagen: colores de la paleta.
 $portadas = ['#4752C4', '#3F7360', '#AE6036', '#5865F2', '#5E8F78', '#2A315A', '#4752C4', '#3F7360', '#AE6036', '#5865F2'];
 foreach ($portadas as $i => $color) {
     set_config('coursecolor' . ($i + 1), $color, 'core_admin');
 }
-$paso('Tema Aurora aplicado a Boost (oscuro por omisión)');
+$paso('Temas instalados: aurora, claro y violeta');
 
 // ---------- Logos (si el kit de marca está montado) ----------
 // Salen del kit de marca y se recolorean aquí a Aurora. Llevan su propio fondo oscuro, así que

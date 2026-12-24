@@ -1,0 +1,65 @@
+// Biaani · tema "Iris + Lavanda" / "Aurora" para Boost: variables (van ANTES de Bootstrap).
+// Fuente de los colores: marketing, marca/propuestas/identidad-2026-12/tokens-iris-lavanda.css
+// Lo aplica cli/configura.php. El modo oscuro es el nativo de Moodle 5.3 (data-bs-theme="dark").
+
+// ---------- Paleta ----------
+$tinta: #111427;
+$papel: #F4F5F8;
+$azul: #4752C4;            // color de marca; texto blanco 6.4:1
+$azul-claro: #5865F2;
+$salvia: #5E8F78;
+$salvia-texto: #3F7360;
+$cobre: #AE6036;
+
+$aurora-fondo: #080A18;
+$aurora-panel: #10142A;
+$aurora-borde: #1F2547;
+$aurora-texto: #E3E7FF;
+$aurora-tenue: #8D95BD;
+$aurora-azul: #6E7BFF;
+$aurora-azul-suave: #8C95FF;
+$aurora-salvia: #9CDCC0;
+$aurora-cobre: #FF9F6B;
+$aurora-violeta: #8B7CFF;  // solo dentro de degradados
+$aurora-exito: #2BFF88;    // estados: nunca se usan como botón
+$aurora-aviso: #FFD43B;
+$aurora-error: #FF4D6D;
+$aurora-info: #3DD8FF;
+$aurora: linear-gradient(90deg, #9CDCC0, #6E7BFF 55%, #8B7CFF);
+
+// ---------- Bootstrap / Boost ----------
+// Grises con tinte azul. Moodle invierte esta misma escala en el modo oscuro.
+$gray-100: $papel;
+$gray-200: #E6E8F1;
+$gray-300: #CDD2E6;
+$gray-400: #A5ACCB;
+$gray-500: #7982A8;
+$gray-600: #565E84;
+$gray-700: #2A315A;
+$gray-800: #1A1F3C;
+$gray-900: $tinta;
+
+$primary: $azul;
+$success: $salvia-texto;
+$warning: $aurora-aviso;
+$danger: #B3324A;          // $aurora-error oscurecido para llevar texto blanco
+$info: #1B6F86;            // $aurora-info oscurecido, misma razón
+$body-color: $tinta;
+
+$dark-surface-page: $aurora-fondo;
+$dark-surface-raised: $aurora-panel;
+$dark-surface-recessed: #0C0F21;
+$body-bg-dark: $aurora-fondo;
+$body-color-dark: $aurora-texto;
+
+$border-radius: 0.625rem;
+$border-radius-lg: 0.875rem;
+$border-radius-sm: 0.4rem;
+
+// ---------- Tipografía ----------
+$mds-font-family-base: "Jost";
+$font-family-sans-serif: "Jost", "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+$font-weight-normal: 400;
+$font-weight-bold: 600;
+$headings-font-weight: 300;

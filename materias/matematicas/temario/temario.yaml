@@ -1,0 +1,213 @@
+# Temario de Matemáticas Biaani: 4 cursos por eje, 3 etapas por curso.
+# Fuente de verdad del temario. La tabla legible (docs/temario.md) se genera con:
+#   python -I materias/matematicas/scripts/temario.py --md > materias/matematicas/docs/temario.md
+# y se verifica con:
+#   python -I materias/matematicas/scripts/temario.py
+#
+# Campos de cada tema:
+#   id         ID del mapa (fase-1-mapa-completo.md y fase-1-ruta-puente.md); no se renombra.
+#   tema       Nombre corto.
+#   etapa      entrenamiento (nivel 0, primaria, fuera de los 4 cursos) · campamento (básico) · explorador (intermedio) · conquistador (avanzado, concursos).
+#   req        Prerrequisitos (IDs). Pueden ser de otro curso.
+#   ses        Sesiones de 1.5 h.
+#   opcional   true = puede salir: se quita sin romper la ruta de nadie que no lo pida.
+#   nota       Opcional. Fusiones, cambios o dudas.
+
+version: 0.1
+fecha: 2026-12-21
+estado: borrador para aprobar
+
+etapas:
+  entrenamiento: {nombre: Entrenamiento, nivel: "0 (primaria)", descripcion: "Lo de primaria que hay que dominar antes de empezar cualquier curso. No pertenece a ninguno de los 4."}
+  campamento: {nombre: Campamento base, nivel: básico, descripcion: "Recuperar huecos; lo mínimo que todo alumno del curso necesita."}
+  explorador: {nombre: Explorador, nivel: intermedio, descripcion: "Temario escolar de secundaria y bachillerato (SEP, MCCEMS, EXANI)."}
+  conquistador: {nombre: Conquistador, nivel: avanzado, descripcion: "Olimpiadas y concursos de matemáticas (OMMEB, OMM)."}
+
+# Nivel 0. Temas de primaria, sin agrupar en ningún curso. Grado SEP ⚠️ por verificar (primaria, Fases 3 a 5).
+entrenamiento:
+  - {id: EN1, tema: "Leer, escribir y comparar números naturales (hasta millones)", etapa: entrenamiento, req: [], ses: 1}
+  - {id: N0, tema: Valor posicional y cálculo mental, etapa: entrenamiento, req: [EN1], ses: 1, nota: "Estaba en Campamento base de Número y proporción."}
+  - {id: EN2, tema: "Suma y resta con reagrupamiento (llevar y pedir prestado)", etapa: entrenamiento, req: [N0], ses: 1, nota: "Es el N-1 que propuso la revisión."}
+  - {id: EN3, tema: "Tablas de multiplicar: significado y fluidez", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: N1, tema: "Multiplicación y división de naturales", etapa: entrenamiento, req: [N0, EN3], ses: 1, nota: "Estaba en Campamento base de Número y proporción."}
+  - {id: EN4, tema: "Problemas de varios pasos con las cuatro operaciones", etapa: entrenamiento, req: [N1], ses: 1}
+  - {id: EN5, tema: "Múltiplos y divisores sencillos: pares, impares, de 2, 5 y 10", etapa: entrenamiento, req: [EN3], ses: 1}
+  - {id: EN6, tema: "Fracciones comunes en contexto: medios, tercios, cuartos, octavos", etapa: entrenamiento, req: [N1], ses: 1}
+  - {id: EN7, tema: "Decimales con dinero: pesos y centavos", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: EN8, tema: "Medir longitud, masa, capacidad y tiempo (reloj y calendario)", etapa: entrenamiento, req: [EN2], ses: 1}
+  - {id: EN9, tema: "Figuras y cuerpos: reconocer, trazar y usar regla, escuadra y transportador", etapa: entrenamiento, req: [], ses: 1}
+  - {id: EN10, tema: "Ubicación en el plano: croquis, cuadrículas y coordenadas en mapas", etapa: entrenamiento, req: [EN9], ses: 1}
+  - {id: EN11, tema: "Tablas, pictogramas y gráficas de barras sencillas", etapa: entrenamiento, req: [EN1], ses: 1}
+  - {id: EN12, tema: "Patrones y sucesiones con figuras y números", etapa: entrenamiento, req: [EN2], ses: 1}
+
+cursos:
+  - id: numero
+    nombre: Número y proporción
+    temas:
+      # Campamento base
+      - {id: F1, tema: "La fracción como medida: recta y equivalentes", etapa: campamento, req: [N1, EN6], ses: 1, nota: "Se agregan N1 y EN6 como prerrequisitos."}
+      - {id: F2, tema: "Comparar y ordenar fracciones; fracción ↔ decimal", etapa: campamento, req: [F1], ses: 1, nota: "Propuesta: el porcentaje pasa a P3."}
+      - {id: F3, tema: Suma y resta de fracciones por equivalencia, etapa: campamento, req: [F1, F2], ses: 1}
+      - {id: F4, tema: "Multiplicar y dividir fracciones", etapa: campamento, req: [F3], ses: 1}
+      - {id: N2, tema: Decimales y estimación, etapa: campamento, req: [N1, F2, EN7], ses: 1}
+      - {id: N8, tema: Uso responsable de la calculadora, etapa: campamento, req: [N2], ses: 0.5, opcional: true, nota: "Puede fusionarse en N2."}
+      - {id: S1, tema: "Números con signo: recta, orden y valor absoluto", etapa: campamento, req: [F1], ses: 1}
+      - {id: S2, tema: Suma y resta con signos, etapa: campamento, req: [S1], ses: 1}
+      - {id: S3, tema: "Multiplicación y división con signos", etapa: campamento, req: [S2], ses: 1, nota: "La jerarquía de operaciones sale de S3 y pasa a N7."}
+      - {id: N7, tema: Jerarquía de operaciones y paréntesis, etapa: campamento, req: [S3], ses: 1, nota: "Se reactiva como tema propio (antes estaba dentro de S3)."}
+      - {id: P1, tema: "Razón, tasa y valor unitario", etapa: campamento, req: [F2, N2, EN4], ses: 1}
+      - {id: P2, tema: "Proporcionalidad directa y regla de tres entendida", etapa: campamento, req: [P1, F4], ses: 1}
+      - {id: P3, tema: "Porcentajes: descuentos, aumentos, ¿de cuánto era?", etapa: campamento, req: [P2, F2, N2], ses: 1}
+      # Explorador
+      - {id: N3, tema: "Divisibilidad: múltiplos, divisores y primos", etapa: explorador, req: [N1, EN5], ses: 1}
+      - {id: N4, tema: MCD y MCM en problemas, etapa: explorador, req: [N3], ses: 1}
+      - {id: N5, tema: "Potencias, raíces y leyes de exponentes", etapa: explorador, req: [N1, S3], ses: 1, nota: "Absorbe A7 (exponentes y radicales). Incluye potencias de 10 y de 2, la base para binario en computación."}
+      - {id: N6, tema: "Notación científica: conversión con el sistema decimal", etapa: explorador, req: [N5], ses: 1}
+      - {id: N10, tema: "Reales, irracionales y radicales", etapa: explorador, req: [N5], ses: 1, opcional: true}
+      - {id: P4, tema: Proporcionalidad inversa y reparto proporcional, etapa: explorador, req: [P2], ses: 1, nota: "Absorbe V4 (variación inversa)."}
+      - {id: P5, tema: "Escalas, mapas y planos", etapa: explorador, req: [P2], ses: 1}
+      - {id: P8, tema: Interés simple y compuesto, etapa: explorador, req: [P3, N5], ses: 1}
+      # Conquistador
+      - {id: P7, tema: "Problemas de mezclas y trabajo", etapa: conquistador, req: [P2, D3, A5], ses: 2, nota: "Absorbe AP1–AP2. Los problemas de movimiento van en MRU1 de física."}
+      - {id: AN1, tema: Criterios de divisibilidad, etapa: conquistador, req: [N3], ses: 1}
+      - {id: AN2, tema: Algoritmo de la división y residuos, etapa: conquistador, req: [AN1], ses: 1}
+      - {id: AN3, tema: "MCD, MCM y algoritmo de Euclides", etapa: conquistador, req: [N4, AN2], ses: 1}
+      - {id: AN4, tema: Primos y factorización canónica, etapa: conquistador, req: [N3], ses: 1}
+      - {id: AN5, tema: Congruencias, etapa: conquistador, req: [AN2], ses: 1, opcional: true}
+      - {id: AN6, tema: Ecuaciones diofantinas, etapa: conquistador, req: [AN3, AN5], ses: 1, opcional: true}
+
+  - id: algebra
+    nombre: Álgebra y funciones
+    temas:
+      # Campamento base
+      - {id: D1, tema: "Lenguaje algebraico: traducir y evaluar", etapa: campamento, req: [S2, EN12], ses: 1}
+      - {id: D2, tema: "Ecuaciones Ax = B y Ax + B = C", etapa: campamento, req: [D1, S3, N7, F4], ses: 1, nota: "Se agrega N7 como prerrequisito."}
+      - {id: D3, tema: "Ax + B = Cx + D, con paréntesis y fracciones", etapa: campamento, req: [D2, F3], ses: 1}
+      - {id: D4, tema: Despejar fórmulas, etapa: campamento, req: [D3], ses: 1}
+      - {id: A1, tema: Términos semejantes y operaciones con expresiones, etapa: campamento, req: [D1], ses: 1}
+      # Explorador
+      - {id: A2, tema: Productos notables, etapa: explorador, req: [A1], ses: 1}
+      - {id: A3, tema: Factorización, etapa: explorador, req: [A2], ses: 2}
+      - {id: A4, tema: Ecuaciones cuadráticas, etapa: explorador, req: [A3], ses: 2}
+      - {id: A5, tema: Sistemas de dos ecuaciones lineales, etapa: explorador, req: [D3], ses: 2}
+      - {id: A6, tema: Desigualdades lineales, etapa: explorador, req: [D3], ses: 1}
+      - {id: A8, tema: Sucesiones y progresiones, etapa: explorador, req: [D1], ses: 2}
+      - {id: A9, tema: Fracciones algebraicas, etapa: explorador, req: [A3, F4], ses: 1}
+      - {id: V1, tema: "Relaciones entre variables: tabla, gráfica y regla", etapa: explorador, req: [P2], ses: 1}
+      - {id: V2, tema: "Función lineal y = mx + b", etapa: explorador, req: [V1, D2], ses: 2}
+      - {id: V3, tema: Función cuadrática y parábola, etapa: explorador, req: [V2, A4], ses: 2}
+      - {id: V5, tema: Funciones exponencial y logarítmica, etapa: explorador, req: [V2, N5], ses: 2, nota: "Absorbe N11 (logaritmos), que estaba partido entre dos áreas."}
+      - {id: V6, tema: "Dominio, rango y composición", etapa: explorador, req: [V2], ses: 1, opcional: true}
+      - {id: GA1, tema: "Plano cartesiano, distancia y punto medio", etapa: explorador, req: [G6, V1, EN10], ses: 1}
+      - {id: GA2, tema: "La recta: pendiente y formas de la ecuación", etapa: explorador, req: [V2, GA1], ses: 2}
+      - {id: C1, tema: Razón de cambio (intuitivo), etapa: explorador, req: [V2], ses: 1}
+      - {id: C2, tema: Límites intuitivos, etapa: explorador, req: [C1], ses: 1, opcional: true}
+      - {id: C3, tema: La derivada y sus reglas, etapa: explorador, req: [C2, N5], ses: 3, opcional: true}
+      - {id: C4, tema: "Aplicaciones de la derivada: optimización", etapa: explorador, req: [C3], ses: 2, opcional: true}
+      - {id: C5, tema: La integral y el teorema fundamental, etapa: explorador, req: [C3], ses: 3, opcional: true}
+      # Conquistador
+      - {id: AA1, tema: "Suma de Gauss, sucesiones y progresiones", etapa: conquistador, req: [D1, A8], ses: 1, nota: "Absorbe AA2 (progresiones)."}
+      - {id: AA3, tema: Productos notables y factorización (concurso), etapa: conquistador, req: [A3], ses: 1}
+      - {id: AA4, tema: "Cuadráticas, sistemas y fórmulas de Vieta", etapa: conquistador, req: [A4, A5], ses: 1}
+      - {id: AA5, tema: Polinomios y división, etapa: conquistador, req: [A3], ses: 1, nota: "Absorbe A10."}
+      - {id: AA6, tema: "Desigualdades (incluye MA-MG)", etapa: conquistador, req: [A6], ses: 1}
+      - {id: AA7, tema: Teorema del binomio, etapa: conquistador, req: [A2, AC2], ses: 1, nota: "Propuesta de la revisión: darlo dentro de AC2."}
+
+  - id: geometria
+    nombre: Geometría y trigonometría
+    temas:
+      # Campamento base
+      - {id: G1, tema: Rectas y ángulos, etapa: campamento, req: [EN9], ses: 1}
+      - {id: G2, tema: "Triángulos: propiedades y congruencia", etapa: campamento, req: [G1], ses: 2}
+      - {id: G3, tema: Cuadriláteros y polígonos, etapa: campamento, req: [G2], ses: 1}
+      - {id: G4, tema: Perímetro y área de figuras planas, etapa: campamento, req: [G3], ses: 2}
+      - {id: G10, tema: "Medición y conversión de unidades de una misma magnitud (m ↔ km, g ↔ kg, prefijos kilo, mili, micro)", etapa: campamento, req: [N2, EN8], ses: 1, nota: "Solo la parte numérica. Las conversiones entre magnitudes compuestas (km/h ↔ m/s) van en física."}
+      # Explorador
+      - {id: G5, tema: "Circunferencia, círculo y π", etapa: explorador, req: [G4], ses: 1}
+      - {id: G6, tema: Teorema de Pitágoras, etapa: explorador, req: [G2, N5], ses: 1}
+      - {id: G9, tema: Simetría y transformaciones, etapa: explorador, req: [G3], ses: 1, nota: "Propuesta: verlo antes de G7 (semejanza como ampliar y reducir)."}
+      - {id: G7, tema: Semejanza y teorema de Tales, etapa: explorador, req: [G2, P2], ses: 2}
+      - {id: G8, tema: "Cuerpos geométricos: área y volumen", etapa: explorador, req: [G4, G6], ses: 2, nota: "Se agrega G6 como prerrequisito."}
+      - {id: T1, tema: Razones trigonométricas, etapa: explorador, req: [G6, G7], ses: 2}
+      - {id: T2, tema: "Alturas, distancias y pendientes", etapa: explorador, req: [T1], ses: 1}
+      - {id: T3, tema: Radianes y círculo unitario, etapa: explorador, req: [T1, G5], ses: 1}
+      - {id: T4, tema: Funciones trigonométricas y sus gráficas, etapa: explorador, req: [T3, V2], ses: 2, opcional: true}
+      - {id: T5, tema: Leyes de senos y cosenos, etapa: explorador, req: [T1], ses: 1, opcional: true, nota: "AG8 lo necesita: si sale T5, sale AG8."}
+      - {id: T6, tema: Identidades trigonométricas, etapa: explorador, req: [T3], ses: 2, opcional: true}
+      - {id: GA3, tema: "Paralelas, perpendiculares y distancia punto-recta", etapa: explorador, req: [GA2], ses: 1}
+      - {id: GA4, tema: Circunferencia (analítica), etapa: explorador, req: [GA1, A4], ses: 2}
+      - {id: GA5, tema: Parábola (analítica), etapa: explorador, req: [GA4, V3], ses: 2}
+      - {id: GA6, tema: Elipse, etapa: explorador, req: [GA4], ses: 2, opcional: true}
+      - {id: GA7, tema: Hipérbola, etapa: explorador, req: [GA4], ses: 2, opcional: true}
+      # Conquistador
+      - {id: AG1, tema: Ángulos y paralelas (concurso), etapa: conquistador, req: [G1], ses: 1}
+      - {id: AG2, tema: Congruencia y semejanza (concurso), etapa: conquistador, req: [G2, G7], ses: 1, nota: "Propuesta pendiente: fusionar con AG3."}
+      - {id: AG3, tema: Pitágoras y Tales (concurso), etapa: conquistador, req: [G6, G7], ses: 1}
+      - {id: AG4, tema: Áreas por descomposición, etapa: conquistador, req: [G4], ses: 1}
+      - {id: AG5, tema: Puntos y rectas notables, etapa: conquistador, req: [G5, G7], ses: 1}
+      - {id: AG6, tema: Ángulos inscritos, etapa: conquistador, req: [G5], ses: 1}
+      - {id: AG7, tema: Cuadriláteros cíclicos, etapa: conquistador, req: [AG5, AG6], ses: 1, opcional: true, nota: "Opcional si la meta es solo OMMEB."}
+      - {id: AG8, tema: Leyes de senos y cosenos (concurso), etapa: conquistador, req: [T5], ses: 1, opcional: true, nota: "Depende de T5, que es opcional."}
+      - {id: AG9, tema: Polígonos regulares, etapa: conquistador, req: [G3], ses: 1}
+
+  - id: datos
+    nombre: Datos y azar
+    temas:
+      # Campamento base
+      - {id: E1, tema: Recolección y representación de datos, etapa: campamento, req: [EN11], ses: 1}
+      - {id: E2, tema: "Media, mediana y moda", etapa: campamento, req: [E1, N2], ses: 1}
+      - {id: E4, tema: Probabilidad frecuencial y clásica, etapa: campamento, req: [F2], ses: 2, nota: "Lo básico: frecuencias con dados y juegos, y casos favorables entre posibles."}
+      # Explorador
+      - {id: E3, tema: "Dispersión: rango y desviación", etapa: explorador, req: [E2], ses: 1}
+      - {id: E5, tema: Técnicas de conteo, etapa: explorador, req: [E4, N1], ses: 2}
+      - {id: E6, tema: Probabilidad condicional, etapa: explorador, req: [E4], ses: 1, opcional: true}
+      - {id: E7, tema: "Muestreo, sesgos y afirmaciones engañosas", etapa: explorador, req: [E1], ses: 1}
+      - {id: E8, tema: Relación entre dos variables y correlación, etapa: explorador, req: [E1, V1], ses: 1}
+      - {id: E9, tema: Distribución normal, etapa: explorador, req: [E3], ses: 1, opcional: true}
+      - {id: E10, tema: Inferencia y pruebas de hipótesis, etapa: explorador, req: [E9], ses: 2, opcional: true}
+      # Conquistador
+      - {id: AC1, tema: Principios de la suma y el producto, etapa: conquistador, req: [N1, E4], ses: 1, nota: "Puerta de entrada a la combinatoria de concurso."}
+      - {id: AC2, tema: Permutaciones y combinaciones, etapa: conquistador, req: [AC1, E5], ses: 1}
+      - {id: AC3, tema: Principio de las casillas, etapa: conquistador, req: [AC1], ses: 1}
+      - {id: AC4, tema: Inclusión-exclusión, etapa: conquistador, req: [AC2], ses: 1}
+      - {id: AC5, tema: Invarianza y paridad, etapa: conquistador, req: [N3], ses: 1, nota: "Absorbe AR1."}
+      - {id: AC6, tema: Grafos, etapa: conquistador, req: [AC1], ses: 1}
+      - {id: AC7, tema: Juegos y estrategias, etapa: conquistador, req: [AC5], ses: 1}
+      - {id: AC8, tema: "Máximos, mínimos y casos extremos", etapa: conquistador, req: [AC1], ses: 1, nota: "Absorbe AR2."}
+      - {id: AC9, tema: Inducción, etapa: conquistador, req: [AA1], ses: 1, opcional: true, nota: "Opcional si la meta es solo OMMEB."}
+
+# Va dentro de todos los cursos; no es curso propio.
+transversal:
+  - {id: DX, tema: "Diagnóstico de entrada (25 min): decide en qué tema empieza cada alumno", nota: "Propuesta: agregarle un bloque de número (N0–N2)."}
+  - {id: R1, tema: "Método de cuatro pasos", nota: "Tutorial al inicio de cada curso."}
+  - {id: R2, tema: "Estrategias: dibujar, tabla, patrón, caso pequeño, hacia atrás", nota: "Tutorial en la etapa Explorador de cada curso."}
+  - {id: R3, tema: "Justificar y comunicar un argumento", nota: "En Conquistador absorbe AR3 (redacción de pruebas)."}
+  - {id: R4, tema: "Modelación con datos reales", nota: "Proyecto integrador al cerrar cada curso."}
+  - {id: SIM-EXANI-I, tema: "Simulacro EXANI-I (ingreso a bachillerato)", nota: "Cierre de la ruta de admisión."}
+  - {id: SIM-EXANI-II, tema: "Simulacro EXANI-II (ingreso a licenciatura)", nota: "Cierre de la ruta de admisión."}
+  - {id: SIM-UNIV, tema: "Simulacros SUNEO / UABJO", nota: "Opcional; falta la guía oficial de cada examen."}
+
+# IDs del mapa viejo que ya no son tema propio: se dan dentro de otro.
+fusionados:
+  A7: N5
+  N11: V5
+  V4: P4
+  A10: AA5
+  AA2: AA1
+  AR1: AC5
+  AR2: AC8
+  AR3: R3
+  AP1: P7
+  AP2: P7
+
+# Temas del mapa o de la revisión del 2026-12-12 que van en otra materia.
+fuera_de_matematicas:
+  - {id: VEC1, tema: "Vectores en el plano", destino: fisica, nota: "Física ya tiene MED3 (vectores: suma gráfica y componentes)."}
+  - {id: VEC2, tema: "Rotar un punto con seno y coseno", destino: fisica, nota: "Va con MED3 o después de T3 en física."}
+  - {id: IA1, tema: "Tablas y matrices como datos", destino: computacion-ia}
+  - {id: IA2, tema: "Error y pérdida", destino: computacion-ia}
+  - {id: PROG1, tema: "Piso, techo, mod y crecimiento de funciones (concursos de programación)", destino: computacion-ia}
+  - {id: P6, tema: "Tasas y conversión entre magnitudes compuestas (km/h ↔ m/s)", destino: fisica, nota: "Va con MED1. Las tasas simples siguen en P1 y la conversión numérica en G10."}
+  - {id: P7-movimiento, tema: "Problemas de movimiento (la parte de P7)", destino: fisica, nota: "Ya los cubre MRU1."}
+  - {id: N9, tema: "Sistemas de numeración: binario, hexadecimal y conversión con decimal", destino: computacion-ia, nota: "En matemáticas quedan las potencias (N5) y la notación científica (N6)."}
+  - {id: PY, tema: "Micro-actividades de Python dentro de cada tema", destino: computacion-ia, nota: "Se quitan del temario de matemáticas."}

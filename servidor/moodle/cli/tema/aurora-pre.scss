@@ -1,0 +1,80 @@
+// Biaani · tema "Iris + Lavanda" / "Aurora" para Boost: variables (van ANTES de Bootstrap).
+// Fuente de los colores: marketing, marca/propuestas/identidad-2026-12/tokens-iris-lavanda.css
+// Lo aplica cli/configura.php. El modo oscuro es el nativo de Moodle 5.3 (data-bs-theme="dark").
+
+// Las variables $noche-* llevan !default: el tema violeta (tema-violeta/) les da otro valor antes.
+
+// ---------- Paleta ----------
+$tinta: #111427;
+$papel: #F4F5F8;
+$azul: #4752C4;            // color de marca; texto blanco 6.4:1
+$azul-claro: #5865F2;
+$salvia: #5E8F78;
+$salvia-texto: #3F7360;
+$cobre: #AE6036;
+
+$noche-fondo: #080A18 !default;
+$noche-panel: #10142A !default;
+$noche-barra: $noche-fondo !default;
+$noche-hundido: #0C0F21 !default;
+$noche-borde: #1F2547 !default;
+$noche-texto: #E3E7FF !default;
+$noche-tenue: #8D95BD !default;
+$noche-azul: #6E7BFF !default;
+$noche-azul-suave: #8C95FF !default;
+$noche-salvia: #9CDCC0 !default;
+$noche-cobre: #FF9F6B !default;
+$noche-exito: #2BFF88 !default;    // estados: nunca se usan como botón
+$noche-aviso: #FFD43B !default;
+$noche-error: #FF4D6D !default;
+$noche-error-texto: #FF8099 !default;
+$noche-info: #3DD8FF !default;
+$noche-codigo: #05060F !default;
+$noche-aurora: linear-gradient(90deg, #9CDCC0, #6E7BFF 55%, #8B7CFF) !default; // el violeta, solo en degradados
+
+$noche-boton: $noche-azul !default;
+$noche-boton-encima: $noche-azul-suave !default;
+$noche-boton-texto: $noche-fondo !default;
+$noche-boton-principal: $noche-aurora !default;
+$noche-boton-brillo: 0 0 14px rgba($noche-azul, 0.45) !default;
+
+$noche-fuente: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace !default;
+$noche-fuente-peso: 300 !default;
+$noche-fuente-tamano: 0.875rem !default;
+
+// ---------- Bootstrap / Boost ----------
+// Grises con tinte azul. Moodle invierte esta misma escala en el modo oscuro.
+$gray-100: $papel;
+$gray-200: #E6E8F1;
+$gray-300: #CDD2E6;
+$gray-400: #A5ACCB !default;
+$gray-500: #7982A8 !default;
+$gray-600: #565E84 !default;
+$gray-700: #2A315A !default;
+$gray-800: #1A1F3C;
+$gray-900: $tinta;
+
+$primary: $azul;
+$success: $salvia-texto;
+$warning: $noche-aviso;
+$danger: #B3324A;          // $noche-error oscurecido para llevar texto blanco
+$info: #1B6F86;            // $noche-info oscurecido, misma razón
+$body-color: $tinta;
+
+$dark-surface-page: $noche-fondo;
+$dark-surface-raised: $noche-panel;
+$dark-surface-recessed: $noche-hundido;
+$body-bg-dark: $noche-fondo;
+$body-color-dark: $noche-texto;
+
+$border-radius: 0.625rem;
+$border-radius-lg: 0.875rem;
+$border-radius-sm: 0.4rem;
+
+// ---------- Tipografía ----------
+$mds-font-family-base: "Jost";
+$font-family-sans-serif: "Jost", "Segoe UI", Roboto, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+$font-weight-normal: 400;
+$font-weight-bold: 600;
+$headings-font-weight: 300;

@@ -1,0 +1,30 @@
+// Biaani · tema "Violeta": paleta. Va antes de cli/tema/aurora-pre.scss.
+// Fuente: marketing, tokens-iris-lavanda.css, [data-modo="plataforma"].
+$noche-fondo: #252B7A;
+$noche-panel: #2F3693;
+$noche-barra: #1D2266;
+$noche-hundido: #2A3086;
+$noche-borde: #4048B0;
+$noche-texto: #FFFFFF;
+$noche-tenue: #C5CAF5;
+$noche-azul: #B4BAFF;
+$noche-azul-suave: #B4BAFF;
+$noche-error-texto: #FFC2CE;  // el rojo de error no se lee como texto sobre este fondo
+$noche-codigo: #171B54;
+
+// Botón principal: papel con texto azul, sin degradado ni brillo.
+$noche-boton: #F4F5F8;
+$noche-boton-encima: #FFFFFF;
+$noche-boton-texto: #4752C4;
+$noche-boton-principal: none;
+$noche-boton-brillo: none;
+
+$noche-fuente: "Jost", "Segoe UI", Roboto, Arial, sans-serif;
+$noche-fuente-peso: 400;
+$noche-fuente-tamano: 0.9375rem;
+
+// Grises con más luz: los de Aurora se pierden sobre el violeta.
+$gray-400: #C5CAF5;
+$gray-500: #A5ACEB;
+$gray-600: #5A62C8;
+$gray-700: #4048B0;

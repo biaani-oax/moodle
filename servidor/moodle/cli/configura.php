@@ -1,11 +1,23 @@
 <?php
 // Configuración inicial de Biaani sobre un Moodle recién instalado. Se puede repetir sin problema.
-//   php /opt/biaani/cli/configura.php
+//   php /opt/biaani/cli/configura.php [--tema=aurora|claro|violeta]
+// Sin --tema respeta el tema que ya esté elegido; en una instalación nueva pone Aurora.
 // Hace: zona horaria, idioma es_mx, colores y tipografía de la marca en Boost, logos desde el kit de marca.
 define('CLI_SCRIPT', true);
 require('/var/www/moodle/config.php');
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/adminlib.php');
+
+[$opciones] = cli_get_params(['tema' => null]);
+$temas = [
+    // nombre => [tema de Moodle, modo de color por omisión en Boost]
+    'aurora' => ['boost', 'dark'],
+    'claro' => ['boost', 'light'],
+    'violeta' => ['biaanivioleta', 'dark'],
+];
+if ($opciones['tema'] !== null && !isset($temas[$opciones['tema']])) {
+    cli_error('[biaani] Tema desconocido. Opciones: ' . implode(', ', array_keys($temas)));
+}
 
 $paso = function (string $texto) {
     mtrace('[biaani] ' . $texto);
@@ -37,56 +49,54 @@ if ($idioma !== 'en') {
 }
 
 // ---------- Marca en el tema Boost ----------
-// Colores canon v1 del kit de marca (biaani-oax/biaani, kit-marca/marca/tokens.css).
-$scsspre = <<<'SCSS'
-// Marca Biaani (kit-marca/marca/tokens.css)
-$carbon: #20201E;
-$hueso: #F4EBDC;
-$azul: #4B49E8;
-$verde: #8AB801;
-$naranja: #F16A3A;
-$verde-tinta: #4F7000;
-$naranja-tinta: #B83C00;
-
-$primary: $azul;
-$success: $verde-tinta;
-$warning: $naranja;
-$danger: $naranja-tinta;
-$body-color: $carbon;
-
-// Tipografía legible y delgada: Nunito para texto, Space Mono para código.
-$mds-font-family-base: "Nunito";
-$font-family-sans-serif: "Nunito", "Fira Sans", "Segoe UI", Roboto, Arial, sans-serif;
-$font-family-monospace: "Space Mono", "Fira Code", "DejaVu Sans Mono", monospace;
-$font-weight-normal: 400;
-$font-weight-bold: 700;
-$headings-font-weight: 700;
-SCSS;
-
-// Las fuentes (OFL) van dentro de la imagen en public/biaani/fuentes/: no dependen de Google Fonts
-// y el compilador SCSS de Moodle no acepta @import de URLs externas.
-$scss = <<<'SCSS'
-@font-face { font-family: "Nunito"; src: url("/biaani/fuentes/Nunito-VF.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url("/biaani/fuentes/Nunito-Italic-VF.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
-@font-face { font-family: "Space Mono"; src: url("/biaani/fuentes/SpaceMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Space Mono"; src: url("/biaani/fuentes/SpaceMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-body { letter-spacing: 0.005em; }
-.navbar.fixed-top { border-bottom: 3px solid $azul; }
-pre, code, kbd { font-size: 0.9em; }
-SCSS;
-
-set_config('brandcolor', '#4B49E8', 'theme_boost');
+// Paleta "Iris + Lavanda" (claro) y "Aurora" (oscuro). El SCSS vive en cli/tema/:
+//   aurora-pre.scss  variables, antes de Bootstrap
+//   aurora.scss      fuentes y reglas, después de Bootstrap
+$scsspre = file_get_contents(__DIR__ . '/tema/aurora-pre.scss');
+$scss = file_get_contents(__DIR__ . '/tema/aurora.scss');
+if ($scsspre === false || $scss === false) {
+    cli_error('[biaani] No encuentro el tema en ' . __DIR__ . '/tema');
+}
+set_config('brandcolor', '#4752C4', 'theme_boost');
 set_config('scsspre', $scsspre, 'theme_boost');
 set_config('scss', $scss, 'theme_boost');
-set_config('theme', 'boost');
-$paso('Colores y tipografía de la marca aplicados al tema Boost');
+
+// Modo oscuro nativo de Moodle 5.3 (todavía experimental).
+// Cada persona puede cambiar a claro o automático desde el menú de la barra superior.
+set_config('enablecolourmodes', 1, 'theme_boost');
+
+// Tema inicial del sitio. Los tres quedan instalados; se cambia con scripts/tema.sh.
+$tema = $opciones['tema'] ?? (get_config('theme_boost', 'biaanitema') ? null : 'aurora');
+if ($tema !== null) {
+    [$temamoodle, $modo] = $temas[$tema];
+    set_config('theme', $temamoodle);
+    set_config('defaultcolourmode', $modo, 'theme_boost');
+    set_config('biaanitema', $tema, 'theme_boost');
+    $paso("Tema del sitio: {$tema}");
+}
+
+// Portadas automáticas de los cursos sin imagen: colores de la paleta.
+$portadas = ['#4752C4', '#3F7360', '#AE6036', '#5865F2', '#5E8F78', '#2A315A', '#4752C4', '#3F7360', '#AE6036', '#5865F2'];
+foreach ($portadas as $i => $color) {
+    set_config('coursecolor' . ($i + 1), $color, 'core_admin');
+}
+$paso('Temas instalados: aurora, claro y violeta');
 
 // ---------- Logos (si el kit de marca está montado) ----------
+// Salen del kit de marca y se recolorean aquí a Aurora. Llevan su propio fondo oscuro, así que
+// se ven bien en los dos modos. Cuando el kit traiga ya estos colores, el recoloreo no cambia nada.
 $carpetalogos = getenv('BIAANI_LOGOS') ?: '/opt/biaani/marca/logo';
 $logos = [
-    'logo' => 'biaani-logo-claro.svg',         // logo grande (página de acceso, portada)
+    'logo' => 'biaani-logo-oscuro-fondo.svg',  // logo grande (página de acceso, portada)
     'logocompact' => 'biaani-isotipo.svg',     // logo chico (barra superior)
     'favicon' => 'biaani-avatar.svg',
+];
+$coloreslogo = [
+    'carbon' => '#10142A',
+    'hueso' => '#E3E7FF',
+    'azul' => '#6E7BFF',
+    'verde' => '#9CDCC0',
+    'naranja' => '#FF9F6B',
 ];
 if (is_dir($carpetalogos)) {
     $fs = get_file_storage();
@@ -97,15 +107,23 @@ if (is_dir($carpetalogos)) {
             $paso("Aviso: no encuentro {$ruta}");
             continue;
         }
+        $svg = file_get_contents($ruta);
+        foreach ($coloreslogo as $clase => $color) {
+            $svg = preg_replace('/\.' . $clase . '\{fill:#[0-9A-Fa-f]{3,8}\}/', ".{$clase}{fill:{$color}}", $svg);
+        }
+        // Sin ancho y alto propios, la barra superior dibuja el SVG con tamaño cero.
+        if (preg_match('/<svg[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"/', $svg, $caja) && !preg_match('/<svg[^>]*\swidth=/', $svg)) {
+            $svg = preg_replace('/<svg /', "<svg width=\"{$caja[1]}\" height=\"{$caja[2]}\" ", $svg, 1);
+        }
         $fs->delete_area_files($contexto->id, 'core_admin', $ajuste, 0);
-        $fs->create_file_from_pathname([
+        $fs->create_file_from_string([
             'contextid' => $contexto->id,
             'component' => 'core_admin',
             'filearea' => $ajuste,
             'itemid' => 0,
             'filepath' => '/',
             'filename' => $archivo,
-        ], $ruta);
+        ], $svg);
         set_config($ajuste, '/' . $archivo, 'core_admin');
         $paso("Logo '{$ajuste}' ← {$archivo}");
     }

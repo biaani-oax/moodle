@@ -32,9 +32,10 @@ Antes de empezar haces un diagnóstico corto. No se califica: es un **mapa del t
 ## Cómo trabajar este tema
 1. Resuelve el diagnóstico en papel, sin calculadora (25 minutos).
 2. Tu profe lo revisa contigo y te dice en qué tema de cada familia empiezas.
-3. Al terminar la ruta lo vuelves a hacer para ver cuánto avanzaste.
+3. Al terminar el curso lo vuelves a hacer para ver cuánto avanzaste.
 
 ## Notas para el profe
-- **Estructura:** 4 bloques (F, S, P y D), un reactivo por módulo, de fácil a difícil (unos 15 reactivos).
-- **Regla:** en cada familia el alumno empieza en el primer módulo que falla; si acierta todo el bloque, se salta la familia.
-- **Fuente:** materias/matematicas/docs/fase-1-ruta-puente.md, sección 2.
+- **Estructura:** un bloque por familia, un reactivo por tema, de fácil a difícil.
+- **Regla:** en cada familia el alumno empieza en el primer tema que falla; si acierta todo el bloque, se salta la familia.
+- **Propuesta del temario:** Propuesta: agregarle un bloque de número (N0–N2).
+- **Fuente:** materias/matematicas/docs/fase-1-ruta-puente.md, sección 2, y temario.yaml (transversal).

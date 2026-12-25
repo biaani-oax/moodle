@@ -1,22 +1,22 @@
 ---
 tipo: tema
-id: S3
-titulo: "Multiplicación y división con signos; jerarquía de operaciones"
-familia: "S · Números con signo"
-etapa: campamento
-prerrequisitos: [S2]
+id: AN6
+titulo: "Ecuaciones diofantinas"
+familia: "AN · Teoría de números"
+etapa: conquistador
+prerrequisitos: [AN3, AN5]
 sesiones: 1
-opcional: false
+opcional: true
 visible: true
 
 piezas:
   video:
     estado: pendiente
     archivo: -definir-
-    falta: "video en la cola de hyperframes: pendiente"
+    falta: "video en la cola de hyperframes: sin fila en la cola"
   guia:
     estado: pendiente
-    archivo: materias/matematicas/guias/matematicas-1/base/S3-guia.pdf
+    archivo: materias/matematicas/guias/matematicas-1/avanzado/AN6-guia.pdf
     falta: "guía por escribir"
   juego:
     estado: pendiente
@@ -33,8 +33,8 @@ piezas:
 ---
 
 ## Qué vas a aprender
-Vas a aprender: multiplicación y división con signos; jerarquía de operaciones.
-En la academia lo vas a trabajar con: fichas: "quitar 3 grupos de deudas".
+Vas a aprender: ecuaciones diofantinas.
+Es un tema de concurso: problemas para pensar, discutir en equipo y explicar cómo llegaste.
 
 ## Cómo trabajar este tema
 1. Mira el video.
@@ -43,7 +43,5 @@ En la academia lo vas a trabajar con: fichas: "quitar 3 grupos de deudas".
 4. Si te atoras, pregúntale al asistente: te da pistas, no la respuesta.
 
 ## Notas para el profe
-- **Grado SEP:** Sec. 1.º ✓; jerarquía ⚠️
-- **Por qué entra:** Es lo mínimo para despejar sin errores de signo.
 - **Sesiones:** 1 de 1.5 h
-- **Fuente:** materias/matematicas/docs/fase-1-ruta-puente.md
+- **Fuente:** temario.yaml (rama claude/project-thread-97yjgo)

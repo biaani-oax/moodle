@@ -1,22 +1,22 @@
 ---
 tipo: tema
-id: S1
-titulo: "Números con signo: recta, orden y valor absoluto"
-familia: "S · Números con signo"
-etapa: campamento
-prerrequisitos: [F1]
+id: AN5
+titulo: "Congruencias"
+familia: "AN · Teoría de números"
+etapa: conquistador
+prerrequisitos: [AN2]
 sesiones: 1
-opcional: false
+opcional: true
 visible: true
 
 piezas:
   video:
     estado: pendiente
     archivo: -definir-
-    falta: "video en la cola de hyperframes: pendiente"
+    falta: "video en la cola de hyperframes: sin fila en la cola"
   guia:
     estado: pendiente
-    archivo: materias/matematicas/guias/matematicas-1/base/S1-guia.pdf
+    archivo: materias/matematicas/guias/matematicas-1/avanzado/AN5-guia.pdf
     falta: "guía por escribir"
   juego:
     estado: pendiente
@@ -33,8 +33,8 @@ piezas:
 ---
 
 ## Qué vas a aprender
-Vas a aprender: números con signo: recta, orden y valor absoluto.
-En la academia lo vas a trabajar con: termómetro o elevador; recta en el piso del salón.
+Vas a aprender: congruencias.
+Es un tema de concurso: problemas para pensar, discutir en equipo y explicar cómo llegaste.
 
 ## Cómo trabajar este tema
 1. Mira el video.
@@ -43,7 +43,5 @@ En la academia lo vas a trabajar con: termómetro o elevador; recta en el piso d
 4. Si te atoras, pregúntale al asistente: te da pistas, no la respuesta.
 
 ## Notas para el profe
-- **Grado SEP:** Sec. 1.º ✓ (el cero como referencia); 2.º ✓ (orden con fracciones)
-- **Por qué entra:** Sin un modelo, los signos se vuelven una regla memorizada que se olvida.
 - **Sesiones:** 1 de 1.5 h
-- **Fuente:** materias/matematicas/docs/fase-1-ruta-puente.md
+- **Fuente:** temario.yaml (rama claude/project-thread-97yjgo)

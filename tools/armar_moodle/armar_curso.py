@@ -73,6 +73,9 @@ PIEZAS = {
     },
 }
 ESTADOS = {"listo", "pendiente", "no-aplica"}
+# Etapas del temario (temario.yaml): etiqueta que ven los alumnos en cada sección.
+ETAPAS = {"entrenamiento": "Entrenamiento", "campamento": "Campamento base",
+          "explorador": "Explorador", "conquistador": "Conquistador"}
 EXT_VIDEO = {".mp4", ".webm", ".m4v", ".mov"}
 
 
@@ -227,15 +230,15 @@ def plan_curso(curso_md: Path, prob: Problemas) -> tuple[dict, dict[str, Path]]:
     filas = []
     for t in temas:
         d = t["datos"]
-        req = [r for r in (d.get("prerrequisitos") or []) if str(r) in titulos]
-        antes = ", ".join(f"{r}" for r in req) or "ninguno"
+        req = [str(r) for r in (d.get("prerrequisitos") or [])]
+        antes = ", ".join(req) or "ninguno"
         extra = " · <em>opcional</em>" if d.get("opcional") else ""
         filas.append(f"<tr><td><strong>{t['id']}</strong></td><td>{d.get('titulo', '')}{extra}</td>"
-                     f"<td>{d.get('familia', '')}</td><td>{antes}</td></tr>")
+                     f"<td>{ETAPAS.get(d.get('etapa'), '')}</td><td>{d.get('familia', '')}</td><td>{antes}</td></tr>")
     mapa_html = (
         f"<p>{md_a_html(bloques.get('Mapa de temas', '')) or 'Estos son los temas del curso. Tu profe te dice en cuál empiezas.'}</p>"
-        '<table class="table table-striped"><thead><tr><th>Tema</th><th>Qué aprendes</th><th>Familia</th>'
-        "<th>Antes necesitas</th></tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
+        '<table class="table table-striped"><thead><tr><th>Tema</th><th>Qué aprendes</th><th>Etapa</th>'
+        "<th>Familia</th><th>Antes necesitas</th></tr></thead><tbody>" + "".join(filas) + "</tbody></table>"
     )
     mods0.append({"idnumber": f"{idc}:bienvenida:mapa", "tipo": "page", "nombre": "🗺️ Mapa de temas",
                   "intro": "<p>Todos los temas del curso y qué necesitas antes de cada uno.</p>",
@@ -250,13 +253,16 @@ def plan_curso(curso_md: Path, prob: Problemas) -> tuple[dict, dict[str, Path]]:
         d, b, tid = t["datos"], t["bloques"], t["id"]
         base = f"{idc}:{tid}"
         etiquetas = []
+        if d.get("etapa") in ETAPAS and datos.get("mostrar_etapa", True):
+            etiquetas.append((ETAPAS[d["etapa"]], "info"))
         if d.get("familia"):
             etiquetas.append((d["familia"], "primary"))
         if d.get("opcional"):
             etiquetas.append(("Opcional", "warning"))
         req = [str(r) for r in (d.get("prerrequisitos") or [])]
+        otros = {str(k): v for k, v in (d.get("nombres_prerrequisitos") or {}).items()}
         if req:
-            nombres = [f"{r}" + (f" ({titulos[r]})" if r in titulos else "") for r in req]
+            nombres = [f"{r}" + (f" ({titulos.get(r) or otros[r]})" if (r in titulos or r in otros) else "") for r in req]
             etiquetas.append(("Antes: " + ", ".join(nombres), "secondary"))
         resumen = _ficha(etiquetas)
         for titulo in ("Qué vas a aprender", "Cómo trabajar este tema"):

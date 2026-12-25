@@ -1,10 +1,10 @@
 ---
 tipo: tema
-id: P1
-titulo: "Razón, tasa y valor unitario"
-familia: "P · Proporcionalidad"
-etapa: campamento
-prerrequisitos: [F2]
+id: AN3
+titulo: "MCD, MCM y algoritmo de Euclides"
+familia: "AN · Teoría de números"
+etapa: conquistador
+prerrequisitos: [N4, AN2]
 sesiones: 1
 opcional: false
 visible: true
@@ -13,10 +13,10 @@ piezas:
   video:
     estado: pendiente
     archivo: -definir-
-    falta: "video en la cola de hyperframes: pendiente"
+    falta: "video en la cola de hyperframes: sin fila en la cola"
   guia:
     estado: pendiente
-    archivo: materias/matematicas/guias/matematicas-1/base/P1-guia.pdf
+    archivo: materias/matematicas/guias/matematicas-1/avanzado/AN3-guia.pdf
     falta: "guía por escribir"
   juego:
     estado: pendiente
@@ -33,8 +33,8 @@ piezas:
 ---
 
 ## Qué vas a aprender
-Vas a aprender: razón, tasa y valor unitario.
-En la academia lo vas a trabajar con: tickets de mercado reales; tabla del pintarrón.
+Vas a aprender: mCD, MCM y algoritmo de Euclides.
+Es un tema de concurso: problemas para pensar, discutir en equipo y explicar cómo llegaste.
 
 ## Cómo trabajar este tema
 1. Mira el video.
@@ -43,7 +43,5 @@ En la academia lo vas a trabajar con: tickets de mercado reales; tabla del pinta
 4. Si te atoras, pregúntale al asistente: te da pistas, no la respuesta.
 
 ## Notas para el profe
-- **Grado SEP:** Primaria, Fase 5 ✓ ("Proporcionalidad")
-- **Por qué entra:** Es la proporcionalidad que el alumno ya usa sin saberlo: precio por kilo, kills por partida.
 - **Sesiones:** 1 de 1.5 h
-- **Fuente:** materias/matematicas/docs/fase-1-ruta-puente.md
+- **Fuente:** temario.yaml (rama claude/project-thread-97yjgo)

@@ -205,6 +205,27 @@ if ($curso && !$SECO) {
     course_create_sections_if_missing($curso, range(0, $total - 1));
 }
 
+/** Borra una actividad. Desde Moodle 5.2 se usa formatactions; antes, course_delete_module. */
+function borrar_cm($curso, int $cmid): void {
+    if (class_exists('\\core_courseformat\\formatactions')
+            && method_exists('\\core_courseformat\\local\\cmactions', 'delete')) {
+        \core_courseformat\formatactions::cm($curso)->delete($cmid);
+    } else {
+        course_delete_module($cmid);
+    }
+}
+
+/** Mueve una actividad al final de una sección (formatactions en 5.2+, moveto_module antes). */
+function mover_cm($curso, int $cmid, stdClass $seccion): void {
+    global $DB;
+    if (class_exists('\\core_courseformat\\formatactions')
+            && method_exists('\\core_courseformat\\local\\cmactions', 'move_end_section')) {
+        \core_courseformat\formatactions::cm($curso)->move_end_section($cmid, $seccion->id);
+    } else {
+        moveto_module($DB->get_record('course_modules', ['id' => $cmid]), $seccion);
+    }
+}
+
 function borrador_con_archivo(string $ruta, string $nombre): int {
     global $USER;
     $item = file_get_unused_draft_itemid();
@@ -358,7 +379,7 @@ foreach ($plan->secciones as $s) {
                         update_module($info);
                     }
                     if (in_array('sección', $dif)) {
-                        moveto_module($DB->get_record('course_modules', ['id' => $cm->id]), $sec);
+                        mover_cm($curso, (int)$cm->id, $sec);
                     }
                     $modulos[$m->idnumber] = $DB->get_record('course_modules', ['id' => $cm->id]);
                 }
@@ -398,7 +419,7 @@ foreach ($plan->quitar_pendientes as $idn) {
     }
     reporta('-', "nota de pendiente $idn");
     if (!$SECO) {
-        course_delete_module($cm->id);
+        borrar_cm($curso, (int)$cm->id);
     }
 }
 

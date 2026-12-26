@@ -111,7 +111,12 @@ python3 tools/armar_moodle/armar_curso.py subir materias/matematicas/moodle/nume
 
 ## Lo que se probó
 
-En la nube, con un Moodle 5.2.6 de prueba (PostgreSQL 16, PHP 8.3):
+En la nube, con un **Moodle 5.3.2+** de prueba (la misma versión que bln50; PostgreSQL 17, PHP 8.3) y antes con un Moodle 5.2.6:
+
+- Número y proporción en 5.3: creó el curso (147 actividades, 30 secciones); la segunda corrida no cambió nada. Al pasar piezas a `listo`, cambiar el orden de dos temas y ocultar uno, solo cambió eso, sin avisos de Moodle, y la vista de alumna no muestra notas de pendiente ni la sección oculta.
+- En bln50, la prueba en seco (26 de diciembre) dio 180 por crear y ningún error.
+
+Pruebas anteriores, en 5.2.6:
 
 - Con **Número y proporción**: creó la categoría, el curso, las 30 secciones (bienvenida, diagnóstico y 28 temas), el mapa y las notas ocultas; una segunda corrida no cambió nada (181 iguales).
 - Antes lo probé igual con el curso de la ruta puente (17 secciones), que el generador también sabe armar con `--curso puente`.
@@ -121,7 +126,7 @@ En la nube, con un Moodle 5.2.6 de prueba (PostgreSQL 16, PHP 8.3):
 
 - La imagen del curso y la autoinscripción con clave (tomada del `.env`) también se probaron.
 
-**Sin probar:** el juego como herramienta LTI (`tipo: lti`) y la subida por SSH a bln50.
+**Sin probar:** el juego como herramienta LTI (`tipo: lti`) y la subida con `--aplicar` a bln50. En bln50 el sudo pide contraseña, así que la prueba en seco se corrió por Ansible.
 
 ## Pendientes `-definir-`
 

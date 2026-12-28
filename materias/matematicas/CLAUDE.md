@@ -10,6 +10,9 @@ Este archivo resume las decisiones del curso para que Claude Code (o un chat nue
 - **Estructura de la sesión:** gancho 10 min · mini-clase 10–15 · práctica guiada ~40 · juego de recuperación 15 · semáforo 5.
 - **Equipo en clase:** pintarrón, pantalla, proyector, una computadora por alumno, iPad con Pencil.
 
+## Temario: 4 cursos, 3 etapas
+Número y proporción · Álgebra y funciones · Geometría y trigonometría · Datos y azar. Antes de los 4 hay un nivel 0 común, Entrenamiento (primaria, IDs EN y N0–N1). Etapas de cada curso: Campamento base (básico, recuperar huecos), Explorador (intermedio, temario escolar) y Conquistador (concursos). La fuente de verdad es `temario/temario.yaml`; después de editarlo, correr `scripts/temario.py` y regenerar `docs/temario.md`. Vectores van en física; Python, IA y concursos de programación en computación-ia: no se meten en matemáticas.
+
 ## Dos pistas
 | Pista | Para quién | Estándar de contenido | Formato |
 |---|---|---|---|
@@ -27,7 +30,7 @@ materias/matematicas/
   examenes/matematicas-1/{base,avanzado}/
   plantillas/   scripts/   docs/
 ```
-**Nombres de archivos:** `<ID>-guia.tex`, `<ID>-ejercicios-n1.tex`, `<ID>-examen.tex` (ej.: `F3-guia.tex`). El solucionario se compila del mismo archivo con `-sol` y no se escribe aparte. Los IDs de los módulos están en `docs/fase-1-ruta-puente.md` y `docs/fase-1-mapa-completo.md`. **Solo letras, números, espacios y `. _ -`** en los nombres.
+**Nombres de archivos:** `<ID>-guia.tex`, `<ID>-ejercicios-n1.tex`, `<ID>-examen.tex` (ej.: `F3-guia.tex`). El solucionario se compila del mismo archivo con `-sol` y no se escribe aparte. Los IDs de los módulos están en `docs/fase-1-ruta-puente.md` y `docs/fase-1-mapa-completo.md`; el curso y la etapa de cada uno, en `temario/temario.yaml` (tabla en `docs/temario.md`). **Solo letras, números, espacios y `. _ -`** en los nombres.
 
 ## Cómo se compila
 ```
